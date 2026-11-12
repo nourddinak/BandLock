@@ -8,12 +8,12 @@
 <meta name="keywords" content="force 5GHz wifi android, 5 GHz only android, prefer 5GHz, disable 2.4GHz android, wifi band lock, BSSID lock, wifi repeater 2.4GHz problem, mesh wifi android, wifi 6E android, open source wifi app">
 <meta name="author" content="nourddinak">
 <meta name="robots" content="index, follow">
-<meta name="theme-color" content="#1E5AA8">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#ffffff">
 <link rel="canonical" href="https://nourddinak.github.io/BandLock/">
 <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
 <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon-64.png">
 <link rel="apple-touch-icon" href="assets/icon-192.png">
-
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="BandLock">
 <meta property="og:title" content="BandLock — Force 5 GHz Wi-Fi on Android">
@@ -26,234 +26,436 @@
 <meta name="twitter:title" content="BandLock — Force 5 GHz Wi-Fi on Android">
 <meta name="twitter:description" content="Stop Android from falling back to slow 2.4 GHz Wi-Fi. Free, open source.">
 <meta name="twitter:image" content="https://nourddinak.github.io/BandLock/assets/social-preview.png">
-
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "SoftwareApplication",
-  "name": "BandLock",
-  "description": "Android app that keeps the phone on 5 GHz or 6 GHz Wi-Fi instead of a slower 2.4 GHz access point with the same network name, with smart roaming and automatic fallback.",
-  "applicationCategory": "UtilitiesApplication",
-  "operatingSystem": "Android 11+",
-  "softwareVersion": "1.0.0",
-  "license": "https://opensource.org/licenses/MIT",
-  "url": "https://nourddinak.github.io/BandLock/",
-  "downloadUrl": "https://github.com/nourddinak/BandLock/releases/latest/download/BandLock.apk",
-  "codeRepository": "https://github.com/nourddinak/BandLock",
-  "image": "https://nourddinak.github.io/BandLock/assets/logo-512.png",
-  "author": {"@type": "Person", "name": "nourddinak", "url": "https://github.com/nourddinak"},
-  "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}
-}
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"BandLock",
+ "description":"Android app that keeps the phone on 5 GHz or 6 GHz Wi-Fi instead of a slower 2.4 GHz access point with the same network name, with smart roaming and automatic fallback.",
+ "applicationCategory":"UtilitiesApplication","operatingSystem":"Android 11+","softwareVersion":"1.0.0",
+ "license":"https://opensource.org/licenses/MIT","url":"https://nourddinak.github.io/BandLock/",
+ "downloadUrl":"https://github.com/nourddinak/BandLock/releases/latest/download/BandLock.apk",
+ "codeRepository":"https://github.com/nourddinak/BandLock","image":"https://nourddinak.github.io/BandLock/assets/logo-512.png",
+ "author":{"@type":"Person","name":"nourddinak","url":"https://github.com/nourddinak"},
+ "offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
 </script>
 <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {"@type": "Question", "name": "How do I force 5 GHz Wi-Fi on Android?",
-     "acceptedAnswer": {"@type": "Answer", "text": "Android has no built-in 5 GHz-only option for networks that use the same name on both bands. BandLock pins the phone to the strongest 5 GHz access point and falls back automatically when 5 GHz is not available."}},
-    {"@type": "Question", "name": "Why does my Android phone keep connecting to 2.4 GHz?",
-     "acceptedAnswer": {"@type": "Answer", "text": "2.4 GHz often shows a stronger signal, so Android picks it even though 5 GHz is much faster. Repeaters that copy the network name make it worse."}},
-    {"@type": "Question", "name": "Does BandLock need root?",
-     "acceptedAnswer": {"@type": "Answer", "text": "No. It uses Android's official Wi-Fi suggestion API. Shizuku is optional and also works without root."}},
-    {"@type": "Question", "name": "Will I lose Wi-Fi if 5 GHz goes down?",
-     "acceptedAnswer": {"@type": "Answer", "text": "No. After about 30 seconds without a usable 5 GHz access point, BandLock releases the pin and Android connects normally, then re-locks when 5 GHz is back."}},
-    {"@type": "Question", "name": "Is BandLock free?",
-     "acceptedAnswer": {"@type": "Answer", "text": "Yes. It is free and open source under the MIT license, with no ads and no tracking."}}
-  ]
-}
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+ {"@type":"Question","name":"How do I force 5 GHz Wi-Fi on Android?","acceptedAnswer":{"@type":"Answer","text":"Android has no built-in 5 GHz-only option for networks that use the same name on both bands. BandLock pins the phone to the strongest 5 GHz access point and falls back automatically when 5 GHz is not available."}},
+ {"@type":"Question","name":"Why does my Android phone keep connecting to 2.4 GHz?","acceptedAnswer":{"@type":"Answer","text":"2.4 GHz often shows a stronger signal, so Android picks it even though 5 GHz is much faster. Repeaters that copy the network name make it worse."}},
+ {"@type":"Question","name":"Does BandLock need root?","acceptedAnswer":{"@type":"Answer","text":"No. It uses Android's official Wi-Fi suggestion API. Shizuku is optional and also works without root."}},
+ {"@type":"Question","name":"Will I lose Wi-Fi if 5 GHz goes down?","acceptedAnswer":{"@type":"Answer","text":"No. After about 30 seconds without a usable 5 GHz access point, BandLock releases the pin and Android connects normally, then re-locks when 5 GHz is back."}},
+ {"@type":"Question","name":"Is BandLock free?","acceptedAnswer":{"@type":"Answer","text":"Yes. It is free and open source under the MIT license, with no ads and no tracking."}}]}
 </script>
 <style>
 :root{
-  --bg:#f6f8fc;--surface:#ffffff;--surface2:#eef3fb;--text:#0f1b2d;--muted:#52627a;--line:#dfe6f1;
-  --brand:#1E5AA8;--brand2:#2F7BE5;--on-brand:#fff;--ok:#16794c;--warn:#a1520b;
-  --shadow:0 10px 30px rgba(20,40,80,.08);
+  --bg:#ffffff; --bg2:#f5f8fd; --ink:#0b1b33; --ink2:#43546e; --muted:#7486a0; --line:#e5ebf4;
+  --brand:#1E5AA8; --brand2:#2F7BE5; --sky:#e8f1ff; --good:#0f9d68; --goodbg:#e6f7f0; --bad:#e0720b; --badbg:#fff2e5;
+  --shadow:0 1px 2px rgba(11,27,51,.04),0 12px 40px -12px rgba(30,90,168,.18);
+  --radius:24px;
 }
-@media (prefers-color-scheme: dark){:root{
-  --bg:#0b1220;--surface:#121b2d;--surface2:#16223a;--text:#e8eefa;--muted:#9aabc6;--line:#22304a;
-  --brand:#7fb0ff;--brand2:#a8c8ff;--on-brand:#06152e;--ok:#5fd39b;--warn:#ffb36b;
-  --shadow:0 10px 30px rgba(0,0,0,.35);
-}}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--text);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif}
-a{color:var(--brand)}
-.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
-header.nav{position:sticky;top:0;z-index:5;backdrop-filter:saturate(1.4) blur(10px);background:color-mix(in srgb,var(--bg) 82%,transparent);border-bottom:1px solid var(--line)}
-header.nav .wrap{display:flex;align-items:center;gap:16px;height:64px}
-.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;text-decoration:none;color:var(--text)}
-.brand img{width:32px;height:32px}
-.nav nav{margin-left:auto;display:flex;gap:20px;font-size:15px}
-.nav nav a{color:var(--muted);text-decoration:none}
-.nav nav a:hover{color:var(--text)}
-.hero{padding:72px 0 48px;display:grid;grid-template-columns:1.2fr .8fr;gap:48px;align-items:center}
-.eyebrow{display:inline-block;padding:4px 12px;border-radius:99px;background:var(--surface2);color:var(--brand);font-weight:600;font-size:14px}
-h1{font-size:clamp(36px,6vw,60px);line-height:1.05;margin:16px 0;letter-spacing:-.02em}
-h1 span{background:linear-gradient(90deg,var(--brand),var(--brand2));-webkit-background-clip:text;background-clip:text;color:transparent}
-.lead{font-size:20px;color:var(--muted);max-width:34ch}
-.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
-.btn{display:inline-flex;align-items:center;gap:8px;padding:14px 22px;border-radius:14px;font-weight:700;text-decoration:none;border:1px solid var(--line)}
-.btn.primary{background:var(--brand);color:var(--on-brand);border-color:transparent;box-shadow:var(--shadow)}
-.btn.ghost{background:var(--surface);color:var(--text)}
-.small{font-size:14px;color:var(--muted);margin-top:12px}
-.phone{justify-self:center;width:min(300px,100%);aspect-ratio:9/18;border-radius:40px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow);padding:22px;display:flex;flex-direction:column;gap:14px}
-.card{background:var(--surface2);border-radius:20px;padding:16px}
-.row{display:flex;align-items:center;gap:12px}
-.ico{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:color-mix(in srgb,var(--brand) 18%,transparent);color:var(--brand);font-size:22px}
-.big{font-size:22px;font-weight:800}
-.mut{color:var(--muted);font-size:14px}
-.pills{display:flex;gap:6px;flex-wrap:wrap}
-.pill{padding:3px 10px;border-radius:99px;font-size:12px;font-weight:700;background:color-mix(in srgb,var(--brand) 18%,transparent);color:var(--brand)}
-.pill.alt{background:color-mix(in srgb,var(--ok) 18%,transparent);color:var(--ok)}
-section{padding:56px 0}
-h2{font-size:clamp(28px,4vw,38px);margin:0 0 12px;letter-spacing:-.01em}
-.sub{color:var(--muted);margin:0 0 32px;max-width:60ch}
-.compare{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.stat{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:28px;box-shadow:var(--shadow)}
-.stat .num{font-size:48px;font-weight:900;line-height:1}
-.stat.bad .num{color:var(--warn)} .stat.good .num{color:var(--ok)}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.feat{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:24px}
-.feat h3{margin:12px 0 6px;font-size:19px}
-.feat p{margin:0;color:var(--muted);font-size:15.5px}
-.steps{counter-reset:s;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.step{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:24px;position:relative}
-.step::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:36px;height:36px;border-radius:12px;background:var(--brand);color:var(--on-brand);font-weight:800;margin-bottom:12px}
-.step p{margin:0;color:var(--muted)}
-details{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px 22px;margin-bottom:12px}
-summary{cursor:pointer;font-weight:700;list-style:none}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:var(--brand);text-decoration:none}
+svg{display:block}
+.wrap{max-width:1140px;margin:0 auto;padding:0 20px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 22px;border-radius:14px;font-weight:700;font-size:16px;border:1px solid var(--line);transition:transform .2s,box-shadow .2s,background .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn svg{width:20px;height:20px}
+.btn.primary{background:linear-gradient(135deg,var(--brand2),var(--brand));color:#fff;border:0;box-shadow:0 10px 30px -8px rgba(47,123,229,.6)}
+.btn.light{background:#fff;color:var(--ink)}
+.btn.light:hover{box-shadow:var(--shadow)}
+.star-count{padding:2px 10px;border-radius:99px;background:var(--bg2);font-size:14px;font-weight:700;color:var(--ink2);border:1px solid var(--line)}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.82);backdrop-filter:saturate(1.5) blur(14px);border-bottom:1px solid transparent;transition:border-color .3s}
+.nav.scrolled{border-color:var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:24px;height:68px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;color:var(--ink)}
+.logo img{width:34px;height:34px}
+.nav nav{display:flex;gap:26px;margin-left:auto;font-size:15px;font-weight:500}
+.nav nav a{color:var(--ink2)} .nav nav a:hover{color:var(--ink)}
+.nav .btn{padding:9px 14px;font-size:14px}
+
+/* hero */
+.hero{position:relative;padding:80px 0 40px}
+.hero::before{content:"";position:absolute;inset:-200px -20% auto;height:720px;z-index:-1;
+  background:radial-gradient(600px 360px at 75% 35%,rgba(47,123,229,.16),transparent 70%),radial-gradient(500px 300px at 15% 10%,rgba(16,185,129,.10),transparent 70%)}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:6px 14px 6px 8px;border-radius:99px;background:#fff;border:1px solid var(--line);font-size:14px;font-weight:600;color:var(--ink2);box-shadow:var(--shadow)}
+.chip b{background:var(--goodbg);color:var(--good);padding:2px 8px;border-radius:99px;font-size:12px}
+h1{font-size:clamp(40px,6.4vw,72px);line-height:1.02;letter-spacing:-.035em;margin:22px 0 18px;font-weight:900}
+.grad{background:linear-gradient(90deg,var(--brand2),var(--brand) 60%,#123f7a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:20px;color:var(--ink2);max-width:520px;margin:0}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.meta{display:flex;flex-wrap:wrap;gap:18px;margin-top:22px;color:var(--muted);font-size:14px;font-weight:500}
+.meta span{display:flex;align-items:center;gap:6px}
+.meta svg{width:16px;height:16px;color:var(--good)}
+
+/* phone */
+.stage{position:relative;display:grid;place-items:center;min-height:560px}
+.waves{position:absolute;width:520px;height:520px;max-width:120%}
+.phone{position:relative;width:280px;height:560px;border-radius:44px;background:#0b1b33;padding:10px;box-shadow:0 40px 80px -30px rgba(11,27,51,.45)}
+.screen{height:100%;border-radius:36px;background:var(--bg2);overflow:hidden;padding:46px 16px 16px;display:flex;flex-direction:column;gap:12px}
+.notch{position:absolute;top:20px;left:50%;width:80px;height:22px;margin-left:-40px;background:#0b1b33;border-radius:99px}
+.s-card{background:#fff;border-radius:20px;padding:14px;border:1px solid var(--line)}
+.s-row{display:flex;align-items:center;gap:12px}
+.s-ico{width:44px;height:44px;border-radius:14px;background:var(--sky);display:grid;place-items:center;color:var(--brand)}
+.s-ico svg{width:24px;height:24px}
+.s-title{font-weight:800;font-size:20px;line-height:1.1}
+.s-sub{font-size:13px;color:var(--muted)}
+.pills{display:flex;gap:6px;margin-top:12px}
+.pill{font-size:11px;font-weight:700;padding:3px 9px;border-radius:99px;background:var(--sky);color:var(--brand)}
+.pill.g{background:var(--goodbg);color:var(--good)}
+.s-stats{display:flex;justify-content:space-between;margin-top:12px;font-size:12px;color:var(--muted)}
+.s-stats b{display:block;color:var(--ink);font-size:15px}
+.toggle{width:44px;height:26px;border-radius:99px;background:var(--brand);position:relative;margin-left:auto}
+.toggle::after{content:"";position:absolute;right:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#fff}
+.s-speed{font-size:28px;font-weight:900;letter-spacing:-.02em}
+.float{position:absolute;background:#fff;border:1px solid var(--line);border-radius:16px;padding:10px 14px;box-shadow:var(--shadow);font-size:13px;font-weight:600;display:flex;align-items:center;gap:8px;white-space:nowrap}
+.float svg{width:18px;height:18px}
+.f1{left:-10px;top:110px;color:var(--good)} .f2{right:-20px;bottom:130px;color:var(--brand)}
+
+/* sections */
+section{padding:96px 0}
+.kicker{font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--brand2)}
+h2{font-size:clamp(30px,4.4vw,48px);line-height:1.08;letter-spacing:-.03em;margin:10px 0 14px;font-weight:800}
+.sub{font-size:18px;color:var(--ink2);max-width:620px;margin:0 0 44px}
+.center{text-align:center}.center .sub{margin-left:auto;margin-right:auto}
+.alt{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+
+/* speed compare */
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.bar-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:30px;box-shadow:var(--shadow)}
+.bar-head{display:flex;justify-content:space-between;align-items:center;font-weight:600;color:var(--ink2)}
+.band{font-size:12px;font-weight:800;padding:4px 10px;border-radius:99px}
+.band.bad{background:var(--badbg);color:var(--bad)} .band.good{background:var(--goodbg);color:var(--good)}
+.big{font-size:64px;font-weight:900;letter-spacing:-.04em;line-height:1;margin:18px 0 4px}
+.big small{font-size:20px;font-weight:700;color:var(--muted);letter-spacing:0}
+.track{height:12px;border-radius:99px;background:var(--bg2);overflow:hidden;margin-top:18px}
+.fill{height:100%;border-radius:99px;transform-origin:left}
+.fill.bad{background:linear-gradient(90deg,#f6a54a,var(--bad));width:1%}
+.fill.good{background:linear-gradient(90deg,#34d399,var(--good));width:100%}
+.note{font-size:14px;color:var(--muted);margin-top:16px}
+
+/* features */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.feat{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:28px;transition:transform .25s,box-shadow .25s}
+.feat:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.f-ico{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:var(--sky);color:var(--brand)}
+.f-ico svg{width:26px;height:26px}
+.feat h3{font-size:19px;margin:18px 0 6px;letter-spacing:-.01em}
+.feat p{margin:0;color:var(--ink2);font-size:15.5px}
+
+/* how */
+.flow{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;position:relative}
+.flow-line{position:absolute;top:34px;left:16%;right:16%;height:2px;background:var(--line);z-index:0}
+.flow-line i{position:absolute;inset:0;background:linear-gradient(90deg,var(--brand2),var(--good));transform-origin:left;transform:scaleX(0)}
+.step{position:relative;z-index:1;text-align:center;padding:0 10px}
+.num{width:68px;height:68px;border-radius:22px;margin:0 auto 18px;display:grid;place-items:center;background:#fff;border:1px solid var(--line);box-shadow:var(--shadow);color:var(--brand)}
+.num svg{width:30px;height:30px}
+.step h3{margin:0 0 6px;font-size:19px}
+.step p{margin:0;color:var(--ink2);font-size:15.5px}
+
+/* states diagram */
+.states{display:grid;grid-template-columns:1fr auto 1fr;gap:16px;align-items:center;margin-top:56px}
+.state{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow)}
+.state h4{margin:10px 0 4px;font-size:18px}
+.state p{margin:0;font-size:15px;color:var(--ink2)}
+.state .band{display:inline-block}
+.arrows{display:flex;flex-direction:column;gap:10px;color:var(--muted);font-size:13px;font-weight:600;text-align:center}
+.arrows svg{width:80px;height:20px;margin:0 auto}
+
+/* faq */
+.faq{max-width:780px;margin:0 auto}
+details{border-bottom:1px solid var(--line);padding:20px 4px}
+summary{cursor:pointer;list-style:none;font-weight:700;font-size:18px;display:flex;justify-content:space-between;gap:16px}
 summary::-webkit-details-marker{display:none}
-summary::after{content:"+";float:right;color:var(--muted)}
-details[open] summary::after{content:"–"}
-details p{color:var(--muted);margin:12px 0 0}
-.langs{display:flex;flex-wrap:wrap;gap:8px}
-.langs a{padding:8px 14px;border-radius:99px;background:var(--surface);border:1px solid var(--line);text-decoration:none;color:var(--text);font-size:15px}
-.final{text-align:center;background:linear-gradient(135deg,#1E5AA8,#2F7BE5);color:#fff;border-radius:32px;padding:56px 24px;margin:24px 0 56px}
-.final h2{color:#fff}.final p{color:#dbe8ff}
-.final .btn.primary{background:#fff;color:#1E5AA8}
-footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:14px}
-footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
-@media (max-width:820px){
-  .hero{grid-template-columns:1fr;padding-top:40px}.phone{display:none}
-  .grid,.steps,.compare{grid-template-columns:1fr}
+summary svg{width:22px;height:22px;flex:none;color:var(--muted);transition:transform .25s}
+details[open] summary svg{transform:rotate(45deg);color:var(--brand)}
+details p{margin:10px 0 0;color:var(--ink2)}
+
+/* langs */
+.langs{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.langs a{padding:9px 16px;border-radius:99px;background:#fff;border:1px solid var(--line);color:var(--ink);font-size:15px;font-weight:500;transition:border-color .2s,color .2s}
+.langs a:hover{border-color:var(--brand2);color:var(--brand)}
+
+/* final */
+.final{position:relative;overflow:hidden;border-radius:36px;padding:72px 28px;text-align:center;color:#fff;background:linear-gradient(135deg,#2F7BE5,#1E5AA8 55%,#163F80)}
+.final h2{color:#fff}.final .sub{color:#d6e5ff;margin-bottom:32px}
+.final .btn.light{border:0}
+.final .rings{position:absolute;inset:0;pointer-events:none;opacity:.25}
+.final .cta{justify-content:center;position:relative}
+
+footer{padding:36px 0;color:var(--muted);font-size:14px;border-top:1px solid var(--line);margin-top:96px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center}
+footer nav{display:flex;gap:20px}
+footer a{color:var(--ink2)}
+
+@media (max-width:900px){
+  .hero .wrap{grid-template-columns:1fr}.stage{min-height:600px;overflow:hidden;margin:0 -20px}
+  .waves{width:100%}.f1{left:12px;top:70px}.f2{right:12px;bottom:60px}
+  .grid,.flow,.compare{grid-template-columns:1fr}
+  .flow-line{display:none}
+  .states{grid-template-columns:1fr}.arrows{flex-direction:row;justify-content:center}
   .nav nav{display:none}
+  section{padding:72px 0}
 }
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
-<header class="nav">
+
+<!-- Icon sprite -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10.5" width="16" height="10.5" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15.8" r="1.4" fill="currentColor"/></symbol>
+    <symbol id="i-roam" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13l-3.5-3.5"/><path d="M20 16H7l3.5 3.5"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7.5 3v5.5c0 4.6-3.2 8.3-7.5 9.5-4.3-1.2-7.5-4.9-7.5-9.5V6z"/><path d="M8.8 12.2l2.2 2.2 4.4-4.6"/></symbol>
+    <symbol id="i-radar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5a7 7 0 0 1 14 0"/><path d="M2 9.5a11 11 0 0 1 20 0"/><path d="M8.5 15a3.6 3.6 0 0 1 7 0"/><circle cx="12" cy="18.5" r="1.4" fill="currentColor"/></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2.5L4.5 13.5H12l-1 8 8.5-11H12z"/></symbol>
+    <symbol id="i-key" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16.5 6.5l2.5 2.5M14 9l2 2"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z"/></symbol>
+    <symbol id="i-github" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.4-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.6 1 1.6 1 .9 1.6 2.4 1.1 2.9.8.1-.7.4-1.1.7-1.3-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .6 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></symbol>
+    <symbol id="i-tap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 11V5a1.8 1.8 0 0 1 3.6 0v5l4.3.9a2 2 0 0 1 1.6 2.2l-.6 4.6a3 3 0 0 1-3 2.6h-4.2a3 3 0 0 1-2.4-1.2L5.4 15.2a1.7 1.7 0 0 1 2.5-2.3l1.6 1.4"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 80 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h70M66 4l8 6-8 6"/></symbol>
+  </defs>
+</svg>
+
+<header class="nav" id="nav">
   <div class="wrap">
-    <a class="brand" href="#"><img src="assets/logo.svg" alt="">BandLock</a>
-    <nav aria-label="Sections">
-      <a href="#why">Why</a><a href="#features">Features</a><a href="#how">How it works</a><a href="#faq">FAQ</a>
-      <a href="https://github.com/nourddinak/BandLock">GitHub</a>
-    </nav>
+    <a class="logo" href="#"><img src="assets/logo.svg" alt="BandLock logo" width="34" height="34">BandLock</a>
+    <nav aria-label="Sections"><a href="#why">Why</a><a href="#features">Features</a><a href="#how">How it works</a><a href="#faq">FAQ</a></nav>
+    <a class="btn light" href="https://github.com/nourddinak/BandLock" aria-label="Star BandLock on GitHub">
+      <svg><use href="#i-github"/></svg><span class="hide-sm">Star</span><span class="star-count" data-stars>★</span>
+    </a>
   </div>
 </header>
 
 <main>
-<div class="wrap">
   <section class="hero" aria-labelledby="title">
-    <div>
-      <span class="eyebrow">Free · Open source · Android 11+</span>
-      <h1 id="title">Stay on <span>fast 5 GHz</span> Wi-Fi.</h1>
-      <p class="lead">BandLock stops Android from falling back to a slow 2.4 GHz access point that has the same network name. No root. No ads. No tracking.</p>
-      <div class="cta">
-        <a class="btn primary" href="https://github.com/nourddinak/BandLock/releases/latest/download/BandLock.apk">⬇ Download APK</a>
-        <a class="btn ghost" href="https://github.com/nourddinak/BandLock">★ View on GitHub</a>
+    <div class="wrap">
+      <div>
+        <span class="chip" data-hero><b>NEW</b> v1.0 · Free &amp; open source</span>
+        <h1 id="title" data-hero>Stay on <span class="grad">fast 5&nbsp;GHz</span> Wi-Fi.</h1>
+        <p class="lead" data-hero>Android quietly falls back to slow 2.4 GHz when your router and repeater share one network name. BandLock keeps you on 5 GHz — and never leaves you offline.</p>
+        <div class="cta" data-hero>
+          <a class="btn primary" href="https://github.com/nourddinak/BandLock/releases/latest/download/BandLock.apk"><svg><use href="#i-download"/></svg>Download APK</a>
+          <a class="btn light" href="https://github.com/nourddinak/BandLock"><svg style="color:#f5b301"><use href="#i-star"/></svg>Star on GitHub <span class="star-count" data-stars>★</span></a>
+        </div>
+        <div class="meta" data-hero>
+          <span><svg><use href="#i-check"/></svg>No root</span>
+          <span><svg><use href="#i-check"/></svg>No ads or tracking</span>
+          <span><svg><use href="#i-check"/></svg>Android 11+</span>
+          <span><svg><use href="#i-check"/></svg>2.5 MB</span>
+        </div>
       </div>
-      <p class="small">GitHub Releases only · MIT license · 2.5 MB</p>
-    </div>
-    <div class="phone" aria-hidden="true">
-      <div class="card">
-        <div class="row"><div class="ico">🔒</div><div><div class="big">Locked</div><div class="mut">Home Wi-Fi</div></div></div>
-        <div class="pills" style="margin-top:12px"><span class="pill">5 GHz</span><span class="pill">ch 36</span><span class="pill alt">Internet ✓</span></div>
-        <div class="row" style="margin-top:14px;justify-content:space-between"><div><div class="mut">Signal</div><b>−62 dBm</b></div><div><div class="mut">Link</div><b>390 Mbit/s</b></div></div>
+
+      <div class="stage" aria-hidden="true">
+        <svg class="waves" viewBox="0 0 520 520">
+          <defs><radialGradient id="wg"><stop offset="0" stop-color="#2F7BE5" stop-opacity=".35"/><stop offset="1" stop-color="#2F7BE5" stop-opacity="0"/></radialGradient></defs>
+          <circle cx="260" cy="260" r="250" fill="url(#wg)"/>
+          <g fill="none" stroke="#2F7BE5" stroke-width="1.5">
+            <circle class="ring" cx="260" cy="260" r="120"/><circle class="ring" cx="260" cy="260" r="170"/><circle class="ring" cx="260" cy="260" r="220"/>
+          </g>
+        </svg>
+        <div class="phone" id="phone">
+          <div class="notch"></div>
+          <div class="screen">
+            <div class="s-card" data-screen>
+              <div class="s-row">
+                <div class="s-ico"><svg><use href="#i-lock"/></svg></div>
+                <div><div class="s-title">Locked</div><div class="s-sub">Home Wi-Fi</div></div>
+              </div>
+              <div class="pills"><span class="pill">5 GHz</span><span class="pill">ch 36</span><span class="pill g">Internet ✓</span></div>
+              <div class="s-stats"><div>Signal<b>−62 dBm</b></div><div>Link<b>390 Mbit/s</b></div></div>
+            </div>
+            <div class="s-card" data-screen><div class="s-row"><b>5 GHz lock</b><div class="toggle"></div></div></div>
+            <div class="s-card" data-screen><div class="s-row"><b>Auto mode</b><div class="toggle"></div></div></div>
+            <div class="s-card" data-screen>
+              <div class="s-sub">Speed test</div>
+              <div class="s-speed"><span data-count="203">203</span> Mbit/s</div>
+            </div>
+          </div>
+        </div>
+        <div class="float f1" data-float><svg><use href="#i-shield"/></svg>Fallback ready</div>
+        <div class="float f2" data-float><svg><use href="#i-roam"/></svg>Roaming to repeater 5 GHz</div>
       </div>
-      <div class="card"><div class="row" style="justify-content:space-between"><b>5 GHz lock</b><span class="pill">ON</span></div></div>
-      <div class="card"><div class="mut">Speed test</div><div class="big">203 Mbit/s</div></div>
     </div>
   </section>
-</div>
 
-<div class="wrap">
-  <section id="why" aria-labelledby="why-h">
-    <h2 id="why-h">Same name, very different speed</h2>
-    <p class="sub">Routers and repeaters often broadcast one network name on both 2.4 GHz and 5 GHz. Android treats them as one network and often picks 2.4 GHz. Most phones have no "5 GHz only" switch. Measured on the development phone:</p>
-    <div class="compare">
-      <div class="stat bad"><div class="mut">Repeater · 2.4 GHz</div><div class="num">~2</div><div>Mbit/s real download</div></div>
-      <div class="stat good"><div class="mut">5 GHz · locked by BandLock</div><div class="num">~203</div><div>Mbit/s real download</div></div>
+  <section id="why" class="alt" aria-labelledby="why-h">
+    <div class="wrap">
+      <div class="center">
+        <div class="kicker">The problem</div>
+        <h2 id="why-h">Same network name.<br>Very different speed.</h2>
+        <p class="sub">Routers and repeaters often broadcast one name on both bands. Android treats them as one network and often picks 2.4 GHz. Measured on the same phone, same network:</p>
+      </div>
+      <div class="compare">
+        <div class="bar-card" data-reveal>
+          <div class="bar-head">Repeater <span class="band bad">2.4 GHz</span></div>
+          <div class="big"><span data-count="2">2</span> <small>Mbit/s</small></div>
+          <div class="track"><div class="fill bad" data-fill="1"></div></div>
+          <div class="note">What Android picked on its own.</div>
+        </div>
+        <div class="bar-card" data-reveal>
+          <div class="bar-head">Locked by BandLock <span class="band good">5 GHz</span></div>
+          <div class="big"><span data-count="203">203</span> <small>Mbit/s</small></div>
+          <div class="track"><div class="fill good" data-fill="100"></div></div>
+          <div class="note">About 100× faster real download.</div>
+        </div>
+      </div>
     </div>
   </section>
 
   <section id="features" aria-labelledby="feat-h">
-    <h2 id="feat-h">Everything it does</h2>
-    <p class="sub">Small, focused, and safe by default.</p>
-    <div class="grid">
-      <div class="feat"><div class="ico">🔒</div><h3>Locks to 5 / 6 GHz</h3><p>Pins the strongest 5 GHz or 6 GHz access point of the networks you pick.</p></div>
-      <div class="feat"><div class="ico">🔁</div><h3>Smart roaming</h3><p>Moves between router and repeaters only when one is clearly stronger (≥ 8 dB).</p></div>
-      <div class="feat"><div class="ico">🛟</div><h3>Never strands you</h3><p>No usable 5 GHz? It releases the pin, Android connects normally, and it re-locks later.</p></div>
-      <div class="feat"><div class="ico">📡</div><h3>See every access point</h3><p>Band, channel, signal and BSSID for every access point of every nearby network.</p></div>
-      <div class="feat"><div class="ico">⚡</div><h3>Tile & auto mode</h3><p>Toggle from Quick Settings. Auto mode keeps the lock across reboots.</p></div>
-      <div class="feat"><div class="ico">🔐</div><h3>Private by design</h3><p>No ads, no analytics. Passwords are encrypted with the Android Keystore and never leave the phone.</p></div>
+    <div class="wrap">
+      <div class="kicker">Features</div>
+      <h2 id="feat-h">Small app. Does one thing well.</h2>
+      <p class="sub">Everything you need to stay on fast Wi-Fi, and nothing you don't.</p>
+      <div class="grid">
+        <div class="feat" data-reveal><div class="f-ico"><svg><use href="#i-lock"/></svg></div><h3>Locks to 5 / 6 GHz</h3><p>Pins the strongest 5 GHz or 6 GHz access point of each network you choose.</p></div>
+        <div class="feat" data-reveal><div class="f-ico"><svg><use href="#i-roam"/></svg></div><h3>Smart roaming</h3><p>Moves between router and repeaters only when another is clearly stronger (≥ 8 dB). No flapping.</p></div>
+        <div class="feat" data-reveal><div class="f-ico"><svg><use href="#i-shield"/></svg></div><h3>Never strands you</h3><p>5 GHz gone, weak, or no internet? It releases the pin, Android connects normally, then re-locks.</p></div>
+        <div class="feat" data-reveal><div class="f-ico"><svg><use href="#i-radar"/></svg></div><h3>See every access point</h3><p>Band, channel, signal and BSSID for every access point around you, grouped by network.</p></div>
+        <div class="feat" data-reveal><div class="f-ico"><svg><use href="#i-bolt"/></svg></div><h3>Tile, auto mode &amp; Shizuku</h3><p>Toggle from Quick Settings, keep the lock across reboots, switch instantly with optional Shizuku.</p></div>
+        <div class="feat" data-reveal><div class="f-ico"><svg><use href="#i-key"/></svg></div><h3>Private by design</h3><p>No ads, no analytics, no account. Passwords stay encrypted in the Android Keystore.</p></div>
+      </div>
     </div>
   </section>
 
-  <section id="how" aria-labelledby="how-h">
-    <h2 id="how-h">Set up in a minute</h2>
-    <p class="sub">Uses Android's official Wi-Fi suggestion API. Shizuku is optional for instant switching.</p>
-    <div class="steps">
-      <div class="step"><h3>Install</h3><p>Download the APK from GitHub Releases and open it.</p></div>
-      <div class="step"><h3>Allow</h3><p>Location (Android needs it to show Wi-Fi scans) and notifications.</p></div>
-      <div class="step"><h3>Pick & lock</h3><p>Choose your network, type its password once, done.</p></div>
+  <section id="how" class="alt" aria-labelledby="how-h">
+    <div class="wrap">
+      <div class="center">
+        <div class="kicker">How it works</div>
+        <h2 id="how-h">Set up in a minute</h2>
+        <p class="sub">Built on Android's official Wi-Fi suggestion API. No root required.</p>
+      </div>
+      <div class="flow">
+        <div class="flow-line"><i id="flowfill"></i></div>
+        <div class="step" data-step><div class="num"><svg><use href="#i-phone"/></svg></div><h3>Install</h3><p>Download the APK from GitHub Releases and open it.</p></div>
+        <div class="step" data-step><div class="num"><svg><use href="#i-check"/></svg></div><h3>Allow</h3><p>Location (Android needs it to show Wi-Fi scans) and notifications.</p></div>
+        <div class="step" data-step><div class="num"><svg><use href="#i-tap"/></svg></div><h3>Pick &amp; lock</h3><p>Choose your network, type its password once. Done.</p></div>
+      </div>
+
+      <div class="states">
+        <div class="state" data-reveal><span class="band good">LOCKED</span><h4>Pinned to the best 5 GHz</h4><p>Android can only join that one access point. Roams if another 5 GHz one is ≥ 8 dB stronger.</p></div>
+        <div class="arrows" data-reveal>
+          <div>no 5 GHz for ~30 s<svg><use href="#i-arrow"/></svg></div>
+          <div><svg style="transform:scaleX(-1)"><use href="#i-arrow"/></svg>5 GHz back</div>
+        </div>
+        <div class="state" data-reveal><span class="band bad">FALLBACK</span><h4>Normal Wi-Fi</h4><p>Pin released, Android picks any access point (2.4 GHz is fine then). You get a small notice.</p></div>
+      </div>
     </div>
   </section>
 
   <section id="faq" aria-labelledby="faq-h">
-    <h2 id="faq-h">FAQ</h2>
-    <details><summary>How do I force 5 GHz Wi-Fi on Android?</summary><p>Android has no built-in 5 GHz-only option for networks that use the same name on both bands. BandLock pins the phone to the strongest 5 GHz access point and falls back automatically when 5 GHz isn't available.</p></details>
-    <details><summary>Why does my phone keep connecting to 2.4 GHz?</summary><p>2.4 GHz often shows a stronger signal, so Android picks it even though 5 GHz is much faster. Repeaters that copy your network name make it worse.</p></details>
-    <details><summary>Do I need root?</summary><p>No. Shizuku support is optional and doesn't need root either.</p></details>
-    <details><summary>Will I lose Wi-Fi if 5 GHz goes down?</summary><p>No. After about 30 seconds without a usable 5 GHz access point, BandLock releases the pin and Android connects normally — then re-locks when 5 GHz is back.</p></details>
-    <details><summary>Does it work with mesh Wi-Fi, repeaters and Wi-Fi 6E?</summary><p>Yes. It roams between 5 GHz access points of the same network, and supports 6 GHz on phones that have it.</p></details>
-    <details><summary>Why does it need location permission?</summary><p>Android only shows Wi-Fi scan results to apps with location access. BandLock never records or sends your location.</p></details>
-  </section>
-
-  <section aria-labelledby="lang-h">
-    <h2 id="lang-h">Read in your language</h2>
-    <div class="langs">
-      <a href="https://github.com/nourddinak/BandLock#readme" hreflang="en">English</a>
-      <a href="https://github.com/nourddinak/BandLock/blob/main/docs/i18n/README.es.md" hreflang="es">Español</a>
-      <a href="https://github.com/nourddinak/BandLock/blob/main/docs/i18n/README.fr.md" hreflang="fr">Français</a>
-      <a href="https://github.com/nourddinak/BandLock/blob/main/docs/i18n/README.de.md" hreflang="de">Deutsch</a>
-      <a href="https://github.com/nourddinak/BandLock/blob/main/docs/i18n/README.pt-BR.md" hreflang="pt-BR">Português</a>
-      <a href="https://github.com/nourddinak/BandLock/blob/main/docs/i18n/README.it.md" hreflang="it">Italiano</a>
-      <a href="https://github.com/nourddinak/BandLock/blob/main/docs/i18n/README.ru.md" hreflang="ru">Русский</a>
-      <a href="https://github.com/nourddinak/BandLock/blob/main/docs/i18n/README.ar.md" hreflang="ar">العربية</a>
-      <a href="https://github.com/nourddinak/BandLock/blob/main/docs/i18n/README.zh-CN.md" hreflang="zh-CN">中文</a>
-      <a href="https://github.com/nourddinak/BandLock/blob/main/docs/i18n/README.ja.md" hreflang="ja">日本語</a>
-      <a href="https://github.com/nourddinak/BandLock/blob/main/docs/i18n/README.ko.md" hreflang="ko">한국어</a>
-      <a href="https://github.com/nourddinak/BandLock/blob/main/docs/i18n/README.hi.md" hreflang="hi">हिन्दी</a>
-      <a href="https://github.com/nourddinak/BandLock/blob/main/docs/i18n/README.tr.md" hreflang="tr">Türkçe</a>
-      <a href="https://github.com/nourddinak/BandLock/blob/main/docs/i18n/README.id.md" hreflang="id">Bahasa Indonesia</a>
+    <div class="wrap">
+      <div class="center"><div class="kicker">FAQ</div><h2 id="faq-h">Questions</h2></div>
+      <div class="faq">
+        <details data-reveal><summary>How do I force 5 GHz Wi-Fi on Android?<svg><use href="#i-plus"/></svg></summary><p>Android has no built-in 5 GHz-only option for networks that use the same name on both bands. BandLock pins your phone to the strongest 5 GHz access point and falls back automatically when 5 GHz isn't available.</p></details>
+        <details data-reveal><summary>Why does my phone keep connecting to 2.4 GHz?<svg><use href="#i-plus"/></svg></summary><p>2.4 GHz often shows a stronger signal, so Android picks it even though 5 GHz is much faster. Repeaters that copy your network name make it worse.</p></details>
+        <details data-reveal><summary>Do I need root?<svg><use href="#i-plus"/></svg></summary><p>No. Shizuku support is optional and doesn't need root either.</p></details>
+        <details data-reveal><summary>Will I lose Wi-Fi if 5 GHz goes down?<svg><use href="#i-plus"/></svg></summary><p>No. After about 30 seconds without a usable 5 GHz access point, BandLock releases the pin and Android connects normally, then re-locks when 5 GHz is back.</p></details>
+        <details data-reveal><summary>Does it work with mesh Wi-Fi, repeaters and Wi-Fi 6E?<svg><use href="#i-plus"/></svg></summary><p>Yes. It roams between 5 GHz access points of the same network and supports 6 GHz on phones that have it.</p></details>
+        <details data-reveal><summary>Why does it need location permission?<svg><use href="#i-plus"/></svg></summary><p>Android only shows Wi-Fi scan results to apps with location access. BandLock never records or sends your location. Choose "While using the app".</p></details>
+      </div>
     </div>
   </section>
 
-  <section class="final" aria-labelledby="dl-h">
-    <h2 id="dl-h">Get BandLock</h2>
-    <p>Free and open source. Android 11 or newer.</p>
-    <div class="cta" style="justify-content:center">
-      <a class="btn primary" href="https://github.com/nourddinak/BandLock/releases/latest/download/BandLock.apk">⬇ Download APK</a>
+  <section aria-labelledby="lang-h" style="padding-top:0">
+    <div class="wrap center">
+      <div class="kicker">14 languages</div>
+      <h2 id="lang-h">Read it in your language</h2>
+      <div class="langs" style="margin-top:28px">
+        <a href="https://github.com/nourddinak/BandLock#readme" hreflang="en">English</a>
+        <a href="https://github.com/nourddinak/BandLock/blob/main/docs/i18n/README.es.md" hreflang="es">Español</a>
+        <a href="https://github.com/nourddinak/BandLock/blob/main/docs/i18n/README.fr.md" hreflang="fr">Français</a>
+        <a href="https://github.com/nourddinak/BandLock/blob/main/docs/i18n/README.de.md" hreflang="de">Deutsch</a>
+        <a href="https://github.com/nourddinak/BandLock/blob/main/docs/i18n/README.pt-BR.md" hreflang="pt-BR">Português</a>
+        <a href="https://github.com/nourddinak/BandLock/blob/main/docs/i18n/README.it.md" hreflang="it">Italiano</a>
+        <a href="https://github.com/nourddinak/BandLock/blob/main/docs/i18n/README.ru.md" hreflang="ru">Русский</a>
+        <a href="https://github.com/nourddinak/BandLock/blob/main/docs/i18n/README.ar.md" hreflang="ar">العربية</a>
+        <a href="https://github.com/nourddinak/BandLock/blob/main/docs/i18n/README.zh-CN.md" hreflang="zh-CN">中文</a>
+        <a href="https://github.com/nourddinak/BandLock/blob/main/docs/i18n/README.ja.md" hreflang="ja">日本語</a>
+        <a href="https://github.com/nourddinak/BandLock/blob/main/docs/i18n/README.ko.md" hreflang="ko">한국어</a>
+        <a href="https://github.com/nourddinak/BandLock/blob/main/docs/i18n/README.hi.md" hreflang="hi">हिन्दी</a>
+        <a href="https://github.com/nourddinak/BandLock/blob/main/docs/i18n/README.tr.md" hreflang="tr">Türkçe</a>
+        <a href="https://github.com/nourddinak/BandLock/blob/main/docs/i18n/README.id.md" hreflang="id">Bahasa Indonesia</a>
+      </div>
     </div>
   </section>
-</div>
+
+  <div class="wrap">
+    <div class="final" data-reveal>
+      <svg class="rings" viewBox="0 0 1000 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="1.5"><circle cx="500" cy="420" r="160"/><circle cx="500" cy="420" r="260"/><circle cx="500" cy="420" r="360"/><circle cx="500" cy="420" r="460"/></g></svg>
+      <h2>Get back to full speed</h2>
+      <p class="sub">Free, open source, Android 11 or newer. If it helps you, a star helps others find it.</p>
+      <div class="cta">
+        <a class="btn light" href="https://github.com/nourddinak/BandLock/releases/latest/download/BandLock.apk"><svg><use href="#i-download"/></svg>Download APK</a>
+        <a class="btn light" href="https://github.com/nourddinak/BandLock"><svg style="color:#f5b301"><use href="#i-star"/></svg>Star <span class="star-count" data-stars>★</span></a>
+      </div>
+    </div>
+  </div>
 </main>
 
 <footer>
   <div class="wrap">
-    <span>© BandLock contributors · <a href="https://github.com/nourddinak/BandLock/blob/main/LICENSE">MIT license</a></span>
-    <span><a href="https://github.com/nourddinak/BandLock">Source</a> · <a href="https://github.com/nourddinak/BandLock/releases">Releases</a> · <a href="https://github.com/nourddinak/BandLock/issues">Report an issue</a></span>
+    <a class="logo" href="#"><img src="assets/logo.svg" alt="" width="26" height="26">BandLock</a>
+    <nav><a href="https://github.com/nourddinak/BandLock">Source</a><a href="https://github.com/nourddinak/BandLock/releases">Releases</a><a href="https://github.com/nourddinak/BandLock/issues">Issues</a><a href="https://github.com/nourddinak/BandLock/blob/main/LICENSE">MIT license</a></nav>
   </div>
 </footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+// Live GitHub star count (falls back to a plain star if the API is unavailable or rate-limited).
+fetch("https://api.github.com/repos/nourddinak/BandLock")
+  .then(r => r.ok ? r.json() : Promise.reject())
+  .then(d => {
+    const n = d.stargazers_count, txt = n >= 1000 ? (n / 1000).toFixed(1).replace(/\.0$/, "") + "k" : String(n);
+    document.querySelectorAll("[data-stars]").forEach(el => el.textContent = "★ " + txt);
+  }).catch(() => {});
+
+const nav = document.getElementById("nav");
+addEventListener("scroll", () => nav.classList.toggle("scrolled", scrollY > 8), {passive: true});
+
+// Animations. Content is fully visible without JS; GSAP only animates *from* hidden states.
+if (window.gsap && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  gsap.registerPlugin(ScrollTrigger);
+
+  const hero = gsap.timeline({defaults: {ease: "power3.out"}});
+  hero.from("[data-hero]", {y: 28, opacity: 0, duration: .8, stagger: .09})
+      .from("#phone", {y: 60, rotate: 4, opacity: 0, duration: 1.1}, .15)
+      .from("[data-screen]", {y: 18, opacity: 0, duration: .5, stagger: .1}, .6)
+      .from("[data-float]", {scale: .7, opacity: 0, duration: .6, stagger: .15, ease: "back.out(2)"}, 1);
+
+  gsap.to("#phone", {y: -12, duration: 3, ease: "sine.inOut", yoyo: true, repeat: -1});
+  gsap.to("[data-float]", {y: -8, duration: 2.4, ease: "sine.inOut", yoyo: true, repeat: -1, stagger: .6});
+  gsap.utils.toArray(".ring").forEach((r, i) =>
+    gsap.fromTo(r, {opacity: .7, scale: .85, transformOrigin: "50% 50%"},
+      {opacity: 0, scale: 1.12, duration: 3, repeat: -1, delay: i, ease: "sine.out"}));
+
+  gsap.utils.toArray("[data-reveal]").forEach(el =>
+    gsap.from(el, {y: 36, opacity: 0, duration: .8, ease: "power3.out", scrollTrigger: {trigger: el, start: "top 88%"}}));
+
+  gsap.utils.toArray("[data-fill]").forEach(el =>
+    gsap.from(el, {scaleX: 0, duration: 1.6, ease: "power2.out", scrollTrigger: {trigger: el, start: "top 90%"}}));
+
+  gsap.utils.toArray("#why [data-count]").forEach(el => {
+    const end = +el.dataset.count, o = {v: 0};
+    gsap.to(o, {v: end, duration: 1.6, ease: "power2.out", scrollTrigger: {trigger: el, start: "top 90%"},
+      onUpdate: () => el.textContent = Math.round(o.v)});
+  });
+
+  gsap.from("[data-step]", {y: 30, opacity: 0, duration: .7, stagger: .18, ease: "power3.out", scrollTrigger: {trigger: ".flow", start: "top 80%"}});
+  gsap.to("#flowfill", {scaleX: 1, duration: 1.4, ease: "power2.inOut", scrollTrigger: {trigger: ".flow", start: "top 80%"}});
+}
+</script>
 </body>
 </html>
