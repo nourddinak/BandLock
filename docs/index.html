@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BandLock — Force 5 GHz Wi-Fi on Android (free, open source)</title>
+<meta name="description" content="BandLock keeps your Android phone on fast 5 GHz and 6 GHz Wi-Fi instead of a slow 2.4 GHz access point with the same name. Smart roaming, automatic fallback, no root, no ads, open source.">
+<meta name="keywords" content="force 5GHz wifi android, 5 GHz only android, prefer 5GHz, disable 2.4GHz android, wifi band lock, BSSID lock, wifi repeater 2.4GHz problem, mesh wifi android, wifi 6E android, open source wifi app">
+<meta name="author" content="nourddinak">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#1E5AA8">
+<link rel="canonical" href="https://nourddinak.github.io/BandLock/">
+<link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+<link rel="icon" type="image/png" sizes="64x64" href="assets/favicon-64.png">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BandLock">
+<meta property="og:title" content="BandLock — Force 5 GHz Wi-Fi on Android">
+<meta property="og:description" content="Keep Android on fast 5 GHz Wi-Fi. Smart roaming, automatic fallback, no root, no ads. Free and open source.">
+<meta property="og:url" content="https://nourddinak.github.io/BandLock/">
+<meta property="og:image" content="https://nourddinak.github.io/BandLock/assets/social-preview.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="BandLock — Force 5 GHz Wi-Fi on Android">
+<meta name="twitter:description" content="Stop Android from falling back to slow 2.4 GHz Wi-Fi. Free, open source.">
+<meta name="twitter:image" content="https://nourddinak.github.io/BandLock/assets/social-preview.png">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "BandLock",
+  "description": "Android app that keeps the phone on 5 GHz or 6 GHz Wi-Fi instead of a slower 2.4 GHz access point with the same network name, with smart roaming and automatic fallback.",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Android 11+",
+  "softwareVersion": "1.0.0",
+  "license": "https://opensource.org/licenses/MIT",
+  "url": "https://nourddinak.github.io/BandLock/",
+  "downloadUrl": "https://github.com/nourddinak/BandLock/releases/latest/download/BandLock.apk",
+  "codeRepository": "https://github.com/nourddinak/BandLock",
+  "image": "https://nourddinak.github.io/BandLock/assets/logo-512.png",
+  "author": {"@type": "Person", "name": "nourddinak", "url": "https://github.com/nourddinak"},
+  "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type": "Question", "name": "How do I force 5 GHz Wi-Fi on Android?",
+     "acceptedAnswer": {"@type": "Answer", "text": "Android has no built-in 5 GHz-only option for networks that use the same name on both bands. BandLock pins the phone to the strongest 5 GHz access point and falls back automatically when 5 GHz is not available."}},
+    {"@type": "Question", "name": "Why does my Android phone keep connecting to 2.4 GHz?",
+     "acceptedAnswer": {"@type": "Answer", "text": "2.4 GHz often shows a stronger signal, so Android picks it even though 5 GHz is much faster. Repeaters that copy the network name make it worse."}},
+    {"@type": "Question", "name": "Does BandLock need root?",
+     "acceptedAnswer": {"@type": "Answer", "text": "No. It uses Android's official Wi-Fi suggestion API. Shizuku is optional and also works without root."}},
+    {"@type": "Question", "name": "Will I lose Wi-Fi if 5 GHz goes down?",
+     "acceptedAnswer": {"@type": "Answer", "text": "No. After about 30 seconds without a usable 5 GHz access point, BandLock releases the pin and Android connects normally, then re-locks when 5 GHz is back."}},
+    {"@type": "Question", "name": "Is BandLock free?",
+     "acceptedAnswer": {"@type": "Answer", "text": "Yes. It is free and open source under the MIT license, with no ads and no tracking."}}
+  ]
+}
+</script>
+<style>
+:root{
+  --bg:#f6f8fc;--surface:#ffffff;--surface2:#eef3fb;--text:#0f1b2d;--muted:#52627a;--line:#dfe6f1;
+  --brand:#1E5AA8;--brand2:#2F7BE5;--on-brand:#fff;--ok:#16794c;--warn:#a1520b;
+  --shadow:0 10px 30px rgba(20,40,80,.08);
+}
+@media (prefers-color-scheme: dark){:root{
+  --bg:#0b1220;--surface:#121b2d;--surface2:#16223a;--text:#e8eefa;--muted:#9aabc6;--line:#22304a;
+  --brand:#7fb0ff;--brand2:#a8c8ff;--on-brand:#06152e;--ok:#5fd39b;--warn:#ffb36b;
+  --shadow:0 10px 30px rgba(0,0,0,.35);
+}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif}
+a{color:var(--brand)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header.nav{position:sticky;top:0;z-index:5;backdrop-filter:saturate(1.4) blur(10px);background:color-mix(in srgb,var(--bg) 82%,transparent);border-bottom:1px solid var(--line)}
+header.nav .wrap{display:flex;align-items:center;gap:16px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;text-decoration:none;color:var(--text)}
+.brand img{width:32px;height:32px}
+.nav nav{margin-left:auto;display:flex;gap:20px;font-size:15px}
+.nav nav a{color:var(--muted);text-decoration:none}
+.nav nav a:hover{color:var(--text)}
+.hero{padding:72px 0 48px;display:grid;grid-template-columns:1.2fr .8fr;gap:48px;align-items:center}
+.eyebrow{display:inline-block;padding:4px 12px;border-radius:99px;background:var(--surface2);color:var(--brand);font-weight:600;font-size:14px}
+h1{font-size:clamp(36px,6vw,60px);line-height:1.05;margin:16px 0;letter-spacing:-.02em}
+h1 span{background:linear-gradient(90deg,var(--brand),var(--brand2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:20px;color:var(--muted);max-width:34ch}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:14px 22px;border-radius:14px;font-weight:700;text-decoration:none;border:1px solid var(--line)}
+.btn.primary{background:var(--brand);color:var(--on-brand);border-color:transparent;box-shadow:var(--shadow)}
+.btn.ghost{background:var(--surface);color:var(--text)}
+.small{font-size:14px;color:var(--muted);margin-top:12px}
+.phone{justify-self:center;width:min(300px,100%);aspect-ratio:9/18;border-radius:40px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow);padding:22px;display:flex;flex-direction:column;gap:14px}
+.card{background:var(--surface2);border-radius:20px;padding:16px}
+.row{display:flex;align-items:center;gap:12px}
+.ico{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:color-mix(in srgb,var(--brand) 18%,transparent);color:var(--brand);font-size:22px}
+.big{font-size:22px;font-weight:800}
+.mut{color:var(--muted);font-size:14px}
+.pills{display:flex;gap:6px;flex-wrap:wrap}
+.pill{padding:3px 10px;border-radius:99px;font-size:12px;font-weight:700;background:color-mix(in srgb,var(--brand) 18%,transparent);color:var(--brand)}
+.pill.alt{background:color-mix(in srgb,var(--ok) 18%,transparent);color:var(--ok)}
+section{padding:56px 0}
+h2{font-size:clamp(28px,4vw,38px);margin:0 0 12px;letter-spacing:-.01em}
+.sub{color:var(--muted);margin:0 0 32px;max-width:60ch}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:28px;box-shadow:var(--shadow)}
+.stat .num{font-size:48px;font-weight:900;line-height:1}
+.stat.bad .num{color:var(--warn)} .stat.good .num{color:var(--ok)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.feat{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:24px}
+.feat h3{margin:12px 0 6px;font-size:19px}
+.feat p{margin:0;color:var(--muted);font-size:15.5px}
+.steps{counter-reset:s;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.step{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:24px;position:relative}
+.step::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:36px;height:36px;border-radius:12px;background:var(--brand);color:var(--on-brand);font-weight:800;margin-bottom:12px}
+.step p{margin:0;color:var(--muted)}
+details{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px 22px;margin-bottom:12px}
+summary{cursor:pointer;font-weight:700;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";float:right;color:var(--muted)}
+details[open] summary::after{content:"–"}
+details p{color:var(--muted);margin:12px 0 0}
+.langs{display:flex;flex-wrap:wrap;gap:8px}
+.langs a{padding:8px 14px;border-radius:99px;background:var(--surface);border:1px solid var(--line);text-decoration:none;color:var(--text);font-size:15px}
+.final{text-align:center;background:linear-gradient(135deg,#1E5AA8,#2F7BE5);color:#fff;border-radius:32px;padding:56px 24px;margin:24px 0 56px}
+.final h2{color:#fff}.final p{color:#dbe8ff}
+.final .btn.primary{background:#fff;color:#1E5AA8}
+footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
+@media (max-width:820px){
+  .hero{grid-template-columns:1fr;padding-top:40px}.phone{display:none}
+  .grid,.steps,.compare{grid-template-columns:1fr}
+  .nav nav{display:none}
+}
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#"><img src="assets/logo.svg" alt="">BandLock</a>
+    <nav aria-label="Sections">
+      <a href="#why">Why</a><a href="#features">Features</a><a href="#how">How it works</a><a href="#faq">FAQ</a>
+      <a href="https://github.com/nourddinak/BandLock">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<div class="wrap">
+  <section class="hero" aria-labelledby="title">
+    <div>
+      <span class="eyebrow">Free · Open source · Android 11+</span>
+      <h1 id="title">Stay on <span>fast 5 GHz</span> Wi-Fi.</h1>
+      <p class="lead">BandLock stops Android from falling back to a slow 2.4 GHz access point that has the same network name. No root. No ads. No tracking.</p>
+      <div class="cta">
+        <a class="btn primary" href="https://github.com/nourddinak/BandLock/releases/latest/download/BandLock.apk">⬇ Download APK</a>
+        <a class="btn ghost" href="https://github.com/nourddinak/BandLock">★ View on GitHub</a>
+      </div>
+      <p class="small">GitHub Releases only · MIT license · 2.5 MB</p>
+    </div>
+    <div class="phone" aria-hidden="true">
+      <div class="card">
+        <div class="row"><div class="ico">🔒</div><div><div class="big">Locked</div><div class="mut">Home Wi-Fi</div></div></div>
+        <div class="pills" style="margin-top:12px"><span class="pill">5 GHz</span><span class="pill">ch 36</span><span class="pill alt">Internet ✓</span></div>
+        <div class="row" style="margin-top:14px;justify-content:space-between"><div><div class="mut">Signal</div><b>−62 dBm</b></div><div><div class="mut">Link</div><b>390 Mbit/s</b></div></div>
+      </div>
+      <div class="card"><div class="row" style="justify-content:space-between"><b>5 GHz lock</b><span class="pill">ON</span></div></div>
+      <div class="card"><div class="mut">Speed test</div><div class="big">203 Mbit/s</div></div>
+    </div>
+  </section>
+</div>
+
+<div class="wrap">
+  <section id="why" aria-labelledby="why-h">
+    <h2 id="why-h">Same name, very different speed</h2>
+    <p class="sub">Routers and repeaters often broadcast one network name on both 2.4 GHz and 5 GHz. Android treats them as one network and often picks 2.4 GHz. Most phones have no "5 GHz only" switch. Measured on the development phone:</p>
+    <div class="compare">
+      <div class="stat bad"><div class="mut">Repeater · 2.4 GHz</div><div class="num">~2</div><div>Mbit/s real download</div></div>
+      <div class="stat good"><div class="mut">5 GHz · locked by BandLock</div><div class="num">~203</div><div>Mbit/s real download</div></div>
+    </div>
+  </section>
+
+  <section id="features" aria-labelledby="feat-h">
+    <h2 id="feat-h">Everything it does</h2>
+    <p class="sub">Small, focused, and safe by default.</p>
+    <div class="grid">
+      <div class="feat"><div class="ico">🔒</div><h3>Locks to 5 / 6 GHz</h3><p>Pins the strongest 5 GHz or 6 GHz access point of the networks you pick.</p></div>
+      <div class="feat"><div class="ico">🔁</div><h3>Smart roaming</h3><p>Moves between router and repeaters only when one is clearly stronger (≥ 8 dB).</p></div>
+      <div class="feat"><div class="ico">🛟</div><h3>Never strands you</h3><p>No usable 5 GHz? It releases the pin, Android connects normally, and it re-locks later.</p></div>
+      <div class="feat"><div class="ico">📡</div><h3>See every access point</h3><p>Band, channel, signal and BSSID for every access point of every nearby network.</p></div>
+      <div class="feat"><div class="ico">⚡</div><h3>Tile & auto mode</h3><p>Toggle from Quick Settings. Auto mode keeps the lock across reboots.</p></div>
+      <div class="feat"><div class="ico">🔐</div><h3>Private by design</h3><p>No ads, no analytics. Passwords are encrypted with the Android Keystore and never leave the phone.</p></div>
+    </div>
+  </section>
+
+  <section id="how" aria-labelledby="how-h">
+    <h2 id="how-h">Set up in a minute</h2>
+    <p class="sub">Uses Android's official Wi-Fi suggestion API. Shizuku is optional for instant switching.</p>
+    <div class="steps">
+      <div class="step"><h3>Install</h3><p>Download the APK from GitHub Releases and open it.</p></div>
+      <div class="step"><h3>Allow</h3><p>Location (Android needs it to show Wi-Fi scans) and notifications.</p></div>
+      <div class="step"><h3>Pick & lock</h3><p>Choose your network, type its password once, done.</p></div>
+    </div>
+  </section>
+
+  <section id="faq" aria-labelledby="faq-h">
+    <h2 id="faq-h">FAQ</h2>
+    <details><summary>How do I force 5 GHz Wi-Fi on Android?</summary><p>Android has no built-in 5 GHz-only option for networks that use the same name on both bands. BandLock pins the phone to the strongest 5 GHz access point and falls back automatically when 5 GHz isn't available.</p></details>
+    <details><summary>Why does my phone keep connecting to 2.4 GHz?</summary><p>2.4 GHz often shows a stronger signal, so Android picks it even though 5 GHz is much faster. Repeaters that copy your network name make it worse.</p></details>
+    <details><summary>Do I need root?</summary><p>No. Shizuku support is optional and doesn't need root either.</p></details>
+    <details><summary>Will I lose Wi-Fi if 5 GHz goes down?</summary><p>No. After about 30 seconds without a usable 5 GHz access point, BandLock releases the pin and Android connects normally — then re-locks when 5 GHz is back.</p></details>
+    <details><summary>Does it work with mesh Wi-Fi, repeaters and Wi-Fi 6E?</summary><p>Yes. It roams between 5 GHz access points of the same network, and supports 6 GHz on phones that have it.</p></details>
+    <details><summary>Why does it need location permission?</summary><p>Android only shows Wi-Fi scan results to apps with location access. BandLock never records or sends your location.</p></details>
+  </section>
+
+  <section aria-labelledby="lang-h">
+    <h2 id="lang-h">Read in your language</h2>
+    <div class="langs">
+      <a href="https://github.com/nourddinak/BandLock#readme" hreflang="en">English</a>
+      <a href="https://github.com/nourddinak/BandLock/blob/main/docs/i18n/README.es.md" hreflang="es">Español</a>
+      <a href="https://github.com/nourddinak/BandLock/blob/main/docs/i18n/README.fr.md" hreflang="fr">Français</a>
+      <a href="https://github.com/nourddinak/BandLock/blob/main/docs/i18n/README.de.md" hreflang="de">Deutsch</a>
+      <a href="https://github.com/nourddinak/BandLock/blob/main/docs/i18n/README.pt-BR.md" hreflang="pt-BR">Português</a>
+      <a href="https://github.com/nourddinak/BandLock/blob/main/docs/i18n/README.it.md" hreflang="it">Italiano</a>
+      <a href="https://github.com/nourddinak/BandLock/blob/main/docs/i18n/README.ru.md" hreflang="ru">Русский</a>
+      <a href="https://github.com/nourddinak/BandLock/blob/main/docs/i18n/README.ar.md" hreflang="ar">العربية</a>
+      <a href="https://github.com/nourddinak/BandLock/blob/main/docs/i18n/README.zh-CN.md" hreflang="zh-CN">中文</a>
+      <a href="https://github.com/nourddinak/BandLock/blob/main/docs/i18n/README.ja.md" hreflang="ja">日本語</a>
+      <a href="https://github.com/nourddinak/BandLock/blob/main/docs/i18n/README.ko.md" hreflang="ko">한국어</a>
+      <a href="https://github.com/nourddinak/BandLock/blob/main/docs/i18n/README.hi.md" hreflang="hi">हिन्दी</a>
+      <a href="https://github.com/nourddinak/BandLock/blob/main/docs/i18n/README.tr.md" hreflang="tr">Türkçe</a>
+      <a href="https://github.com/nourddinak/BandLock/blob/main/docs/i18n/README.id.md" hreflang="id">Bahasa Indonesia</a>
+    </div>
+  </section>
+
+  <section class="final" aria-labelledby="dl-h">
+    <h2 id="dl-h">Get BandLock</h2>
+    <p>Free and open source. Android 11 or newer.</p>
+    <div class="cta" style="justify-content:center">
+      <a class="btn primary" href="https://github.com/nourddinak/BandLock/releases/latest/download/BandLock.apk">⬇ Download APK</a>
+    </div>
+  </section>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© BandLock contributors · <a href="https://github.com/nourddinak/BandLock/blob/main/LICENSE">MIT license</a></span>
+    <span><a href="https://github.com/nourddinak/BandLock">Source</a> · <a href="https://github.com/nourddinak/BandLock/releases">Releases</a> · <a href="https://github.com/nourddinak/BandLock/issues">Report an issue</a></span>
+  </div>
+</footer>
+</body>
+</html>
