@@ -207,6 +207,19 @@ Needs JDK 17+ and the Android SDK (compileSdk 36). The APK lands in `app/build/o
 
 Bug reports and test results from different phone brands are very welcome. Include your phone model, Android version and what happened. Please **never post passwords, BSSIDs or MAC addresses** in issues.
 
+### 🔑 Want to work on BandLock 2?
+
+BandLock 2's code is private, but help is welcome: features, fixes, translations, design or testing.
+**[Request access →](https://github.com/nourddinak/BandLock/issues/new?template=v2-access.yml)** Fill in the short form; if it's a good fit, you'll get an invite on GitHub.
+
+### 👥 Contributors
+
+Thanks to everyone who helps make BandLock better.
+
+<a href="https://github.com/nourddinak/BandLock/graphs/contributors">
+  <img src="https://contrib.rocks/image?repo=nourddinak/BandLock" alt="Contributors">
+</a>
+
 ## 📄 License
 
 BandLock 1.x source: [MIT](LICENSE) © BandLock contributors

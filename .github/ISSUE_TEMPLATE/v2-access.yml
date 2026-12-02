@@ -1,0 +1,36 @@
+name: Work on BandLock 2
+description: Ask to join the BandLock 2 team and get access to its private code.
+title: "[BandLock 2] Access request: "
+labels: ["v2-access"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        BandLock 2 is closed source. If you'd like to help build it, tell us a bit about yourself.
+        **Don't post passwords, emails or other private details here.** If you're accepted, you'll get an invite on GitHub.
+  - type: textarea
+    id: help
+    attributes:
+      label: What would you like to work on?
+      description: For example a feature, a bug fix, translations, design or testing on your phone.
+    validations:
+      required: true
+  - type: textarea
+    id: experience
+    attributes:
+      label: Your experience
+      description: Kotlin, Jetpack Compose, Android Wi-Fi, or anything else useful. Links to your GitHub projects help.
+    validations:
+      required: true
+  - type: input
+    id: phone
+    attributes:
+      label: Your phone (optional)
+      description: Model and Android version, if you can test on it.
+  - type: checkboxes
+    id: agree
+    attributes:
+      label: Private code
+      options:
+        - label: I won't share or publish BandLock 2's code.
+          required: true
