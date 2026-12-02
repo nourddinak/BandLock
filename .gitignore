@@ -15,3 +15,6 @@ keystore.properties
 keystore/
 keystore.properties
 dist/
+
+# BandLock 2 rewrite: own git history, not part of this repo yet
+/v2/
