@@ -1,7 +1,8 @@
 > [!IMPORTANT]
-> **📣 A brand-new app is coming soon.**
-> It has the same goal as BandLock (keeping your phone on the Wi-Fi band you want) but is rebuilt from scratch to be **simpler, smoother and better**. It will be a **separate new app**, not a BandLock update.
-> **Stay tuned:** ⭐ Star or 👁️ Watch this repo to hear when it launches. BandLock keeps working in the meantime.
+> **🎉 BandLock 2.0 is out!**
+> Rebuilt from scratch: **simpler, smoother, better.** New design with a pure black dark mode, a quick setup wizard, 5G or 2.4G for each network, a **Fix it** button that repairs problems for you, and a phone MAC switch.
+> **[⬇️ Download BandLock 2.0](https://github.com/nourddinak/BandLock/releases/latest/download/BandLock.apk)**. It installs over 1.x; add your networks again after updating.
+> The source code in this repo is BandLock 1.x.
 
 <div align="center">
 
