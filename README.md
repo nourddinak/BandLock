@@ -1,3 +1,8 @@
+> [!IMPORTANT]
+> **📣 A brand-new app is coming soon.**
+> It has the same goal as BandLock (keeping your phone on the Wi-Fi band you want) but is rebuilt from scratch to be **simpler, smoother and better**. It will be a **separate new app**, not a BandLock update.
+> **Stay tuned:** ⭐ Star or 👁️ Watch this repo to hear when it launches. BandLock keeps working in the meantime.
+
 <div align="center">
 
 <img src="docs/assets/logo.svg" width="128" height="128" alt="BandLock logo">
