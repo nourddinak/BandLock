@@ -25,7 +25,7 @@ import java.net.URL
 private const val TEST_URL = "https://speed.cloudflare.com/__down?bytes=25000000"
 private const val MAX_MS = 20_000L
 
-/** Downloads up to 25 MB (stops after 20 s). Returns bytes per second. The app's only network call. */
+/** Downloads up to 25 MB (stops after 20 s). Returns bytes per second. */
 suspend fun runSpeedTest(): Double = withContext(Dispatchers.IO) {
     val c = URL(TEST_URL).openConnection() as HttpURLConnection
     c.connectTimeout = 10_000; c.readTimeout = 10_000; c.useCaches = false

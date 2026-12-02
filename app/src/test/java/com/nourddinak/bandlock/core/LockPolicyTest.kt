@@ -33,8 +33,8 @@ class LockPolicyTest {
     }
 
     @Test fun bestNeverPicks24EvenIfStrongest() {
-        assertEquals(router5, LockPolicy.bestFast(listOf(repeater24, router5, repeater5), -80))
-        assertNull(LockPolicy.bestFast(listOf(repeater24), -80))
+        assertEquals(router5, LockPolicy.best(listOf(repeater24, router5, repeater5), -80))
+        assertNull(LockPolicy.best(listOf(repeater24), -80))
     }
 
     @Test fun freshLockPinsStrongest5() {
@@ -131,5 +131,30 @@ class LockPolicyTest {
             assertTrue(d.action !is Action.Pin)
             s = d.state; t += 10_000
         }
+    }
+
+    // 2.4 GHz mode (issue #1): same rules, opposite band.
+    private val slow = PolicyConfig(target = TargetBand.SLOW)
+
+    @Test fun slowModeBestNeverPicks5EvenIfStrongest() {
+        val strong5 = router5.copy(rssi = -30)
+        assertEquals(repeater24, LockPolicy.best(listOf(strong5, repeater24), -80, TargetBand.SLOW))
+        assertNull(LockPolicy.best(listOf(strong5, repeater5), -80, TargetBand.SLOW))
+    }
+
+    @Test fun slowModePins24() {
+        val d = LockPolicy.decide(ssid, LockState(), listOf(router5, repeater24), null, 0, slow)
+        assertEquals(Action.Pin(repeater24.bssid), d.action)
+    }
+
+    @Test fun slowModeWithout24FallsBack() {
+        val d = LockPolicy.decide(ssid, LockState(), listOf(router5, repeater5), null, 0, slow)
+        assertEquals(Action.Release, d.action)
+    }
+
+    @Test fun slowModeStaysOnPinned24() {
+        val s = LockState(pinned = repeater24.bssid)
+        val d = LockPolicy.decide(ssid, s, listOf(router5, repeater24), conn(repeater24.bssid, 2437, -40), 0, slow)
+        assertEquals(Action.None, d.action)
     }
 }

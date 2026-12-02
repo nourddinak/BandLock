@@ -23,7 +23,7 @@ class LockTile : TileService() {
         tile.state = if (s.lockOn) Tile.STATE_ACTIVE else Tile.STATE_INACTIVE
         tile.subtitle = when {
             s.networks.isEmpty() -> "Set up"
-            s.lockOn -> "5 GHz lock on"
+            s.lockOn -> "Lock on"
             else -> "Off"
         }
         tile.updateTile()

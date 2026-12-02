@@ -1,4 +1,4 @@
 <resources>
     <string name="app_name">BandLock</string>
-    <string name="tile_label">5 GHz lock</string>
+    <string name="tile_label">Band lock</string>
 </resources>

@@ -38,6 +38,8 @@ class SuggestionPinner(context: Context) {
             WifiManager.STATUS_NETWORK_SUGGESTIONS_SUCCESS else status
     }
 
+    fun has(ssid: String) = ours(ssid).isNotEmpty()
+
     fun remove(ssid: String) {
         ours(ssid).takeIf { it.isNotEmpty() }?.let { wm.removeNetworkSuggestions(it) }
     }

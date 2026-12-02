@@ -39,7 +39,7 @@ class LockService : Service() {
         val ssid = suggestion.ssid?.removeSurrounding("\"") ?: return@SuggestionConnectionStatusListener
         Log.w(TAG, "password rejected for $ssid")
         Store.get(this).updateNetwork(ssid) { it.copy(authFailed = true) }
-        Notices.problem(this, "$ssid rejected the password. Open BandLock and enter it again.")
+        Notices.wrongPassword(this, ssid)
     }
     private val scanReceiver = object : BroadcastReceiver() {
         override fun onReceive(c: Context, i: Intent) = post()

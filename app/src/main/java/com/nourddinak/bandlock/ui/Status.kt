@@ -19,22 +19,29 @@ import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.dp
+import com.nourddinak.bandlock.Lock
 import com.nourddinak.bandlock.core.Band
+import com.nourddinak.bandlock.core.TargetBand
 import com.nourddinak.bandlock.core.bandOf
 import com.nourddinak.bandlock.core.channelOf
 import com.nourddinak.bandlock.data.Snapshot
 import com.nourddinak.bandlock.wifi.SuggestionPinner
 import com.nourddinak.bandlock.wifi.WifiReader
 
-private const val STATES_INFO =
-    "Locked: pinned to the strongest 5/6 GHz access point of this network.\n\n" +
-        "Fallback: no usable 5/6 GHz access point, so Android picks normally (2.4 GHz is fine then). " +
+private fun statesInfo(band: String) =
+    "Locked: pinned to the strongest $band access point of this network.\n\n" +
+        "Fallback: no usable $band access point, so Android picks normally (any band is fine then). " +
         "BandLock re-locks by itself when one is back.\n\n" +
         "Off: Android chooses access points by itself."
 
@@ -67,12 +74,12 @@ fun StatusCard(snap: Snapshot) {
                     Text(title, style = MaterialTheme.typography.headlineSmall)
                     Text(conn?.ssid ?: "Not connected", style = MaterialTheme.typography.bodyLarge, color = c.onSurfaceVariant)
                 }
-                InfoIcon("Lock states", STATES_INFO)
+                InfoIcon("Lock states", statesInfo((net?.target ?: snap.target).label))
             }
             if (conn != null && info != null) {
                 val band = bandOf(conn.freqMhz)
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Pill(band.label, if (band == Band.GHZ_2_4) c.tertiaryContainer else c.primaryContainer)
+                    Pill(band.label, if ((band == Band.GHZ_2_4) == ((net?.target ?: snap.target) == TargetBand.SLOW)) c.primaryContainer else c.tertiaryContainer)
                     Pill("ch ${channelOf(conn.freqMhz)}")
                     Pill(if (conn.validated) "Internet ✓" else "No internet", if (conn.validated) c.secondaryContainer else c.errorContainer)
                 }
@@ -98,10 +105,26 @@ fun Warnings(snap: Snapshot) {
     val locLauncher = rememberLauncherForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) {}
     val here = snap.networks.find { it.ssid == conn?.ssid }
 
-    snap.networks.filter { it.authFailed }.forEach {
-        Warning("Wrong password for ${it.ssid}", "The network rejected the password. Tap Add, pick ${it.ssid} and enter it again.")
+    // Wrong password: offer to retype it here, and open the box by itself once per app visit.
+    val failed = snap.networks.filter { it.authFailed }.map { it.ssid }
+    var retype by remember { mutableStateOf<String?>(null) }
+    var autoShown by rememberSaveable { mutableStateOf(emptyList<String>()) }
+    LaunchedEffect(failed) {
+        val next = failed.firstOrNull { it !in autoShown }
+        if (retype == null && next != null) { retype = next; autoShown = autoShown + next }
     }
-    if (!WifiReader.supports5GHz(ctx))
+    failed.forEach { ssid ->
+        Warning("Wrong password for $ssid",
+            "The network rejected the password you entered, so BandLock can't connect to it. Retype it; passwords are case-sensitive.",
+            "Retype") { retype = ssid }
+    }
+    retype?.let { ssid ->
+        RetypePasswordDialog(ssid, onDismiss = { retype = null }) { pw ->
+            Lock.retypePassword(ctx, ssid, pw)
+            retype = null
+        }
+    }
+    if (snap.networks.any { it.target == TargetBand.FAST } && !WifiReader.supports5GHz(ctx))
         Warning("This phone has no 5 GHz Wi-Fi", "BandLock can't help on a 2.4 GHz-only phone.")
     if (!locAllowed)
         Warning("Location permission needed",
@@ -117,11 +140,24 @@ fun Warnings(snap: Snapshot) {
         Warning("Allow BandLock's suggestions", "Android shows a notification asking whether BandLock may suggest Wi-Fi networks. Tap Allow there.")
     if (approval == SuggestionPinner.Approval.REJECTED)
         Warning("Suggestions declined", "You declined BandLock's Wi-Fi suggestions, so it can't pin access points. Re-allow it in Android's Wi-Fi settings, or reinstall BandLock.")
-    if (snap.lockOn && here?.state?.stuck == true)
+    val aps = remember(tick) { WifiReader.accessPoints(ctx) }
+    val inTheWay = savedCopyInTheWay(snap.lockOn, snap.networks, conn, aps, snap.deviceMac)
+    if (inTheWay != null) {
+        val locked = snap.networks.any { it.ssid == inTheWay }
+        val want = snap.networks.filter { it.ssid != inTheWay }.joinToString(" or ") { it.ssid }
+        Warning(
+            "Forget \"$inTheWay\" in Wi-Fi settings",
+            if (locked) "Your phone joined your own saved copy of $inTheWay, and Android always prefers networks you saved yourself over BandLock's. " +
+                "Forget it once (Wi-Fi settings › $inTheWay › Forget). BandLock reconnects with the password you gave it."
+            else "Your phone joined your own saved network $inTheWay instead of $want through BandLock. Android always prefers networks you saved yourself. " +
+                "Forget $inTheWay in Wi-Fi settings (or add it to BandLock too) and the phone moves over by itself.",
+            "Wi-Fi",
+        ) { Perms.openWifiSettings(ctx) }
+    } else if (snap.lockOn && here?.state?.stuck == true)
         Warning(
             "Your saved copy is in the way",
             "The phone is on another access point of ${here.ssid}, usually because Android prefers your own saved copy of the network. " +
-                "In Wi-Fi settings tap ${here.ssid} › Forget; BandLock then reconnects on 5 GHz with the password you entered. Shizuku can also switch instantly.",
+                "In Wi-Fi settings tap ${here.ssid} › Forget; BandLock then reconnects on ${here.target.label} with the password you entered. Shizuku can also switch instantly.",
             "Wi-Fi",
         ) { Perms.openWifiSettings(ctx) }
 }

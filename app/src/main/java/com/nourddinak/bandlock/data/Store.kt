@@ -1,8 +1,10 @@
 package com.nourddinak.bandlock.data
 
 import android.content.Context
+import com.nourddinak.bandlock.Release
 import com.nourddinak.bandlock.core.LockState
 import com.nourddinak.bandlock.core.Security
+import com.nourddinak.bandlock.core.TargetBand
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import org.json.JSONArray
@@ -16,6 +18,8 @@ data class LockedNetwork(
     val shizukuTouched: Boolean = false,
     /** Android reported an authentication failure for this network's suggestion. */
     val authFailed: Boolean = false,
+    /** Band this network is locked to. */
+    val target: TargetBand = TargetBand.FAST,
 )
 
 data class Snapshot(
@@ -23,6 +27,14 @@ data class Snapshot(
     val lockOn: Boolean = false,
     val autoMode: Boolean = false,
     val onboarded: Boolean = false,
+    /** Band last picked; the default for the next network added (and for data from before per-network bands). */
+    val target: TargetBand = TargetBand.FAST,
+    /** Connect with the phone's real MAC instead of a randomized one. Needs Shizuku. */
+    val deviceMac: Boolean = false,
+    /** Automatic background check for a newer release on GitHub. On unless the user turns it off. */
+    val autoUpdateCheck: Boolean = true,
+    /** The user dismissed the "forget your own saved copies" tip. */
+    val forgetTipDone: Boolean = false,
 )
 
 /** App settings and lock state. Passwords are stored separately, Keystore-encrypted. */
@@ -40,6 +52,10 @@ class Store private constructor(ctx: Context) {
             .putBoolean("lockOn", s.lockOn)
             .putBoolean("autoMode", s.autoMode)
             .putBoolean("onboarded", s.onboarded)
+            .putString("target", s.target.name)
+            .putBoolean("deviceMac", s.deviceMac)
+            .putBoolean("autoUpdateCheck", s.autoUpdateCheck)
+            .putBoolean("forgetTipDone", s.forgetTipDone)
             .apply()
         _snap.value = s
     }
@@ -55,16 +71,37 @@ class Store private constructor(ctx: Context) {
 
     fun password(ssid: String): String? = prefs.getString(pwKey(ssid), null)?.let(Secrets::decrypt)
 
+    fun lastUpdateCheck(): Long = prefs.getLong("lastUpdateCheck", 0)
+
+    /** Remembers when GitHub was last asked and what it answered. */
+    fun markUpdateCheck(r: Release) = prefs.edit()
+        .putLong("lastUpdateCheck", System.currentTimeMillis())
+        .putString("lastRelease", JSONObject().put("v", r.version).put("apk", r.apkUrl).put("page", r.pageUrl).put("notes", r.notes).toString())
+        .apply()
+
+    fun lastRelease(): Release? = runCatching {
+        val o = JSONObject(prefs.getString("lastRelease", null)!!)
+        Release(o.getString("v"), o.getString("apk"), o.getString("page"), o.optString("notes"))
+    }.getOrNull()
+
+    fun notifiedVersion(): String? = prefs.getString("notifiedVersion", null)
+    fun markNotified(version: String) = prefs.edit().putString("notifiedVersion", version).apply()
+
     private fun pwKey(ssid: String) = "pw:$ssid"
 
     private fun load(): Snapshot {
         val arr = JSONArray(prefs.getString("networks", "[]"))
-        val nets = (0 until arr.length()).mapNotNull { runCatching { fromJson(arr.getJSONObject(it)) }.getOrNull() }
+        val legacy = runCatching { TargetBand.valueOf(prefs.getString("target", null)!!) }.getOrDefault(TargetBand.FAST)
+        val nets = (0 until arr.length()).mapNotNull { runCatching { fromJson(arr.getJSONObject(it), legacy) }.getOrNull() }
         return Snapshot(
             nets,
             prefs.getBoolean("lockOn", false),
             prefs.getBoolean("autoMode", false),
             prefs.getBoolean("onboarded", false),
+            legacy,
+            prefs.getBoolean("deviceMac", false),
+            prefs.getBoolean("autoUpdateCheck", true),
+            prefs.getBoolean("forgetTipDone", false),
         )
     }
 
@@ -72,9 +109,9 @@ class Store private constructor(ctx: Context) {
         .put("ssid", n.ssid).put("security", n.security.name)
         .put("pinned", n.state.pinned).put("fallbackSince", n.state.fallbackSince)
         .put("troubleSince", n.state.troubleSince).put("stuck", n.state.stuck)
-        .put("shizukuTouched", n.shizukuTouched).put("authFailed", n.authFailed)
+        .put("shizukuTouched", n.shizukuTouched).put("authFailed", n.authFailed).put("target", n.target.name)
 
-    private fun fromJson(o: JSONObject) = LockedNetwork(
+    private fun fromJson(o: JSONObject, legacy: TargetBand) = LockedNetwork(
         o.getString("ssid"),
         Security.valueOf(o.getString("security")),
         LockState(
@@ -85,6 +122,7 @@ class Store private constructor(ctx: Context) {
         ),
         o.optBoolean("shizukuTouched"),
         o.optBoolean("authFailed"),
+        runCatching { TargetBand.valueOf(o.getString("target")) }.getOrDefault(legacy),
     )
 
     companion object {

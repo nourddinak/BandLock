@@ -46,7 +46,9 @@ Most phones have no "5 GHz only" switch. **BandLock adds one — per network, sa
 - 📡 **Network picker** — every nearby access point grouped by name, with band, channel, signal (dBm) and BSSID.
 - 📊 **Status + speed test** — SSID, BSSID, band, channel, signal, Rx/Tx link speed, lock state, and a one-tap download test.
 - ⚡ **Quick Settings tile** and **Auto mode** that re-arms the lock after a reboot.
-- ⚙️ **Optional Shizuku** support for instant switching.
+- 📶 **2.4 GHz mode** — flip *Lock to* to 2.4 GHz for longer range, or for phones whose driver misbehaves on 5 GHz. Same roaming and fallback rules.
+- ⚙️ **Optional Shizuku** support for instant switching, and for connecting with the phone's **real (device) MAC** instead of a randomized one (Android 12+).
+- 🔔 **Updates** — checks GitHub Releases in the background and shows an *Update available* sheet with a one-tap download.
 - 🧹 **One-tap undo** — unlock a network, or *Remove everything* to restore normal Android behaviour.
 
 ## Install
@@ -63,10 +65,10 @@ Requires **Android 11 or newer** (API 30+) and a phone with 5 GHz Wi-Fi. BandLoc
 
 1. **Permissions** — *Location* ("While using the app"), *location services on*, and *notifications*.
    *Why location?* Android only shows Wi-Fi scan results to apps that have location access. BandLock never records where you are.
-2. **Shizuku** *(optional)* — skip it if you don't use it.
-3. **Pick your network** and enter its password once. Android doesn't let apps read saved passwords; yours is encrypted with the Android Keystore and never leaves the phone.
-4. **Allow suggestions** — Android shows a one-time notification asking whether BandLock may suggest networks. Tap *Allow*.
-5. **If your own saved copy of the network is in the way**, BandLock tells you. Open Wi-Fi settings, tap the network › *Forget*. BandLock reconnects on 5 GHz with the password you entered. (BandLock never forgets networks for you.)
+2. **Pick your Wi-Fi** — tap the network you know the password for. On its page choose **5 GHz or 2.4 GHz** for that network, type the password once, and tap **Connect**. Android doesn't let apps read saved passwords; yours is encrypted with the Android Keystore and never leaves the phone.
+3. **Connect** — a live guide watches the connection and tells you the one thing to do, if any: tap *Allow* on Android's "allow suggestions" notification, or **Forget your own saved copy** of the network in Wi-Fi settings (Android always prefers networks you saved yourself, and apps can't forget them for you). It shows *Connected* when you're done.
+
+Later, tap any network on the home screen to change its band or password. If the wrong password was entered, BandLock asks you to retype it.
 
 Turn on **Auto mode** (needs location *"Allow all the time"*) if the lock should come back after a reboot.
 
@@ -100,6 +102,8 @@ The decision logic is a small pure-Kotlin function ([`LockPolicy.kt`](app/src/ma
 
 [Shizuku](https://shizuku.rikka.app/) lets apps run a few system commands with adb-level rights, without root. With Shizuku running, BandLock calls `cmd wifi connect-network … -b <bssid>` to **switch immediately** instead of waiting for Android to re-select. It does this by updating Android's saved entry for the network (pinned, auto-join off); *Unlock* and *Remove everything* put it back.
 
+**Use device MAC** (Android 12+, needs Shizuku): Android only lets regular apps suggest networks with a randomized MAC. With this on, BandLock keeps each network as a single entry in Android's saved list with `-r none` (the phone's real MAC), pinned and moved between access points through Shizuku, and removes its own suggestion so Android can't fall back to the randomized one — handy for MAC filtering or DHCP reservations. If Shizuku stops, BandLock brings its suggestion back (randomized MAC) so you stay connected.
+
 Non-root Shizuku **stops when the phone restarts**. BandLock keeps working without it and always shows the real Shizuku state.
 
 ## Permissions
@@ -117,7 +121,7 @@ Non-root Shizuku **stops when the phone restarts**. BandLock keeps working witho
 ## Privacy & security
 
 - No ads, no analytics, no crash reporting, no accounts.
-- The only network request is the speed test (`speed.cloudflare.com`), and only when you tap it.
+- The only network requests are the speed test (`speed.cloudflare.com`) when you tap it, and the update check (`api.github.com`), which runs when you open the app and every 12 hours in the background. It sends nothing about you; turn it off under *Advanced › Updates*.
 - Wi-Fi passwords are encrypted with an AES-GCM key held in the **Android Keystore**, excluded from backups, and never logged or exported.
 - Fully open source under the MIT license — read every line.
 

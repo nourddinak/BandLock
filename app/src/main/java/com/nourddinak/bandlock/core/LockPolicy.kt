@@ -20,12 +20,22 @@ sealed interface Action {
 
 data class Decision(val action: Action, val state: LockState)
 
+/** The band(s) the lock pins to. Everything else is only used in fallback. */
+enum class TargetBand(val label: String) {
+    FAST("5 GHz"),
+    SLOW("2.4 GHz");
+
+    fun matches(ap: AccessPoint) = if (this == FAST) ap.fast else !ap.fast
+}
+
 data class PolicyConfig(
-    /** Below this a 5/6 GHz AP counts as unusable. */
+    /** Which band to lock to. */
+    val target: TargetBand = TargetBand.FAST,
+    /** Below this a target-band AP counts as unusable. */
     val minRssi: Int = -80,
     /** Extra dB needed to re-lock after a fallback, so it doesn't bounce at the edge. */
     val relockMargin: Int = 5,
-    /** Roam to another 5/6 GHz AP only if it is this much stronger. */
+    /** Roam to another target-band AP only if it is this much stronger. */
     val hysteresisDb: Int = 8,
     /** How long a problem must last before falling back. */
     val graceMs: Long = 30_000,
@@ -35,9 +45,9 @@ data class PolicyConfig(
 
 object LockPolicy {
 
-    /** Strongest usable 5/6 GHz AP. Never returns a 2.4 GHz AP. */
-    fun bestFast(aps: List<AccessPoint>, minRssi: Int): AccessPoint? =
-        aps.filter { it.fast && it.rssi >= minRssi }.maxByOrNull { it.rssi }
+    /** Strongest usable AP on [target]. Never returns an AP on another band. */
+    fun best(aps: List<AccessPoint>, minRssi: Int, target: TargetBand = TargetBand.FAST): AccessPoint? =
+        aps.filter { target.matches(it) && it.rssi >= minRssi }.maxByOrNull { it.rssi }
 
     /**
      * @param aps recent scan results for this network's SSID only.
@@ -51,7 +61,7 @@ object LockPolicy {
         now: Long,
         c: PolicyConfig = PolicyConfig(),
     ): Decision {
-        val best = bestFast(aps, c.minRssi)
+        val best = best(aps, c.minRssi, c.target)
 
         if (s.pinned == null) {
             val inFallback = s.fallbackSince != null

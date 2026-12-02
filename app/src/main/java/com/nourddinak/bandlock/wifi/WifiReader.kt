@@ -42,8 +42,16 @@ object WifiReader {
         return Connection(
             ssid, bssid, i.frequency, i.rssi,
             validated = caps?.hasCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED) == true,
+            viaBandLock = ephemeral(i),
         )
     }
+
+    // shortcut: no public getter says which app's network the phone joined (the package name is
+    // redacted for apps), but WifiInfo.toString() shows "Ephemeral: true" for app-suggested
+    // networks and false for the user's own saved ones. Null if the field is missing.
+    private val ephemeralRegex = Regex("""Ephemeral: (true|false)""")
+
+    fun ephemeral(i: WifiInfo): Boolean? = ephemeralRegex.find(i.toString())?.groupValues?.get(1)?.toBooleanStrict()
 
     @Suppress("DEPRECATION") // allNetworks: activeNetwork may be cellular while Wi-Fi has no internet.
     private fun wifiCaps(ctx: Context): NetworkCapabilities? {

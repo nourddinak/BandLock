@@ -31,21 +31,47 @@ object ShizukuShell {
 
     fun requestPermission() = runCatching { Shizuku.requestPermission(1) }
 
-    /** Connects to [bssid] now. Returns true if the command reported success. */
-    fun connect(ssid: String, security: Security, password: String?, bssid: String): Boolean {
+    /**
+     * Connects to [bssid] now. Returns true if the command reported success.
+     *
+     * With [deviceMac] the saved entry uses the phone's real MAC (`-r none`) and keeps auto-join on,
+     * so Android keeps rejoining through it instead of through the suggestion, which always uses a
+     * randomized MAC. If Shizuku is gone at fallback time, the unpinned suggestion still covers
+     * every other access point, so the user is never stranded.
+     */
+    fun connect(ssid: String, security: Security, password: String?, bssid: String, deviceMac: Boolean = false): Boolean {
         val sec = security.shell ?: return false
         val args = buildList {
             add("cmd"); add("wifi"); add("connect-network"); add(ssid); add(sec)
             if (security.needsPassword) add(password ?: return false)
             add("-b"); add(bssid)
+            if (deviceMac) { add("-r"); add("none") }
             // Auto-join off: this saved entry is only used for the instant switch; the persistent
             // pin is the app's suggestion, which BandLock can still release without Shizuku.
-            add("-d")
+            else add("-d")
         }
         val (code, out) = run(args) ?: return false
         Log.i(TAG, "shizuku connect-network exit=$code: ${out.take(200)}") // never log args: password
         return code == 0 && !out.contains("error", ignoreCase = true)
     }
+
+    /**
+     * Writes the saved entry pinned to [bssid] with the real MAC and auto-join on, without
+     * connecting. Only for when the phone isn't on [ssid] (it replaces the entry).
+     */
+    fun save(ssid: String, security: Security, password: String?, bssid: String): Boolean {
+        val sec = security.shell ?: return false
+        savedNetworkIds(ssid).forEach { run(listOf("cmd", "wifi", "forget-network", it)) }
+        val args = buildList {
+            add("cmd"); add("wifi"); add("add-network"); add(ssid); add(sec)
+            if (security.needsPassword) add(password ?: return false)
+            add("-b"); add(bssid); add("-r"); add("none")
+        }
+        return run(args)?.first == 0
+    }
+
+    /** Removes Android's saved entries for [ssid]. */
+    fun forget(ssid: String) = savedNetworkIds(ssid).forEach { run(listOf("cmd", "wifi", "forget-network", it)) }
 
     /** Lists `cmd wifi list-networks` ids for [ssid]. */
     fun savedNetworkIds(ssid: String): List<String> {
@@ -56,13 +82,17 @@ object ShizukuShell {
         }.distinct()
     }
 
-    /** Puts Android's saved entry for [ssid] back to normal: no BSSID pin, auto-join on. */
-    fun restore(ssid: String, security: Security, password: String?): Boolean {
+    /**
+     * Puts Android's saved entry for [ssid] back to normal: no BSSID pin, auto-join on. With
+     * [deviceMac] it keeps the phone's real MAC. Also used for fallback in device-MAC mode.
+     */
+    fun restore(ssid: String, security: Security, password: String?, deviceMac: Boolean = false): Boolean {
         val sec = security.shell ?: return false
         savedNetworkIds(ssid).forEach { run(listOf("cmd", "wifi", "forget-network", it)) }
         val args = buildList {
             add("cmd"); add("wifi"); add("add-network"); add(ssid); add(sec)
             if (security.needsPassword) add(password ?: return false)
+            if (deviceMac) { add("-r"); add("none") }
         }
         return run(args)?.first == 0
     }

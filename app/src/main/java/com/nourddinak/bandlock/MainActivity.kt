@@ -12,6 +12,7 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         Notices.createChannels(this)
+        Updater.schedule(this)
         setContent { BandLockTheme { App() } }
     }
 }

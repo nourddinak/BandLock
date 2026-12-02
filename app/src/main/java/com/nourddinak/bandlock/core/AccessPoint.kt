@@ -63,4 +63,9 @@ data class Connection(
     val freqMhz: Int,
     val rssi: Int,
     val validated: Boolean,
+    /**
+     * True: joined through an app's suggestion (BandLock's, for a locked network). False: through
+     * Android's own saved entry, which Android always prefers. Null: this Android version doesn't say.
+     */
+    val viaBandLock: Boolean? = null,
 )

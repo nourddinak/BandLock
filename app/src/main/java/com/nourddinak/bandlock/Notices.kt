@@ -11,6 +11,8 @@ object Notices {
     const val STATUS_ID = 1
     private const val FALLBACK_ID = 2
     private const val PROBLEM_ID = 3
+    private const val UPDATE_ID = 4
+    private const val UPDATES = "updates"
     private const val STATUS = "status"
     private const val ALERTS = "alerts"
 
@@ -21,6 +23,7 @@ object Notices {
             listOf(
                 NotificationChannel(STATUS, "Lock status", NotificationManager.IMPORTANCE_LOW),
                 NotificationChannel(ALERTS, "Fallback notices", NotificationManager.IMPORTANCE_DEFAULT),
+                NotificationChannel(UPDATES, "App updates", NotificationManager.IMPORTANCE_DEFAULT),
             )
         )
     }
@@ -36,6 +39,7 @@ object Notices {
             .setStyle(Notification.BigTextStyle().bigText(text))
             .setContentIntent(open)
             .setOnlyAlertOnce(true)
+            .setAutoCancel(channel != STATUS)
             .build()
     }
 
@@ -43,15 +47,23 @@ object Notices {
 
     fun updateStatus(ctx: Context, text: String) = post(ctx, STATUS_ID, status(ctx, text))
 
-    fun fallback(ctx: Context, ssid: String) = post(
+    fun fallback(ctx: Context, ssid: String, band: String) = post(
         ctx, FALLBACK_ID,
-        build(ctx, ALERTS, "5 GHz not available — using normal Wi-Fi",
-            "$ssid: no usable 5/6 GHz access point. BandLock re-locks automatically when one is back."),
+        build(ctx, ALERTS, "$band not available — using normal Wi-Fi",
+            "$ssid: no usable $band access point. BandLock re-locks automatically when one is back."),
     )
 
     fun cancelFallback(ctx: Context) = nm(ctx).cancel(FALLBACK_ID)
 
     fun cancelProblem(ctx: Context) = nm(ctx).cancel(PROBLEM_ID)
+
+    fun wrongPassword(ctx: Context, ssid: String) = post(
+        ctx, PROBLEM_ID,
+        build(ctx, ALERTS, "Wrong Wi-Fi password", "$ssid rejected the password. Tap to retype it."),
+    )
+
+    fun update(ctx: Context, version: String) =
+        post(ctx, UPDATE_ID, build(ctx, UPDATES, "BandLock $version is available", "Tap to see what's new and update."))
 
     fun problem(ctx: Context, text: String) = post(ctx, PROBLEM_ID, build(ctx, ALERTS, "BandLock", text))
 

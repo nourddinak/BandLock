@@ -2,6 +2,7 @@ package com.nourddinak.bandlock
 
 import android.content.Context
 import android.content.Intent
+import android.net.wifi.WifiManager
 import android.net.wifi.WifiNetworkSuggestion
 import android.service.quicksettings.TileService
 import android.content.ComponentName
@@ -11,6 +12,7 @@ import androidx.work.PeriodicWorkRequestBuilder
 import androidx.work.WorkManager
 import com.nourddinak.bandlock.core.LockState
 import com.nourddinak.bandlock.core.Security
+import com.nourddinak.bandlock.core.TargetBand
 import com.nourddinak.bandlock.data.LockedNetwork
 import com.nourddinak.bandlock.data.Store
 import com.nourddinak.bandlock.wifi.ShizukuShell
@@ -22,14 +24,14 @@ object Lock {
     private const val WORK = "bandlock-safety"
 
     /** Adds (or updates) a network and turns the lock on. Returns the suggestion status code. */
-    fun addNetwork(ctx: Context, ssid: String, security: Security, password: String?): Int {
+    fun addNetwork(ctx: Context, ssid: String, security: Security, password: String?, target: TargetBand): Int {
         val store = Store.get(ctx)
         store.setPassword(ssid, password)
         // Unpinned first: it also triggers Android's one-time "allow suggestions" prompt.
         val status = SuggestionPinner(ctx).set(ssid, security, password, null)
         store.update { s ->
             val others = s.networks.filter { it.ssid != ssid }
-            s.copy(networks = others + LockedNetwork(ssid, security), lockOn = true)
+            s.copy(networks = others + LockedNetwork(ssid, security, target = target), lockOn = true, target = target)
         }
         Notices.cancelProblem(ctx)
         setEnabled(ctx, true)
@@ -55,11 +57,67 @@ object Lock {
         TileService.requestListeningState(ctx, ComponentName(ctx, LockTile::class.java))
     }
 
+    /**
+     * Replaces a network's password after Android reported it wrong, then re-evaluates the lock
+     * from scratch. Returns the suggestion status code.
+     */
+    fun retypePassword(ctx: Context, ssid: String, password: String): Int {
+        val store = Store.get(ctx)
+        val net = store.now.networks.find { it.ssid == ssid } ?: return WifiManager.STATUS_NETWORK_SUGGESTIONS_ERROR_INTERNAL
+        store.setPassword(ssid, password)
+        val status = SuggestionPinner(ctx).set(ssid, net.security, password, null)
+        store.updateNetwork(ssid) { it.copy(authFailed = false, state = LockState()) }
+        Notices.cancelProblem(ctx)
+        if (store.now.lockOn) LockService.start(ctx)
+        return status
+    }
+
+    /**
+     * Edits a saved network: its band, and its password when [password] is given. The lock is
+     * re-evaluated from scratch so the change applies right away.
+     */
+    fun editNetwork(ctx: Context, ssid: String, target: TargetBand, password: String?) {
+        val store = Store.get(ctx)
+        val net = store.now.networks.find { it.ssid == ssid } ?: return
+        if (password != null) store.setPassword(ssid, password)
+        SuggestionPinner(ctx).set(ssid, net.security, store.password(ssid), null)
+        store.update { s ->
+            s.copy(target = target, networks = s.networks.map {
+                if (it.ssid != ssid) it
+                else it.copy(target = target, state = LockState(), authFailed = it.authFailed && password == null)
+            })
+        }
+        Notices.cancelFallback(ctx)
+        if (password != null) Notices.cancelProblem(ctx)
+        if (store.now.lockOn) LockService.start(ctx)
+        TileService.requestListeningState(ctx, ComponentName(ctx, LockTile::class.java))
+    }
+
+    /**
+     * Turns device-MAC mode on or off. Turning it off puts each Shizuku-written saved entry back
+     * to an ordinary one (random MAC, unpinned) so it no longer competes with the suggestion.
+     */
+    fun setDeviceMac(ctx: Context, on: Boolean) {
+        val store = Store.get(ctx)
+        if (store.now.deviceMac == on) return
+        store.update { it.copy(deviceMac = on) }
+        // Off: drop the real-MAC saved entries BandLock wrote; its suggestion takes over again
+        // (re-added by the engine). Unlock still restores a normal saved copy for the user.
+        if (!on) store.now.networks.filter { it.shizukuTouched }.forEach { ShizukuShell.forget(it.ssid) }
+        if (store.now.lockOn) setEnabled(ctx, true)
+    }
+
     /** Unpins every network so Android behaves normally, keeping them in the list. */
     fun releaseAll(ctx: Context) {
         val store = Store.get(ctx)
         val pinner = SuggestionPinner(ctx)
-        store.now.networks.forEach { pinner.set(it.ssid, it.security, store.password(it.ssid), null) }
+        val saved = store.now.deviceMac && ShizukuShell.state(ctx) == ShizukuShell.State.READY
+        store.now.networks.forEach {
+            val pw = store.password(it.ssid)
+            // Device MAC: the saved entry is the network; just unpin it (keeps the real MAC).
+            if (saved && it.shizukuTouched) ShizukuShell.restore(it.ssid, it.security, pw, deviceMac = true)
+            else pinner.set(it.ssid, it.security, pw, null)
+        }
     }
 
     /**
@@ -72,7 +130,7 @@ object Lock {
         val pw = store.password(ssid)
         // Shizuku edited Android's saved entry: put it back. If Shizuku isn't running, the
         // hand-back dialog below lets the user re-save it instead.
-        val restored = net.shizukuTouched && ShizukuShell.restore(ssid, net.security, pw)
+        val restored = net.shizukuTouched && ShizukuShell.restore(ssid, net.security, pw, store.now.deviceMac)
         if (net.shizukuTouched && !restored) Log.w("BandLock", "saved network not restored: Shizuku unavailable")
         SuggestionPinner(ctx).remove(ssid)
         val handBack = runCatching { SuggestionPinner(ctx).build(ssid, net.security, pw, null) }.getOrNull()

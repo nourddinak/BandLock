@@ -13,7 +13,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.CheckCircle
 import androidx.compose.material.icons.rounded.Lock
-import androidx.compose.material.icons.rounded.SwapHoriz
 import androidx.compose.material.icons.rounded.Wifi
 import androidx.compose.material3.Button
 import androidx.compose.material3.Icon
@@ -25,6 +24,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
@@ -36,43 +36,46 @@ import androidx.compose.ui.unit.dp
 import com.nourddinak.bandlock.data.Snapshot
 import com.nourddinak.bandlock.data.Store
 
-private const val STEPS = 5
+private const val STEPS = 3
 
 @Composable
 fun Onboarding(snap: Snapshot, onDone: () -> Unit) {
     val ctx = LocalContext.current
     var step by rememberSaveable { mutableIntStateOf(0) }
+    var locked by rememberSaveable { mutableStateOf<String?>(null) }
+    var picked by rememberSaveable { mutableStateOf<String?>(null) }
     val finish = { Store.get(ctx).update { it.copy(onboarded = true) }; onDone() }
+    val tick = ticker()
+    val ready = remember(tick) { Perms.location(ctx) && Perms.locationOn(ctx) }
 
     Column(verticalArrangement = Arrangement.spacedBy(24.dp)) {
         LinearProgressIndicator(progress = { (step + 1f) / STEPS }, Modifier.fillMaxWidth())
         when (step) {
-            0 -> Intro()
-            1 -> PermissionsStep()
-            2 -> ShizukuStep()
-            3 -> Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
-                Header("Pick your network", "Tap the one to keep on 5 GHz.")
-                NetworkPicker(onLocked = { step = 4 })
+            0 -> Column(verticalArrangement = Arrangement.spacedBy(24.dp)) {
+                Intro(snap)
+                PermissionsStep()
+            }
+            1 -> Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
+                val p = picked
+                if (p == null) {
+                    Header("Pick your Wi-Fi", "Tap the network you know the password for.")
+                    NetworkPicker(snap) { picked = it }
+                } else {
+                    NetworkEditor(snap, p, onConnect = { locked = it; step = 2 }, onRemoved = { picked = null })
+                }
             }
             else -> Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
-                Header("All set", "Switching can take up to a minute.")
-                Warnings(snap)
-                StatusCard(snap)
-                Section("Speed test") { SpeedTestRow() }
+                Header("Connect", "BandLock checks your connection live and tells you if anything's needed.")
+                locked?.let { ConnectGuide(snap, it, onDone = finish) } ?: Button(onClick = finish) { Text("Done") }
             }
         }
         Row(verticalAlignment = Alignment.CenterVertically) {
-            if (step > 0) TextButton(onClick = { step-- }) { Text("Back") }
+            if (step > 0) TextButton(onClick = { if (step == 1 && picked != null) picked = null else step-- }) { Text("Back") }
             Spacer(Modifier.weight(1f))
             when (step) {
-                2 -> TextButton(onClick = { step++ }) { Text("Skip") }
-                3 -> TextButton(onClick = finish) { Text("Later") }
-                else -> Unit
-            }
-            when (step) {
-                in 0..2 -> Button(onClick = { step++ }) { Text(if (step == 0) "Get started" else "Next") }
-                3 -> Unit // picking a network moves on
-                else -> Button(onClick = finish) { Text("Done") }
+                0 -> Button(onClick = { step++ }, enabled = ready) { Text(if (ready) "Next" else "Allow location first") }
+                1 -> TextButton(onClick = finish) { Text("Skip for now") }
+                else -> Unit // the guide has its own Done button
             }
         }
     }
@@ -85,19 +88,18 @@ private fun Header(title: String, subtitle: String) = Column(verticalArrangement
 }
 
 @Composable
-private fun Intro() = Column(verticalArrangement = Arrangement.spacedBy(20.dp)) {
+private fun Intro(snap: Snapshot) = Column(verticalArrangement = Arrangement.spacedBy(20.dp)) {
     Row(verticalAlignment = Alignment.CenterVertically) {
-        Header("Stay on fast Wi-Fi", "Keep your phone off slow 2.4 GHz.")
+        Header("Welcome to BandLock", "Keep your phone on the Wi-Fi band you want.")
         Spacer(Modifier.weight(1f))
         InfoIcon(
             "What BandLock doesn't do",
-            "No ads, no analytics, no accounts. The only internet traffic is the speed test you start.\n\n" +
+            "No ads, no analytics, no accounts. The only internet traffic is the speed test you start and a small update check against GitHub (you can turn it off).\n\n" +
                 "Android doesn't let apps read saved Wi-Fi passwords, so you type each one once. It stays encrypted on this phone.\n\n" +
                 "It never changes your router and never forgets your saved networks without asking.",
         )
     }
-    Feature(Icons.Rounded.Lock, "Locks to 5 GHz", "Uses the strongest 5 or 6 GHz access point.")
-    Feature(Icons.Rounded.SwapHoriz, "Roams smartly", "Moves between router and repeater.")
+    Feature(Icons.Rounded.Lock, "Locks your band", "5 GHz for speed, or 2.4 GHz for range.")
     Feature(Icons.Rounded.Wifi, "Never strands you", "Falls back to normal Wi-Fi, re-locks later.")
 }
 
@@ -123,8 +125,7 @@ private fun PermissionsStep() {
     val notif = remember(tick, refresh) { Perms.notifications(ctx) }
 
     Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
-        Header("Permissions", "Three quick ones.")
-        Section("Required") {
+        Section("Needed to see Wi-Fi networks") {
             PermRow("Location", "Android only shows Wi-Fi scan results to apps with location access. BandLock never records where you are. Pick \"While using the app\" — \"Only this time\" stops the lock when the app closes.", loc) {
                 locLauncher.launch(arrayOf(Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION))
             }
@@ -150,11 +151,4 @@ private fun PermRow(title: String, why: String, granted: Boolean, action: String
         if (granted) Icon(Icons.Rounded.CheckCircle, "Granted", tint = MaterialTheme.colorScheme.primary)
         else OutlinedButton(onClick = onClick) { Text(action) }
     }
-}
-
-@Composable
-private fun ShizukuStep() = Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
-    Header("Shizuku", "Optional — skip if you don't use it.")
-    Text("Makes switching instant. Everything works without it.", style = MaterialTheme.typography.bodyLarge)
-    ShizukuCard()
 }
