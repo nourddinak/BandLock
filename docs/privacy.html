@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy &amp; Permissions — BandLock</title>
+<meta name="description" content="BandLock privacy policy, Android permissions explanation, data handling, and uninstall instructions. No ads, no analytics, no tracking, no accounts.">
+<meta name="robots" content="index, follow">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#ffffff">
+<link rel="canonical" href="https://bandlock.bridgeapi.top/privacy.html">
+<link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+<link rel="icon" type="image/png" sizes="64x64" href="assets/favicon-64.png">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#ffffff; --bg2:#f5f8fd; --card:#ffffff; --ink:#0b1b33; --ink2:#43546e; --muted:#7486a0; --line:#e5ebf4;
+  --brand:#1E5AA8; --brand2:#2F7BE5; --sky:#e8f1ff; --good:#0f9d68; --goodbg:#e6f7f0;
+  --navbg:rgba(255,255,255,.88); --radius:20px;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--brand);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:840px;margin:0 auto;padding:0 22px}
+.nav{position:sticky;top:0;z-index:20;background:var(--navbg);backdrop-filter:saturate(1.5) blur(14px);border-bottom:1px solid var(--line)}
+.nav .wrap{max-width:1160px;display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;color:var(--ink)}
+.logo:hover{text-decoration:none}
+.logo img{width:34px;height:34px}
+.back{font-size:14px;font-weight:600;color:var(--ink2)}
+main{padding:56px 0 80px}
+.kicker{font-size:12.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--brand2)}
+h1{font-size:clamp(32px,4.5vw,44px);line-height:1.1;letter-spacing:-.03em;margin:10px 0 12px;font-weight:800}
+.updated{color:var(--muted);font-size:14px;margin:0 0 32px}
+.summary{background:var(--bg2);border:1px solid var(--line);border-radius:var(--radius);padding:22px 24px;margin-bottom:36px}
+.summary p{margin:0;color:var(--ink)}
+h2{font-size:22px;letter-spacing:-.02em;margin:40px 0 12px;padding-top:16px;border-top:1px solid var(--line)}
+p,li{color:var(--ink2)}
+ul,ol{padding-left:22px}
+li{margin:6px 0}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px}
+th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--ink);font-weight:700;background:var(--bg2)}
+td{color:var(--ink2)}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px;background:var(--bg2);padding:2px 6px;border-radius:6px;color:var(--ink)}
+footer{padding:32px 0;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+@media (max-width:600px){
+  table,thead,tbody,tr,th,td{display:block}
+  thead{display:none}
+  tr{border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin-bottom:12px}
+  td{border:0;padding:4px 0}
+  td:first-child{font-weight:700;color:var(--ink)}
+}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="./"><img src="assets/logo.svg" alt="BandLock logo" width="34" height="34">BandLock</a>
+    <a class="back" href="./">&larr; Back to BandLock</a>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="kicker">Legal &amp; Disclosure</div>
+    <h1>Privacy Policy &amp; Software Disclosure</h1>
+    <p class="updated">Effective date: December 5, 2026 &middot; Applies to the BandLock Android application and bandlock.bridgeapi.top</p>
+
+    <div class="summary">
+      <p><strong>Short version:</strong> BandLock does not collect, store, sell, or share any personal data. There are no ads, no analytics SDKs, no crash trackers, and no user accounts. All Wi-Fi settings and passwords stay encrypted on your device.</p>
+    </div>
+
+    <h2>1. Data Collection &amp; Storage</h2>
+    <p>BandLock operates locally on your Android device:</p>
+    <ul>
+      <li><strong>No personal data collected:</strong> We do not collect names, email addresses, device identifiers, IP addresses, location history, Wi-Fi SSIDs, or BSSIDs.</li>
+      <li><strong>No ads or analytics:</strong> Neither the BandLock Android app nor this website uses advertising networks, behavioral tracking, or analytics cookies.</li>
+      <li><strong>Local password encryption:</strong> Wi-Fi passwords you enter for band-locked networks are encrypted using a key stored in the <strong>Android Keystore</strong> and never leave your device.</li>
+    </ul>
+
+    <h2>2. Network Requests</h2>
+    <p>The BandLock app only makes network requests in two specific, user-controlled situations:</p>
+    <ul>
+      <li><strong>Update check (optional):</strong> Queries the public GitHub Releases API (<code>api.github.com</code>) to check whether a newer release is available. This can be disabled in Settings.</li>
+      <li><strong>Speed test (user-initiated):</strong> Downloads a test payload from Cloudflare (<code>speed.cloudflare.com</code>) only when you tap the speed test button.</li>
+    </ul>
+    <p>On this website (<code>bandlock.bridgeapi.top</code>), your browser loads fonts from Google Fonts, animations from cdnjs, and the public GitHub star count/latest version from <code>api.github.com</code>. No first-party cookies or tracking scripts are set.</p>
+
+    <h2>3. Android Permissions &amp; Why They Are Needed</h2>
+    <p>BandLock uses Android's official Wi-Fi suggestion API and only requests permissions required for Wi-Fi band locking to function:</p>
+    <table>
+      <thead>
+        <tr><th>Permission</th><th>Purpose</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Location (precise &amp; background)</td><td>Android restricts Wi-Fi scan results to apps with location access, including while the lock service runs in the background. BandLock reads nearby Wi-Fi access point bands (2.4 GHz / 5 GHz) only and never records, logs, or transmits your location.</td></tr>
+        <tr><td>Nearby Wi-Fi devices</td><td>Discover and manage Wi-Fi suggestions on Android 13+.</td></tr>
+        <tr><td>Wi-Fi state &amp; change</td><td>Read current Wi-Fi band/signal information and apply band-locked network suggestions.</td></tr>
+        <tr><td>Notifications</td><td>Display persistent lock status and alerts when Wi-Fi requires attention.</td></tr>
+        <tr><td>Ignore battery optimizations</td><td>Prevent Android from terminating the background band-lock monitor.</td></tr>
+        <tr><td>Foreground service &amp; run at boot</td><td>Keep the band lock active in the background and restore it after a device restart.</td></tr>
+        <tr><td>Internet</td><td>Used strictly for the optional GitHub update check and user-initiated speed test.</td></tr>
+      </tbody>
+    </table>
+
+    <h2>4. Software Behavior &amp; Uninstallation</h2>
+    <p>BandLock is a standalone utility for Android 11 and newer. It does not require root access, does not modify system partitions, and does not install bundled or third-party software. Optional integration with <a href="https://shizuku.rikka.app/" rel="noopener">Shizuku</a> is entirely user-initiated.</p>
+    <p><strong>How to uninstall BandLock at any time:</strong></p>
+    <ol>
+      <li>Open Android <strong>Settings &rarr; Apps &rarr; BandLock</strong>.</li>
+      <li>Tap <strong>Uninstall</strong> and confirm.</li>
+    </ol>
+    <p>Uninstalling removes the app, its background service, all Wi-Fi suggestions registered by BandLock, and all locally encrypted data immediately.</p>
+
+    <h2>5. Changes to This Policy</h2>
+    <p>If BandLock's data handling or permissions change in a future version (including when distributed via Google Play), this page will be updated with a new effective date.</p>
+
+    <h2>6. Contact &amp; Support</h2>
+    <p>For privacy questions, bug reports, or support, open an issue on the <a href="https://github.com/nourddinak/BandLock/issues" rel="noopener">BandLock GitHub repository</a>. Please never post Wi-Fi passwords, BSSIDs, or MAC addresses in public issues.</p>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>&copy; BandLock</span>
+    <span><a href="./">Home</a> &middot; <a href="https://github.com/nourddinak/BandLock" rel="noopener">GitHub</a></span>
+  </div>
+</footer>
+
+</body>
+</html>

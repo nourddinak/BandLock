@@ -19,7 +19,7 @@ Stop your phone from jumping to the slow 2.4 GHz access point of a network that 
 [![License: MIT](https://img.shields.io/badge/1.x%20source-MIT-green.svg)](LICENSE)
 
 [**⬇️ Download APK**](https://github.com/nourddinak/BandLock/releases/latest/download/BandLock.apk) &nbsp;·&nbsp;
-[Website](https://nourddinak.github.io/BandLock/) &nbsp;·&nbsp;
+[Website](https://bandlock.bridgeapi.top/) &nbsp;·&nbsp;
 [Features](#-features) &nbsp;·&nbsp;
 [Install](#-install) &nbsp;·&nbsp;
 [FAQ](#-faq)

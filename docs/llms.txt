@@ -14,6 +14,6 @@ Key facts:
 
 ## Docs
 - [README](https://github.com/nourddinak/BandLock#readme): features, install, how it works, limitations, FAQ
-- [Website](https://nourddinak.github.io/BandLock/)
+- [Website](https://bandlock.bridgeapi.top/)
 - [Source code](https://github.com/nourddinak/BandLock)
 - [Releases](https://github.com/nourddinak/BandLock/releases)
