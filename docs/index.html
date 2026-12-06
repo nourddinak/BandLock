@@ -6,7 +6,9 @@
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
+  gtag('config', 'AW-18517557953');
 </script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-18517557953"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BandLock — Lock Android Wi-Fi to 5 GHz or 2.4 GHz (free, no root)</title>
@@ -500,6 +502,20 @@ fetch("https://api.github.com/repos/nourddinak/BandLock/releases/latest")
   .then(r => r.ok ? r.json() : Promise.reject())
   .then(d => document.querySelectorAll("[data-version]").forEach(el => el.textContent = "Version " + d.tag_name.replace(/^v/, "") + " · Android 11+"))
   .catch(() => {});
+
+// Google Ads conversion: "GitHub star click" fires when a visitor heads to the repo to star it.
+document.querySelectorAll('a[href="https://github.com/nourddinak/BandLock"]').forEach(a =>
+  a.addEventListener("click", e => {
+    if (e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) {
+      gtag("event", "conversion", {send_to: "AW-18517557953/Q_y-CPyEsMYdEMGF7v1E", value: 1.0, currency: "MAD"});
+      return;
+    }
+    e.preventDefault();
+    let gone = false;
+    const go = () => { if (!gone) { gone = true; location.href = a.href; } };
+    gtag("event", "conversion", {send_to: "AW-18517557953/Q_y-CPyEsMYdEMGF7v1E", value: 1.0, currency: "MAD", transport_type: "beacon", event_callback: go});
+    setTimeout(go, 800);
+  }));
 
 const nav = document.getElementById("nav");
 addEventListener("scroll", () => nav.classList.toggle("scrolled", scrollY > 8), {passive: true});
