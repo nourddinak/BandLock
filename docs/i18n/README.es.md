@@ -37,7 +37,7 @@ Requiere Android 11 o superior. [https://github.com/nourddinak/BandLock/releases
 
 ## Privacidad
 
-Sin anuncios, sin analíticas, sin cuentas. La app solo usa internet para la prueba de velocidad que tú inicias, la búsqueda de actualizaciones (GitHub) y los informes de errores (Sentry): si BandLock falla, solo se envían el error, el modelo del teléfono y la versión de Android, nunca nombres de Wi-Fi, MAC ni contraseñas. Los informes se pueden desactivar en Ajustes. La contraseña Wi-Fi se cifra con el Android Keystore y nunca sale del teléfono.
+Sin anuncios, sin analíticas, sin cuentas. La app solo usa internet para la prueba de velocidad que tú inicias, la búsqueda de actualizaciones (GitHub) y los informes de errores (Firebase Crashlytics): si BandLock falla, solo se envían el error, el modelo del teléfono y la versión de Android, nunca nombres de Wi-Fi, MAC ni contraseñas. Firebase también recibe un ID de instalación aleatorio que no está vinculado a ti. Los informes se pueden desactivar en Ajustes. La contraseña Wi-Fi se cifra con el Android Keystore y nunca sale del teléfono.
 
 ## Limitaciones
 

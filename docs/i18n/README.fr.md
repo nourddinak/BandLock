@@ -37,7 +37,7 @@ Nécessite Android 11 ou plus récent. [https://github.com/nourddinak/BandLock/r
 
 ## Confidentialité
 
-Pas de pub, pas de statistiques, pas de compte. L'app n'utilise internet que pour le test de débit que vous lancez, la vérification des mises à jour (GitHub) et les rapports de plantage (Sentry) : si BandLock plante, seuls l'erreur, le modèle du téléphone et la version d'Android sont envoyés, jamais les noms Wi-Fi, adresses MAC ou mots de passe. Les rapports peuvent être désactivés dans les Réglages. Le mot de passe Wi-Fi est chiffré avec l'Android Keystore et ne quitte jamais le téléphone.
+Pas de pub, pas de statistiques, pas de compte. L'app n'utilise internet que pour le test de débit que vous lancez, la vérification des mises à jour (GitHub) et les rapports de plantage (Firebase Crashlytics) : si BandLock plante, seuls l'erreur, le modèle du téléphone et la version d'Android sont envoyés, jamais les noms Wi-Fi, adresses MAC ou mots de passe. Firebase reçoit aussi un identifiant d'installation aléatoire, non lié à vous. Les rapports peuvent être désactivés dans les Réglages. Le mot de passe Wi-Fi est chiffré avec l'Android Keystore et ne quitte jamais le téléphone.
 
 ## Limites
 

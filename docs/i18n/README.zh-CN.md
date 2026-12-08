@@ -37,7 +37,7 @@
 
 ## 隐私
 
-无广告、无统计、无账号。应用只在三种情况下联网：你手动启动的测速、检查更新（GitHub）和崩溃报告（Sentry）。BandLock 崩溃时只发送错误信息、手机型号和 Android 版本，绝不发送 Wi-Fi 名称、MAC 地址或密码。崩溃报告可在设置中关闭。Wi-Fi 密码使用 Android Keystore 加密，绝不离开手机。
+无广告、无统计、无账号。应用只在三种情况下联网：你手动启动的测速、检查更新（GitHub）和崩溃报告（Firebase Crashlytics）。BandLock 崩溃时只发送错误信息、手机型号和 Android 版本，绝不发送 Wi-Fi 名称、MAC 地址或密码。Firebase 还会收到一个与你无关的随机安装 ID。崩溃报告可在设置中关闭。Wi-Fi 密码使用 Android Keystore 加密，绝不离开手机。
 
 ## 限制
 

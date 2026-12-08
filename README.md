@@ -109,8 +109,8 @@ BandLock uses Android's official **Wi-Fi suggestion API** and pins your network 
 ## 🔐 Privacy & security
 
 - **No ads, no analytics, no accounts.**
-- The app makes three kinds of network request: the speed test (`speed.cloudflare.com`) when you start it, the update check (`api.github.com`), and crash reports (Sentry, since 2.2). The update check and crash reports can both be turned off in Settings.
-- **Crash reports** are on by default so problems on new phones get fixed fast. If BandLock crashes, it sends the error, app version, phone maker and model, Android and One UI version. It never sends Wi-Fi names, BSSIDs, MAC addresses, passwords or any ID that identifies you.
+- The app makes three kinds of network request: the speed test (`speed.cloudflare.com`) when you start it, the update check (`api.github.com`), and crash reports (Firebase Crashlytics, since 2.2). The update check and crash reports can both be turned off in Settings.
+- **Crash reports** are on by default so problems on new phones get fixed fast. If BandLock crashes, it sends the error, app version, phone maker and model, Android and One UI version. Firebase also receives a random install ID that isn't linked to you. Reports never include Wi-Fi names, BSSIDs, MAC addresses or passwords.
 - Wi-Fi passwords are encrypted with a key held in the **Android Keystore** and never leave your phone.
 
 <details>

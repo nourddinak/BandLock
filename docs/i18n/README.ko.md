@@ -37,7 +37,7 @@ Android 11 이상이 필요합니다. [https://github.com/nourddinak/BandLock/re
 
 ## 개인정보
 
-광고, 분석, 계정이 없습니다. 인터넷은 직접 시작하는 속도 테스트, 업데이트 확인(GitHub), 오류 보고서(Sentry)에만 사용됩니다. BandLock이 멈추면 오류, 휴대폰 모델, Android 버전만 전송되며 Wi-Fi 이름, MAC 주소, 비밀번호는 절대 전송되지 않습니다. 보고서는 설정에서 끌 수 있습니다. Wi-Fi 비밀번호는 Android Keystore로 암호화되며 폰 밖으로 나가지 않습니다.
+광고, 분석, 계정이 없습니다. 인터넷은 직접 시작하는 속도 테스트, 업데이트 확인(GitHub), 오류 보고서(Firebase Crashlytics)에만 사용됩니다. BandLock이 멈추면 오류, 휴대폰 모델, Android 버전만 전송되며 Wi-Fi 이름, MAC 주소, 비밀번호는 절대 전송되지 않습니다. Firebase는 사용자와 연결되지 않은 임의의 설치 ID도 받습니다. 보고서는 설정에서 끌 수 있습니다. Wi-Fi 비밀번호는 Android Keystore로 암호화되며 폰 밖으로 나가지 않습니다.
 
 ## 제한 사항
 
