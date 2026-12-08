@@ -14,7 +14,7 @@ Stop your phone from jumping to the slow 2.4 GHz access point of a network that 
 
 ![Android 11+](https://img.shields.io/badge/Android-11%2B-3DDC84?logo=android&logoColor=white)
 ![No root](https://img.shields.io/badge/root-not%20needed-blue)
-![No ads, no tracking](https://img.shields.io/badge/ads%20%26%20tracking-none-blue)
+![No ads](https://img.shields.io/badge/ads-none-blue)
 ![23 languages](https://img.shields.io/badge/languages-23-8A2BE2)
 [![License: MIT](https://img.shields.io/badge/1.x%20source-MIT-green.svg)](LICENSE)
 
@@ -108,8 +108,9 @@ BandLock uses Android's official **Wi-Fi suggestion API** and pins your network 
 
 ## 🔐 Privacy & security
 
-- **No ads, no analytics, no crash reporting, no accounts.**
-- The only network requests are the speed test (`speed.cloudflare.com`) when you start it, and the update check (`api.github.com`). Neither sends anything about you, and the update check can be turned off.
+- **No ads, no analytics, no accounts.**
+- The app makes three kinds of network request: the speed test (`speed.cloudflare.com`) when you start it, the update check (`api.github.com`), and crash reports (Sentry, since 2.2). The update check and crash reports can both be turned off in Settings.
+- **Crash reports** are on by default so problems on new phones get fixed fast. If BandLock crashes, it sends the error, app version, phone maker and model, Android and One UI version. It never sends Wi-Fi names, BSSIDs, MAC addresses, passwords or any ID that identifies you.
 - Wi-Fi passwords are encrypted with a key held in the **Android Keystore** and never leave your phone.
 
 <details>

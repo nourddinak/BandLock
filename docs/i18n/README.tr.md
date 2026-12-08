@@ -37,7 +37,7 @@ Android 11 veya üzeri gerekir. [https://github.com/nourddinak/BandLock/releases
 
 ## Gizlilik
 
-Reklam, analiz veya hesap yok. Tek internet bağlantısı sizin başlattığınız hız testidir. Wi-Fi şifresi Android Keystore ile şifrelenir ve telefondan asla çıkmaz.
+Reklam, analiz veya hesap yok. Uygulama interneti yalnızca sizin başlattığınız hız testi, güncelleme kontrolü (GitHub) ve çökme raporları (Sentry) için kullanır: BandLock çökerse yalnızca hata, telefon modeli ve Android sürümü gönderilir; Wi-Fi adları, MAC adresleri veya şifreler asla gönderilmez. Raporlar Ayarlar'dan kapatılabilir. Wi-Fi şifresi Android Keystore ile şifrelenir ve telefondan asla çıkmaz.
 
 ## Sınırlamalar
 

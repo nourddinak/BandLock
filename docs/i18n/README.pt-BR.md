@@ -37,7 +37,7 @@ Requer Android 11 ou mais recente. [https://github.com/nourddinak/BandLock/relea
 
 ## Privacidade
 
-Sem anúncios, sem análises, sem contas. A única conexão com a internet é o teste de velocidade que você inicia. A senha do Wi-Fi é criptografada com o Android Keystore e nunca sai do celular.
+Sem anúncios, sem análises, sem contas. O app só usa a internet para o teste de velocidade que você inicia, a verificação de atualizações (GitHub) e os relatórios de falhas (Sentry): se o BandLock travar, só são enviados o erro, o modelo do celular e a versão do Android, nunca nomes de Wi-Fi, MACs ou senhas. Os relatórios podem ser desativados nas Configurações. A senha do Wi-Fi é criptografada com o Android Keystore e nunca sai do celular.
 
 ## Limitações
 

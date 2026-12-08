@@ -37,7 +37,7 @@ Benötigt Android 11 oder neuer. [https://github.com/nourddinak/BandLock/release
 
 ## Datenschutz
 
-Keine Werbung, keine Analyse, kein Konto. Die einzige Internetverbindung ist der Speedtest, den du startest. Das WLAN-Passwort wird mit dem Android Keystore verschlüsselt und verlässt nie das Handy.
+Keine Werbung, keine Analyse, kein Konto. Das Internet wird nur für den Speedtest, den du startest, die Update-Prüfung (GitHub) und Absturzberichte (Sentry) genutzt: Stürzt BandLock ab, werden nur der Fehler, das Handymodell und die Android-Version gesendet, nie WLAN-Namen, MAC-Adressen oder Passwörter. Absturzberichte lassen sich in den Einstellungen abschalten. Das WLAN-Passwort wird mit dem Android Keystore verschlüsselt und verlässt nie das Handy.
 
 ## Einschränkungen
 

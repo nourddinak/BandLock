@@ -10,7 +10,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Privacy Policy &amp; Permissions — BandLock</title>
-<meta name="description" content="BandLock privacy policy, Android permissions explanation, data handling, and uninstall instructions. No ads, no analytics, no tracking, no accounts.">
+<meta name="description" content="BandLock privacy policy, Android permissions explanation, data handling, crash reports, and uninstall instructions. No ads, no analytics, no accounts.">
 <meta name="robots" content="index, follow">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#ffffff">
@@ -77,25 +77,26 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
   <div class="wrap">
     <div class="kicker">Legal &amp; Disclosure</div>
     <h1>Privacy Policy &amp; Software Disclosure</h1>
-    <p class="updated">Effective date: December 5, 2026 &middot; Applies to the BandLock Android application and bandlock.bridgeapi.top</p>
+    <p class="updated">Effective date: December 8, 2026 &middot; Applies to the BandLock Android application and bandlock.bridgeapi.top</p>
 
     <div class="summary">
-      <p><strong>Short version:</strong> BandLock does not collect, store, sell, or share any personal data. There are no ads, no analytics SDKs, no crash trackers, and no user accounts. All Wi-Fi settings and passwords stay encrypted on your device.</p>
+      <p><strong>Short version:</strong> BandLock does not collect, sell, or share personal data. There are no ads, no analytics SDKs, and no user accounts. From version 2.2, if the app crashes it sends an anonymous crash report (the error and your phone model, never Wi-Fi names, MAC addresses or passwords); you can turn this off in Settings. All Wi-Fi settings and passwords stay encrypted on your device.</p>
     </div>
 
     <h2>1. Data Collection &amp; Storage</h2>
     <p>BandLock operates locally on your Android device:</p>
     <ul>
-      <li><strong>No personal data collected:</strong> We do not collect names, email addresses, device identifiers, IP addresses, location history, Wi-Fi SSIDs, or BSSIDs.</li>
-      <li><strong>No ads or analytics in the app:</strong> The BandLock Android app contains zero advertising SDKs, zero analytics, and zero behavioral tracking.</li>
+      <li><strong>No personal data collected:</strong> We do not collect names, email addresses, device identifiers, location history, Wi-Fi SSIDs, or BSSIDs.</li>
+      <li><strong>No ads or analytics in the app:</strong> The BandLock Android app contains zero advertising SDKs, zero analytics, and zero behavioral tracking. The only third-party SDK is Sentry, used for crash reports (see below).</li>
       <li><strong>Local password encryption:</strong> Wi-Fi passwords you enter for band-locked networks are encrypted using a key stored in the <strong>Android Keystore</strong> and never leave your device.</li>
     </ul>
 
     <h2>2. Network Requests</h2>
-    <p>The BandLock app only makes network requests in two specific, user-controlled situations:</p>
+    <p>The BandLock app only makes network requests in these situations:</p>
     <ul>
       <li><strong>Update check (optional):</strong> Queries the public GitHub Releases API (<code>api.github.com</code>) to check whether a newer release is available. This can be disabled in Settings.</li>
       <li><strong>Speed test (user-initiated):</strong> Downloads a test payload from Cloudflare (<code>speed.cloudflare.com</code>) only when you tap the speed test button.</li>
+      <li><strong>Crash reports (on by default, can be turned off):</strong> From version 2.2, if BandLock crashes, a report is sent to <a href="https://sentry.io" rel="noopener">Sentry</a> (<code>sentry.io</code>). It contains the error and stack trace, the app version, your phone's maker and model, Android and One UI version, security patch level, whether Shizuku is in use, and basic device state at the time of the crash (such as free memory). It never contains Wi-Fi names (SSIDs), BSSIDs, MAC addresses, passwords, your IP address, or any account or advertising ID: Wi-Fi details are removed on the phone before the report is sent, and the BandLock Sentry project is set not to store IP addresses. Reports are used only to find and fix bugs and are deleted automatically by Sentry after its retention period. Turn them off any time in <em>Settings &rarr; Crash reports</em>.</li>
     </ul>
     <p>On this website (<code>bandlock.bridgeapi.top</code>), your browser loads fonts from Google Fonts, animations from cdnjs, the public GitHub star count/latest version from <code>api.github.com</code>, and Google Tag (<code>googletagmanager.com</code>) to measure website visits from Google Ads campaigns.</p>
 

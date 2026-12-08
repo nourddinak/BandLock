@@ -37,7 +37,7 @@ Memerlukan Android 11 atau lebih baru. [https://github.com/nourddinak/BandLock/r
 
 ## Privasi
 
-Tanpa iklan, analitik, atau akun. Satu-satunya koneksi internet adalah tes kecepatan yang Anda mulai. Kata sandi Wi-Fi dienkripsi dengan Android Keystore dan tidak pernah keluar dari ponsel.
+Tanpa iklan, analitik, atau akun. Aplikasi hanya memakai internet untuk tes kecepatan yang Anda mulai, pemeriksaan pembaruan (GitHub), dan laporan error (Sentry): jika BandLock error, hanya pesan error, model ponsel, dan versi Android yang dikirim, tidak pernah nama Wi-Fi, MAC, atau kata sandi. Laporan bisa dimatikan di Pengaturan. Kata sandi Wi-Fi dienkripsi dengan Android Keystore dan tidak pernah keluar dari ponsel.
 
 ## Batasan
 
