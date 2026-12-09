@@ -307,7 +307,7 @@ footer{padding:56px 0 36px;color:var(--muted);font-size:14px;border-top:1px soli
   <section class="hero" aria-labelledby="title">
     <div class="wrap">
       <h1 id="title" data-hero>Your Wi-Fi. <span class="grad">Your band.</span></h1>
-      <p class="lead" data-hero>Android quietly drops to slow 2.4 GHz when your router and repeater share one name. Pick a network, pick <b>5G</b> or <b>2.4G</b>, tap Connect. Your phone stays on it.</p>
+      <p class="lead" data-hero>Android quietly drops to slow 2.4 GHz when your router and repeater share one name. Pick a network, pick <b>6G</b>, <b>5G</b> or <b>2.4G</b>, tap Connect. Your phone stays on it.</p>
       <div class="cta" data-hero>
         <a class="btn dark xl" href="https://github.com/nourddinak/BandLock/releases/latest/download/BandLock.apk"><svg><use href="#i-download"/></svg><span class="t">Download for Android<small data-version>Latest version · Android 11+</small></span><span class="star-count" data-downloads hidden>⬇</span></a>
         <a class="btn star xl" href="https://github.com/nourddinak/BandLock"><svg style="color:#f5b301"><use href="#i-star"/></svg>Star on GitHub <span class="star-count" data-stars>★</span></a>
@@ -385,9 +385,9 @@ footer{padding:56px 0 36px;color:var(--muted);font-size:14px;border-top:1px soli
       <div class="bento">
         <div class="feat wide hl" data-reveal>
           <div class="f-ico"><svg><use href="#i-lock"/></svg></div>
-          <h3>5G or 2.4G, per network</h3>
+          <h3>6G, 5G or 2.4G, per network</h3>
           <p>Speed at home, range at the office. Each network keeps its own band, and networks that only have one band say so.</p>
-          <div class="bandpick"><div class="on"><b>5G</b><small>Fast, short range</small></div><div><b>2.4G</b><small>Slower, long range</small></div></div>
+          <div class="bandpick"><div><b>6G</b><small>Fastest, Wi-Fi 6E/7</small></div><div class="on"><b>5G</b><small>Fast, short range</small></div><div><b>2.4G</b><small>Slower, long range</small></div></div>
         </div>
         <div class="feat" data-reveal><div class="f-ico"><svg><use href="#i-wrench"/></svg></div><h3>Fix it</h3><p>Finds what's wrong (permissions, location, battery, a saved copy in the way) and repairs it in one tap.</p></div>
         <div class="feat" data-reveal><div class="f-ico"><svg><use href="#i-roam"/></svg></div><h3>Smart roaming</h3><p>Moves between router and repeaters when another access point is clearly stronger. No flapping.</p></div>
@@ -440,7 +440,7 @@ footer{padding:56px 0 36px;color:var(--muted);font-size:14px;border-top:1px soli
         <div class="flow-line"><i id="flowfill"></i></div>
         <div class="step" data-step><div class="num"><em>1</em><svg><use href="#i-phone"/></svg></div><h3>Install</h3><p>Download the APK and open it. Android 11 or newer.</p></div>
         <div class="step" data-step><div class="num"><em>2</em><svg><use href="#i-shield"/></svg></div><h3>Allow</h3><p>The wizard asks for what Android needs. With Shizuku, it's one tap.</p></div>
-        <div class="step" data-step><div class="num"><em>3</em><svg><use href="#i-tap"/></svg></div><h3>Pick &amp; connect</h3><p>Choose your network, pick 5G or 2.4G, type the password once. Done.</p></div>
+        <div class="step" data-step><div class="num"><em>3</em><svg><use href="#i-tap"/></svg></div><h3>Pick &amp; connect</h3><p>Choose your network, pick 6G, 5G or 2.4G, type the password once. Done.</p></div>
       </div>
       <div class="cta" data-reveal><a class="btn dark" href="https://github.com/nourddinak/BandLock/releases/latest/download/BandLock.apk"><svg><use href="#i-download"/></svg>Download APK</a></div>
     </div>
@@ -463,6 +463,7 @@ footer{padding:56px 0 36px;color:var(--muted);font-size:14px;border-top:1px soli
       <div class="faq">
         <details data-reveal><summary>How do I force 5 GHz Wi-Fi on Android?<svg><use href="#i-plus"/></svg></summary><p>Android has no built-in 5 GHz-only option for networks that use the same name on both bands. BandLock pins your phone to an access point on the band you choose, per network.</p></details>
         <details data-reveal><summary>Why does my phone keep connecting to 2.4 GHz?<svg><use href="#i-plus"/></svg></summary><p>2.4 GHz often shows a stronger signal, so Android picks it even though 5 GHz is much faster. Repeaters that copy your network name make it worse.</p></details>
+        <details data-reveal><summary>Does it support 6 GHz (Wi-Fi 6E and 7)?<svg><use href="#i-plus"/></svg></summary><p>Yes. On networks with 6 GHz, pick <b>6G</b>: BandLock uses 6 GHz first and falls back to 5 GHz, never 2.4 GHz. The 6G option only shows when the network has 6 GHz and your phone can see it.</p></details>
         <details data-reveal><summary>Do I need root?<svg><use href="#i-plus"/></svg></summary><p>No. Shizuku is optional and doesn't need root either.</p></details>
         <details data-reveal><summary>Will I lose Wi-Fi if 5 GHz goes down?<svg><use href="#i-plus"/></svg></summary><p>Not with <b>Never lose Wi-Fi</b>, the default: BandLock lets Android use any band and locks again when yours is back. Pick <b>Keep the lock</b> if you'd rather wait for your band.</p></details>
         <details data-reveal><summary>Does it work with mesh Wi-Fi and repeaters?<svg><use href="#i-plus"/></svg></summary><p>Yes, that's the main use case. BandLock roams between the access points of the same network on your band.</p></details>
@@ -490,7 +491,7 @@ footer{padding:56px 0 36px;color:var(--muted);font-size:14px;border-top:1px soli
     <div class="fcols">
       <div>
         <a class="logo" href="#"><img src="assets/logo.svg" alt="" width="28" height="28">BandLock</a>
-        <p>Lock your Android phone to 5G or 2.4G Wi-Fi. Free, no root, no ads.</p>
+        <p>Lock your Android phone to 6G, 5G or 2.4G Wi-Fi. Free, no root, no ads.</p>
       </div>
       <div><h4>Product</h4><a href="https://github.com/nourddinak/BandLock/releases/latest/download/BandLock.apk">Download</a><a href="https://github.com/nourddinak/BandLock/releases">Releases</a><a href="#features">Features</a><a href="#faq">FAQ</a></div>
       <div><h4>Community</h4><a href="https://github.com/nourddinak/BandLock">GitHub</a><a href="https://github.com/nourddinak/BandLock/issues">Report a bug</a><a href="https://github.com/nourddinak/BandLock/issues/new?template=v2-access.yml">Work on BandLock 2</a></div>
