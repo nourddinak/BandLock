@@ -515,7 +515,7 @@ fetch("https://api.github.com/repos/nourddinak/BandLock/releases?per_page=100")
   .then(r => r.ok ? r.json() : Promise.reject())
   .then(d => {
     const n = d.reduce((t, r) => t + r.assets.reduce((u, a) => u + a.download_count, 0), 0);
-    document.querySelectorAll("[data-downloads]").forEach(el => { el.textContent = "⬇ " + fmt(n); el.hidden = false; });
+    document.querySelectorAll("[data-downloads]").forEach(el => { el.textContent = "⬇ " + fmt(n); el.title = n.toLocaleString("en-US") + " downloads of BandLock"; el.hidden = false; });
   })
   .catch(() => {});
 fetch("https://api.github.com/repos/nourddinak/BandLock/releases/latest")
