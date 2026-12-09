@@ -85,6 +85,7 @@ svg{display:block}
 .btn.star{border:1.5px solid #f2c94c;background:#fffbea}
 .btn.star:hover{background:#fff6d1}
 .star-count{padding:2px 10px;border-radius:99px;background:var(--soft);font-size:14px;font-weight:700;color:var(--ink2);border:1px solid var(--line)}
+.btn.dark .star-count,.btn.dark.xl .star-count{background:rgba(255,255,255,.14);color:#fff;border-color:rgba(255,255,255,.22)}
 .btn.xl .star-count{font-size:15px;padding:4px 12px;background:#fff}
 
 /* nav */
@@ -297,7 +298,7 @@ footer{padding:56px 0 36px;color:var(--muted);font-size:14px;border-top:1px soli
     <nav aria-label="Sections"><a href="#why">Why</a><a href="#features">Features</a><a href="#how">How it works</a><a href="#faq">FAQ</a></nav>
     <div class="actions">
       <a class="btn sm" href="https://github.com/nourddinak/BandLock" aria-label="Star BandLock on GitHub"><svg><use href="#i-github"/></svg><span class="star-count" data-stars>★</span></a>
-      <a class="btn dark sm" href="https://github.com/nourddinak/BandLock/releases/latest/download/BandLock.apk"><svg><use href="#i-download"/></svg><span class="hide-sm">Download</span></a>
+      <a class="btn dark sm" href="https://github.com/nourddinak/BandLock/releases/latest/download/BandLock.apk"><svg><use href="#i-download"/></svg><span class="hide-sm">Download</span><span class="star-count" data-downloads hidden>⬇</span></a>
     </div>
   </div>
 </header>
@@ -309,7 +310,7 @@ footer{padding:56px 0 36px;color:var(--muted);font-size:14px;border-top:1px soli
       <h1 id="title" data-hero>Your Wi-Fi. <span class="grad">Your band.</span></h1>
       <p class="lead" data-hero>Android quietly drops to slow 2.4 GHz when your router and repeater share one name. Pick a network, pick <b>5G</b> or <b>2.4G</b>, tap Connect. Your phone stays on it.</p>
       <div class="cta" data-hero>
-        <a class="btn dark xl" href="https://github.com/nourddinak/BandLock/releases/latest/download/BandLock.apk"><svg><use href="#i-download"/></svg><span class="t">Download for Android<small data-version>Latest version · Android 11+</small></span></a>
+        <a class="btn dark xl" href="https://github.com/nourddinak/BandLock/releases/latest/download/BandLock.apk"><svg><use href="#i-download"/></svg><span class="t">Download for Android<small data-version>Latest version · Android 11+</small></span><span class="star-count" data-downloads hidden>⬇</span></a>
         <a class="btn star xl" href="https://github.com/nourddinak/BandLock"><svg style="color:#f5b301"><use href="#i-star"/></svg>Star on GitHub <span class="star-count" data-stars>★</span></a>
       </div>
       <div class="meta" data-hero>
@@ -477,7 +478,7 @@ footer{padding:56px 0 36px;color:var(--muted);font-size:14px;border-top:1px soli
       <h2>Get back to full speed</h2>
       <p class="sub">Free, no root, Android 11 or newer. If it helps you, a star helps others find it.</p>
       <div class="cta">
-        <a class="btn xl" href="https://github.com/nourddinak/BandLock/releases/latest/download/BandLock.apk"><svg><use href="#i-download"/></svg>Download APK</a>
+        <a class="btn xl" href="https://github.com/nourddinak/BandLock/releases/latest/download/BandLock.apk"><svg><use href="#i-download"/></svg>Download APK <span class="star-count" data-downloads hidden>⬇</span></a>
         <a class="btn star xl" href="https://github.com/nourddinak/BandLock"><svg style="color:#f5b301"><use href="#i-star"/></svg>Star <span class="star-count" data-stars>★</span></a>
       </div>
       <small data-version>Latest version · Android 11+</small>
@@ -508,6 +509,14 @@ const fmt = n => n >= 1000 ? (n / 1000).toFixed(1).replace(/\.0$/, "") + "k" : S
 fetch("https://api.github.com/repos/nourddinak/BandLock")
   .then(r => r.ok ? r.json() : Promise.reject())
   .then(d => document.querySelectorAll("[data-stars]").forEach(el => el.textContent = "★ " + fmt(d.stargazers_count)))
+  .catch(() => {});
+// Total downloads of every release asset, same number as the README's shields.io badge.
+fetch("https://api.github.com/repos/nourddinak/BandLock/releases?per_page=100")
+  .then(r => r.ok ? r.json() : Promise.reject())
+  .then(d => {
+    const n = d.reduce((t, r) => t + r.assets.reduce((u, a) => u + a.download_count, 0), 0);
+    document.querySelectorAll("[data-downloads]").forEach(el => { el.textContent = "⬇ " + fmt(n); el.hidden = false; });
+  })
   .catch(() => {});
 fetch("https://api.github.com/repos/nourddinak/BandLock/releases/latest")
   .then(r => r.ok ? r.json() : Promise.reject())
