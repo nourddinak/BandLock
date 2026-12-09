@@ -306,7 +306,6 @@ footer{padding:56px 0 36px;color:var(--muted);font-size:14px;border-top:1px soli
 <main>
   <section class="hero" aria-labelledby="title">
     <div class="wrap">
-      <a class="chip" data-hero href="https://github.com/nourddinak/BandLock/releases/latest"><b>NEW</b> BandLock 2.1 · now in 23 languages →</a>
       <h1 id="title" data-hero>Your Wi-Fi. <span class="grad">Your band.</span></h1>
       <p class="lead" data-hero>Android quietly drops to slow 2.4 GHz when your router and repeater share one name. Pick a network, pick <b>5G</b> or <b>2.4G</b>, tap Connect. Your phone stays on it.</p>
       <div class="cta" data-hero>
@@ -563,7 +562,6 @@ if (window.gsap && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
   h1.removeAttribute("data-hero");
 
   gsap.timeline({defaults: {ease: "power3.out"}})
-    .from(".chip", {y: 20, opacity: 0, duration: .6})
     .from(".w > span", {yPercent: 110, duration: .9, stagger: .08, ease: "power4.out"}, .1)
     .from(".lead", {y: 24, opacity: 0, duration: .7}, .45)
     .from(".hero .cta .btn", {y: 30, scale: .9, opacity: 0, duration: .7, stagger: .12, ease: "back.out(1.7)"}, .6)
