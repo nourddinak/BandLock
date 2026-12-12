@@ -18,6 +18,10 @@ Stop your phone from jumping to the slow 2.4 GHz access point of a network that 
 ![23 languages](https://img.shields.io/badge/languages-23-8A2BE2)
 [![License: MIT](https://img.shields.io/badge/1.x%20source-MIT-green.svg)](LICENSE)
 
+<img src="docs/assets/screens/demo.gif" width="280" alt="BandLock: locked to 5G, the network page, sharing by QR code and the network list">
+
+⭐ **If BandLock helps you, please star the repo. It helps other people find it.**
+
 [**⬇️ Download APK**](https://github.com/nourddinak/BandLock/releases/latest/download/BandLock.apk) &nbsp;·&nbsp;
 [Website](https://bandlock.bridgeapi.top/) &nbsp;·&nbsp;
 [Features](#-features) &nbsp;·&nbsp;
@@ -61,6 +65,7 @@ Most phones have no "5 GHz only" switch. **BandLock adds one, per network, with 
 | 🔁 **Smart roaming** | Moves between your router and repeaters when another access point on your band is clearly stronger, without flapping. |
 | 🛟 **You choose the fallback** | **Never lose Wi-Fi:** use any band until yours is back. **Keep the lock:** stay on your band, even if Wi-Fi drops. |
 | 🛠️ **Fix it** | One screen that finds what's wrong (permissions, location, battery limits, a saved copy in the way, wrong password) and fixes it in one tap. |
+| 📷 **Share & scan Wi-Fi QR codes** | Share a saved network as a QR code that other phones scan to join. Scan any Wi-Fi QR code to connect. Saved passwords stay hidden until you confirm with your fingerprint or PIN. |
 | ⚡ **Optional Shizuku** | Grants every permission in one tap and switches access points instantly. No root. |
 | 🪪 **Phone MAC switch** | One switch to connect with your phone's real MAC instead of a random one. Useful for MAC filtering and DHCP reservations (needs Shizuku). |
 | 🌍 **23 languages** | Pick the language right in the app, in setup, on Home or in Settings. Right-to-left for Arabic, Persian and Urdu. |
@@ -79,6 +84,12 @@ Most phones have no "5 GHz only" switch. **BandLock adds one, per network, with 
 
 > [!TIP]
 > Every release is signed with the same key, so updates install over the old version. The SHA-256 of each APK is in the release notes.
+
+## 📸 Screenshots
+
+| Home | Network | Share by QR | Networks |
+|:---:|:---:|:---:|:---:|
+| <img src="docs/assets/screens/home.png" width="200" alt="Home screen locked to 5G"> | <img src="docs/assets/screens/net.png" width="200" alt="Network page with band choice"> | <img src="docs/assets/screens/share.png" width="200" alt="Share a network by QR code"> | <img src="docs/assets/screens/list.png" width="200" alt="Network list with the QR scan button"> |
 
 ## 🚀 Getting started
 
