@@ -10,6 +10,8 @@ Key facts:
 - Needs location permission because Android only exposes Wi-Fi scan results to apps with location access; location is never stored or sent.
 - The Wi-Fi password is entered once and encrypted with the Android Keystore; it never leaves the phone.
 - The only network traffic is a user-started speed test (speed.cloudflare.com) and an update check (api.github.com) on app open and every 12 h in the background, which can be turned off.
+- Share a saved network as a Wi-Fi QR code (password shown only after fingerprint/PIN), or scan a Wi-Fi QR code to connect.
+- An iPhone version is in progress; the BandLock 2 source code is coming soon.
 - Limitation: if the user's own saved copy of the network wins over the app's suggestion, the app asks the user to forget it once.
 
 ## Docs

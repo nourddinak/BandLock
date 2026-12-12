@@ -52,6 +52,7 @@
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
  {"@type":"Question","name":"How do I force 5 GHz Wi-Fi on Android?","acceptedAnswer":{"@type":"Answer","text":"Android has no built-in 5 GHz-only option for networks that use the same name on both bands. BandLock pins the phone to an access point on the band you choose, per network."}},
  {"@type":"Question","name":"Why does my Android phone keep connecting to 2.4 GHz?","acceptedAnswer":{"@type":"Answer","text":"2.4 GHz often shows a stronger signal, so Android picks it even though 5 GHz is much faster. Repeaters that copy the network name make it worse."}},
+ {"@type":"Question","name":"Can BandLock share my Wi-Fi by QR code?","acceptedAnswer":{"@type":"Answer","text":"Yes. Open a saved network and tap the QR icon: after your fingerprint or PIN it shows a QR code other phones scan to join, and the password, hidden until you tap the eye. The Networks screen also has a scan button to join a network from any Wi-Fi QR code."}},
  {"@type":"Question","name":"Does BandLock need root?","acceptedAnswer":{"@type":"Answer","text":"No. It uses Android's official Wi-Fi suggestion API. Shizuku is optional and also works without root."}},
  {"@type":"Question","name":"Will I lose Wi-Fi if 5 GHz goes down?","acceptedAnswer":{"@type":"Answer","text":"Not with Never lose Wi-Fi, the default: BandLock lets Android use any band and locks again when yours is back. Choose Keep the lock to wait for your band instead."}},
  {"@type":"Question","name":"Is BandLock free?","acceptedAnswer":{"@type":"Answer","text":"Yes. It is free, with no ads and no account. Anonymous crash reports help fix bugs and can be turned off in Settings."}}]}
@@ -287,6 +288,7 @@ footer{padding:56px 0 36px;color:var(--muted);font-size:14px;border-top:1px soli
     <symbol id="i-github" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.4-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.6 1 1.6 1 .9 1.6 2.4 1.1 2.9.8.1-.7.4-1.1.7-1.3-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .6 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></symbol>
     <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
     <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-qr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3M21 14v7h-4M14 18v3"/></symbol>
     <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></symbol>
     <symbol id="i-tap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 11V5a1.8 1.8 0 0 1 3.6 0v5l4.3.9a2 2 0 0 1 1.6 2.2l-.6 4.6a3 3 0 0 1-3 2.6h-4.2a3 3 0 0 1-2.4-1.2L5.4 15.2a1.7 1.7 0 0 1 2.5-2.3l1.6 1.4"/></symbol>
   </defs>
@@ -403,6 +405,13 @@ footer{padding:56px 0 36px;color:var(--muted);font-size:14px;border-top:1px soli
         <div class="feat" data-reveal><div class="f-ico"><svg><use href="#i-speed"/></svg></div><h3>Speed test &amp; tile</h3><p>See the difference with one tap. Toggle the lock from Quick Settings.</p></div>
         <div class="feat" data-reveal><div class="f-ico"><svg><use href="#i-key"/></svg></div><h3>Private by design</h3><p>No ads, analytics or account. Passwords stay encrypted on your phone. Crash reports never include Wi-Fi names, MACs or passwords.</p></div>
         <div class="feat" data-reveal><div class="f-ico"><svg><use href="#i-download"/></svg></div><h3>Auto updates</h3><p>Tells you when a new version is out, with a one-tap download.</p></div>
+        <div class="feat wide" data-reveal>
+          <div class="f-ico"><svg><use href="#i-qr"/></svg></div>
+          <h3>Share &amp; scan Wi-Fi QR codes</h3>
+          <p>Show a QR code so friends join your Wi-Fi with their camera. Scan any Wi-Fi QR code, even a router sticker, and BandLock connects right away. Saved passwords stay hidden until you confirm with your fingerprint or PIN.</p>
+          <div class="langmini"><span>Share by QR</span><span>Scan to connect</span><span>See saved password</span></div>
+        </div>
+        <div class="feat" data-reveal><div class="f-ico"><svg><use href="#i-phone"/></svg></div><h3>iPhone, in the works</h3><p>An iPhone version is on the way. The BandLock 2 source code is coming soon too.</p></div>
       </div>
     </div>
   </section>
@@ -464,6 +473,8 @@ footer{padding:56px 0 36px;color:var(--muted);font-size:14px;border-top:1px soli
         <details data-reveal><summary>How do I force 5 GHz Wi-Fi on Android?<svg><use href="#i-plus"/></svg></summary><p>Android has no built-in 5 GHz-only option for networks that use the same name on both bands. BandLock pins your phone to an access point on the band you choose, per network.</p></details>
         <details data-reveal><summary>Why does my phone keep connecting to 2.4 GHz?<svg><use href="#i-plus"/></svg></summary><p>2.4 GHz often shows a stronger signal, so Android picks it even though 5 GHz is much faster. Repeaters that copy your network name make it worse.</p></details>
         <details data-reveal><summary>Does it support 6 GHz (Wi-Fi 6E and 7)?<svg><use href="#i-plus"/></svg></summary><p>Yes. On networks with 6 GHz, pick <b>6G</b>: BandLock uses 6 GHz first and falls back to 5 GHz, never 2.4 GHz. The 6G option only shows when the network has 6 GHz and your phone can see it.</p></details>
+        <details data-reveal><summary>Can I share my Wi-Fi or see its password?<svg><use href="#i-plus"/></svg></summary><p>Yes. Open a saved network and tap the QR icon. After your fingerprint or PIN, BandLock shows a QR code other phones can scan to join, and the password, hidden until you tap the eye. To join a network from a QR code, tap the scan button on the Networks screen.</p></details>
+        <details data-reveal><summary>Is there an iPhone version?<svg><use href="#i-plus"/></svg></summary><p>Not yet, but we're working on it. The BandLock 2 source code is also coming soon to GitHub.</p></details>
         <details data-reveal><summary>Do I need root?<svg><use href="#i-plus"/></svg></summary><p>No. Shizuku is optional and doesn't need root either.</p></details>
         <details data-reveal><summary>Will I lose Wi-Fi if 5 GHz goes down?<svg><use href="#i-plus"/></svg></summary><p>Not with <b>Never lose Wi-Fi</b>, the default: BandLock lets Android use any band and locks again when yours is back. Pick <b>Keep the lock</b> if you'd rather wait for your band.</p></details>
         <details data-reveal><summary>Does it work with mesh Wi-Fi and repeaters?<svg><use href="#i-plus"/></svg></summary><p>Yes, that's the main use case. BandLock roams between the access points of the same network on your band.</p></details>
