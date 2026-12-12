@@ -13,6 +13,10 @@ Verhindert, dass Android zu einem langsamen 2,4-GHz-Zugangspunkt mit demselben N
 
 </div>
 
+> [!NOTE]
+> **📱 iPhone-Version: Wir arbeiten daran.** BandLock für iPhone ist in Arbeit.
+> **🔓 Quellcode von BandLock 2: kommt bald.** Er wird in diesem Repository veröffentlicht.
+
 <div>
 
 ## Das Problem

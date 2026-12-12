@@ -33,6 +33,10 @@ Stop your phone from jumping to the slow 2.4 GHz access point of a network that 
 > New design with a pure black dark mode, a quick setup wizard, 5G or 2.4G for each network, a **Fix it** button, a phone MAC switch and **23 languages**.
 > **[⬇️ Download BandLock 2.0](https://github.com/nourddinak/BandLock/releases/latest/download/BandLock.apk)**. It installs over 1.x; add your networks again after updating.
 
+> [!NOTE]
+> **📱 iPhone version: we're working on it.** BandLock for iPhone is in progress.
+> **🔓 BandLock 2 source code: coming soon.** It will be published in this repository.
+
 ---
 
 ## 🤔 The problem
@@ -177,7 +181,7 @@ No, GitHub Releases only.
 <details>
 <summary><b>Is BandLock 2 open source?</b></summary>
 
-The source code in this repository is **BandLock 1.x** (MIT). BandLock 2 is released as a free APK.
+The source code in this repository is **BandLock 1.x** (MIT). BandLock 2 is released as a free APK. **The BandLock 2 source code is coming soon** to this repository.
 </details>
 
 ## ⭐ Star history
@@ -210,7 +214,7 @@ Bug reports and test results from different phone brands are very welcome. Inclu
 
 ### 🔑 Want to work on BandLock 2?
 
-BandLock 2's code is private, but help is welcome: features, fixes, translations, design or testing.
+BandLock 2's code is private for now (the source is coming soon), but help is welcome: features, fixes, translations, design or testing.
 **[Request access →](https://github.com/nourddinak/BandLock/issues/new?template=v2-access.yml)** Fill in the short form; if it's a good fit, you'll get an invite on GitHub.
 
 ### 👥 Contributors

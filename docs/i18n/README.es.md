@@ -13,6 +13,10 @@ Evita que Android se conecte a un punto de acceso lento de 2,4 GHz con el mismo 
 
 </div>
 
+> [!NOTE]
+> **📱 Versión para iPhone: estamos trabajando en ella.** BandLock para iPhone está en desarrollo.
+> **🔓 Código fuente de BandLock 2: muy pronto.** Se publicará en este repositorio.
+
 <div>
 
 ## El problema
