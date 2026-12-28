@@ -139,7 +139,7 @@ BandLock uses Android's official **Wi-Fi suggestion API** and pins your network 
 | No battery limit | So Android doesn't stop the lock |
 | Wi-Fi state / change | Read Wi-Fi info and suggest networks |
 | Foreground service, boot | Keep the lock running, also after a restart |
-| Internet | **Only** the speed test and the update check |
+| Internet | **Only** the speed test, the update check and crash reports |
 
 </details>
 
