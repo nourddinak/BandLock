@@ -1,16 +1,21 @@
 package com.nourddinak.bandlock.ui
 
 import androidx.activity.compose.BackHandler
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.togetherWith
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
-import androidx.compose.material3.TopAppBar
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.safeDrawingPadding
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.Build
+import androidx.compose.material.icons.rounded.Home
+import androidx.compose.material.icons.rounded.Settings
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -19,46 +24,52 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.unit.dp
 import com.nourddinak.bandlock.data.Store
 
-private enum class Screen { Onboarding, Home, Picker, Network, Connect }
+/** Screens, as strings so the back stack survives rotation. "net:<ssid>" opens one network. */
+object Route {
+    const val WIZARD = "wizard"
+    const val HOME = "home"
+    const val NETWORKS = "networks"
+    const val SETTINGS = "settings"
+    const val FIX = "fix"
+    const val LOG = "log"
+    fun net(ssid: String) = "net:$ssid"
+}
 
-@OptIn(ExperimentalMaterial3Api::class)
+class Nav(private val get: () -> List<String>, private val set: (List<String>) -> Unit) {
+    val top get() = get().last()
+    fun go(r: String) = set(get() + r)
+    fun back() { if (get().size > 1) set(get().dropLast(1)) }
+    fun reset(r: String) = set(listOf(r))
+    val canBack get() = get().size > 1
+}
+
 @Composable
 fun App() {
     val store = Store.get(LocalContext.current)
     val snap by store.snapshot.collectAsState()
-    var screen by rememberSaveable { mutableStateOf(if (snap.onboarded) Screen.Home else Screen.Onboarding) }
-    var connecting by rememberSaveable { mutableStateOf<String?>(null) }
-    var editing by rememberSaveable { mutableStateOf<String?>(null) }
-    var fromPicker by rememberSaveable { mutableStateOf(false) }
-    BackHandler(screen != Screen.Home && (screen != Screen.Onboarding || snap.onboarded)) {
-        screen = if (screen == Screen.Network && fromPicker) Screen.Picker else Screen.Home
-    }
+    var stack by rememberSaveable { mutableStateOf(listOf(if (snap.onboarded) Route.HOME else Route.WIZARD)) }
+    val nav = Nav({ stack }, { stack = it })
+    BackHandler(nav.canBack) { nav.back() }
 
-    UpdateSheet()
-
-    Scaffold(topBar = {
-        TopAppBar(
-            title = { Text(when (screen) { Screen.Picker -> "Add network"; Screen.Network -> "Network"; Screen.Connect -> "Connect"; else -> "BandLock" }) },
-            actions = { if (screen == Screen.Picker || screen == Screen.Network || screen == Screen.Connect) TextButton(onClick = { screen = Screen.Home }) { Text("Close") } },
-        )
-    }) { pad ->
-        Column(
-            Modifier.fillMaxSize().padding(pad).verticalScroll(rememberScrollState()).padding(16.dp),
-        ) {
-            when (screen) {
-                Screen.Onboarding -> Onboarding(snap) { screen = Screen.Home }
-                Screen.Home -> Home(snap, onAddNetwork = { screen = Screen.Picker }, onSetup = { screen = Screen.Onboarding },
-                    onHelp = { connecting = it; screen = Screen.Connect },
-                    onOpen = { editing = it; fromPicker = false; screen = Screen.Network })
-                Screen.Picker -> NetworkPicker(snap) { editing = it; fromPicker = true; screen = Screen.Network }
-                Screen.Network -> editing?.let {
-                    NetworkEditor(snap, it, onConnect = { s -> connecting = s; screen = Screen.Connect }, onRemoved = { screen = Screen.Home })
+    // Surface sets the content color, so plain Text is white on black in dark mode.
+    Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
+        Column(Modifier.fillMaxSize().safeDrawingPadding()) {
+            Box(Modifier.weight(1f).fillMaxWidth()) {
+                AnimatedContent(nav.top, transitionSpec = { fadeIn() togetherWith fadeOut() }, label = "screen") { r ->
+                    when {
+                        r == Route.WIZARD -> Wizard(snap) { nav.reset(Route.HOME); nav.go(Route.NETWORKS) }
+                        r == Route.HOME -> Home(snap, nav)
+                        r == Route.NETWORKS -> Networks(snap, nav)
+                        r == Route.SETTINGS -> SettingsScreen(snap, nav)
+                        r == Route.FIX -> FixIt(snap, nav)
+                        r == Route.LOG -> SwitchLog(nav)
+                        r.startsWith("net:") -> NetworkPage(snap, r.removePrefix("net:"), nav)
+                    }
                 }
-                Screen.Connect -> connecting?.let { ConnectGuide(snap, it) { screen = Screen.Home } }
             }
         }
     }
+    if (snap.onboarded) UpdateSheet()
 }

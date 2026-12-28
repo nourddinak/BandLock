@@ -15,7 +15,7 @@ Mencegah Android pindah ke titik akses 2,4 GHz yang lambat dengan nama jaringan 
 
 > [!NOTE]
 > **📱 Versi iPhone: sedang kami kerjakan.** BandLock untuk iPhone sedang dikembangkan.
-> **🔓 Kode sumber BandLock 2: segera hadir.** Akan dipublikasikan di repositori ini.
+> **🔓 BandLock 2 kini sumber terbuka.** Seluruh kodenya ada di repositori ini.
 
 <div>
 

@@ -15,7 +15,7 @@ Android'in aynı ağ adına sahip yavaş bir 2,4 GHz erişim noktasına geçmesi
 
 > [!NOTE]
 > **📱 iPhone sürümü: üzerinde çalışıyoruz.** iPhone için BandLock geliştiriliyor.
-> **🔓 BandLock 2 kaynak kodu: yakında.** Bu depoda yayınlanacak.
+> **🔓 BandLock 2 artık açık kaynak.** Kodun tamamı bu depoda.
 
 <div>
 

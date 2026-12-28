@@ -15,7 +15,7 @@ Empêche Android de basculer vers un point d'accès 2,4 GHz lent portant le mêm
 
 > [!NOTE]
 > **📱 Version iPhone : on y travaille.** BandLock pour iPhone est en cours de développement.
-> **🔓 Code source de BandLock 2 : bientôt disponible.** Il sera publié dans ce dépôt.
+> **🔓 BandLock 2 est maintenant open source.** Tout le code est dans ce dépôt.
 
 <div>
 

@@ -1,125 +1,192 @@
 package com.nourddinak.bandlock.ui
 
+import androidx.compose.animation.core.RepeatMode
+import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Info
-import androidx.compose.material.icons.rounded.ErrorOutline
-import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.FilledTonalButton
+import androidx.compose.material.icons.automirrored.rounded.ArrowBack
+import androidx.compose.material.icons.rounded.NetworkWifi1Bar
+import androidx.compose.material.icons.rounded.NetworkWifi2Bar
+import androidx.compose.material.icons.rounded.NetworkWifi3Bar
+import androidx.compose.material.icons.rounded.SignalWifi0Bar
+import androidx.compose.material.icons.rounded.SignalWifi4Bar
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
+import com.nourddinak.bandlock.R
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import com.nourddinak.bandlock.core.bars
+import kotlinx.coroutines.delay
 
-/** A small ⓘ button; the explanation lives in a dialog instead of on screen. */
+/** Recomposes every [ms]; keeps live Wi-Fi info and permission state fresh. */
 @Composable
-fun InfoIcon(title: String, text: String) {
-    var open by remember { mutableStateOf(false) }
-    IconButton(onClick = { open = true }) {
-        Icon(Icons.Outlined.Info, contentDescription = "About $title", tint = MaterialTheme.colorScheme.onSurfaceVariant)
-    }
-    if (open) AlertDialog(
-        onDismissRequest = { open = false },
-        title = { Text(title) },
-        text = { Text(text) },
-        confirmButton = { TextButton(onClick = { open = false }) { Text("OK") } },
-    )
+fun ticker(ms: Long = 2000): Int {
+    var t by remember { mutableIntStateOf(0) }
+    LaunchedEffect(Unit) { while (true) { delay(ms); t++ } }
+    return t
 }
 
-/** Card with a title row (title, optional ⓘ, optional trailing actions) and content. */
 @Composable
-fun Section(
-    title: String,
-    info: String? = null,
-    actions: @Composable RowScope.() -> Unit = {},
-    content: @Composable () -> Unit,
+fun Panel(
+    modifier: Modifier = Modifier,
+    onClick: (() -> Unit)? = null,
+    color: Color = tones.card,
+    border: Color? = null,
+    content: @Composable ColumnScope.() -> Unit,
 ) {
-    Card(Modifier.fillMaxWidth(), shape = RoundedCornerShape(24.dp)) {
-        Column(Modifier.padding(start = 20.dp, end = 8.dp, top = 8.dp, bottom = 20.dp)) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(title, style = MaterialTheme.typography.titleMedium)
-                if (info != null) InfoIcon(title, info)
-                Row(Modifier.weight(1f), horizontalArrangement = Arrangement.End, content = actions)
-            }
-            Column(Modifier.padding(end = 12.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) { content() }
-        }
+    val shape = RoundedCornerShape(24.dp)
+    Surface(
+        modifier = modifier.fillMaxWidth().clip(shape).let { if (onClick != null) it.clickable(onClick = onClick) else it },
+        shape = shape, color = color, border = border?.let { BorderStroke(2.dp, it) },
+    ) { Column(Modifier.padding(18.dp), content = content) }
+}
+
+/** A round tinted icon. */
+@Composable
+fun Badge(icon: ImageVector, tint: Color = MaterialTheme.colorScheme.primary, size: Dp = 44.dp) {
+    Box(Modifier.size(size).clip(CircleShape).background(tint.copy(alpha = 0.14f)), contentAlignment = Alignment.Center) {
+        Icon(icon, null, Modifier.size(size * 0.52f), tint = tint)
     }
 }
 
+/** Icon, title, optional subtitle, and something on the right. */
 @Composable
-fun SwitchRow(title: String, info: String, checked: Boolean, enabled: Boolean = true, onChange: (Boolean) -> Unit) {
-    Row(verticalAlignment = Alignment.CenterVertically) {
-        Text(title, style = MaterialTheme.typography.bodyLarge)
-        InfoIcon(title, info)
-        Row(Modifier.weight(1f), horizontalArrangement = Arrangement.End) {
-            Switch(checked = checked, enabled = enabled, onCheckedChange = onChange)
-        }
-    }
-}
-
-/** One-line problem with an optional fix button; the long explanation is behind ⓘ. */
-@Composable
-fun Warning(title: String, details: String? = null, action: String? = null, onAction: () -> Unit = {}) {
-    Card(
-        Modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(20.dp),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.errorContainer),
+fun Row2(
+    icon: ImageVector, title: String, sub: String? = null, tint: Color = MaterialTheme.colorScheme.primary,
+    onClick: (() -> Unit)? = null, end: @Composable RowScope.() -> Unit = {},
+) {
+    Row(
+        Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp))
+            .let { if (onClick != null) it.clickable(onClick = onClick) else it }.padding(vertical = 6.dp),
+        verticalAlignment = Alignment.CenterVertically,
     ) {
-        Row(Modifier.padding(start = 16.dp, end = 8.dp, top = 8.dp, bottom = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-            Icon(Icons.Rounded.ErrorOutline, null, tint = MaterialTheme.colorScheme.onErrorContainer)
-            Text(
-                title, Modifier.weight(1f).padding(horizontal = 12.dp),
-                color = MaterialTheme.colorScheme.onErrorContainer, style = MaterialTheme.typography.bodyMedium,
-            )
-            if (details != null) InfoIcon(title, details)
-            if (action != null) FilledTonalButton(onClick = onAction) { Text(action) }
+        Badge(icon, tint)
+        Spacer(Modifier.width(14.dp))
+        Column(Modifier.weight(1f)) {
+            Text(title, style = MaterialTheme.typography.titleMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            if (sub != null) Text(sub, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
+        Spacer(Modifier.width(8.dp))
+        end()
+    }
+}
+
+@Composable
+fun SwitchRow(icon: ImageVector, title: String, sub: String?, checked: Boolean, enabled: Boolean = true, onChange: (Boolean) -> Unit) =
+    Row2(icon, title, sub, onClick = if (enabled) ({ onChange(!checked) }) else null) {
+        Switch(checked = checked, onCheckedChange = onChange, enabled = enabled)
+    }
+
+@Composable
+fun BigButton(text: String, icon: ImageVector? = null, modifier: Modifier = Modifier, enabled: Boolean = true, onClick: () -> Unit) {
+    Button(
+        onClick = onClick, enabled = enabled, modifier = modifier.fillMaxWidth().height(58.dp),
+        shape = RoundedCornerShape(20.dp), contentPadding = ButtonDefaults.ContentPadding,
+    ) {
+        if (icon != null) { Icon(icon, null, Modifier.size(22.dp)); Spacer(Modifier.width(10.dp)) }
+        Text(text, style = MaterialTheme.typography.titleMedium)
+    }
+}
+
+/** Small rounded label, e.g. "5G". */
+@Composable
+fun Chip(text: String, color: Color = MaterialTheme.colorScheme.primary, filled: Boolean = true) {
+    Box(
+        Modifier.clip(RoundedCornerShape(50)).background(if (filled) color.copy(alpha = 0.15f) else Color.Transparent)
+            .padding(horizontal = 10.dp, vertical = 3.dp),
+    ) { Text(text, color = color, style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold) }
+}
+
+fun signalIcon(rssi: Int): ImageVector = when (bars(rssi)) {
+    4 -> Icons.Rounded.SignalWifi4Bar
+    3 -> Icons.Rounded.NetworkWifi3Bar
+    2 -> Icons.Rounded.NetworkWifi2Bar
+    1 -> Icons.Rounded.NetworkWifi1Bar
+    else -> Icons.Rounded.SignalWifi0Bar
+}
+
+/** Screen header with a back arrow. */
+@Composable
+fun Header(title: String, onBack: (() -> Unit)?, actions: @Composable RowScope.() -> Unit = {}) {
+    Row(Modifier.fillMaxWidth().padding(vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+        if (onBack != null) IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, stringResource(R.string.back)) }
+        else Spacer(Modifier.width(8.dp))
+        Text(title, style = MaterialTheme.typography.headlineSmall, modifier = Modifier.weight(1f).padding(start = 4.dp),
+            maxLines = 1, overflow = TextOverflow.Ellipsis)
+        actions()
+    }
+}
+
+/**
+ * The big status ring on Home. [progress] 0..1 fills the ring; [spinning] shows a moving arc
+ * while BandLock is still working.
+ */
+@Composable
+fun StatusRing(color: Color, progress: Float, spinning: Boolean, size: Dp = 210.dp, content: @Composable () -> Unit) {
+    val p by animateFloatAsState(progress, tween(700), label = "ring")
+    val spin = rememberInfiniteTransition(label = "spin")
+    val angle by spin.animateFloat(0f, 360f, infiniteRepeatable(tween(1400), RepeatMode.Restart), label = "angle")
+    val track = MaterialTheme.colorScheme.outlineVariant
+    Box(Modifier.size(size), contentAlignment = Alignment.Center) {
+        Canvas(Modifier.size(size)) {
+            val w = 14.dp.toPx()
+            val st = Stroke(w, cap = StrokeCap.Round)
+            val inset = w / 2
+            val arcSize = androidx.compose.ui.geometry.Size(this.size.width - w, this.size.height - w)
+            val tl = androidx.compose.ui.geometry.Offset(inset, inset)
+            drawArc(track, 0f, 360f, false, tl, arcSize, style = st)
+            if (spinning) drawArc(color, angle - 90f, 70f, false, tl, arcSize, style = st)
+            else drawArc(color, -90f, 360f * p, false, tl, arcSize, style = st)
+        }
+        // A soft glow disk behind the content.
+        Box(Modifier.size(size - 48.dp).clip(CircleShape).background(color.copy(alpha = 0.08f)), contentAlignment = Alignment.Center) {
+            content()
         }
     }
 }
 
-/** Small rounded label, e.g. a band or "Locked". */
 @Composable
-fun Pill(text: String, color: Color = MaterialTheme.colorScheme.secondaryContainer) {
-    Surface(color = color, shape = RoundedCornerShape(50)) {
-        Text(text, Modifier.padding(horizontal = 10.dp, vertical = 4.dp), style = MaterialTheme.typography.labelMedium,
-            color = LocalContentColor.current)
-    }
-}
-
-/** Label/value pair for the status grid. */
-@Composable
-fun Stat(label: String, value: String, modifier: Modifier = Modifier) {
-    Column(modifier) {
-        Text(label, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-        Text(value, style = MaterialTheme.typography.titleMedium)
-    }
-}
-
-@Composable
-fun StatusIcon(icon: androidx.compose.ui.graphics.vector.ImageVector, tint: Color) {
-    Surface(color = tint.copy(alpha = 0.15f), shape = RoundedCornerShape(16.dp)) {
-        Icon(icon, null, Modifier.padding(12.dp).size(32.dp), tint = tint)
-    }
-}
+fun Gap(h: Dp = 12.dp) = Spacer(Modifier.height(h))

@@ -1,209 +1,228 @@
 package com.nourddinak.bandlock.ui
 
-import android.Manifest
-import android.content.Intent
-import android.net.Uri
-import android.os.Build
-import android.net.wifi.WifiNetworkSuggestion
-import android.provider.Settings
-import androidx.activity.compose.rememberLauncherForActivityResult
-import androidx.activity.result.contract.ActivityResultContracts
+import com.nourddinak.bandlock.data.Store
+import com.nourddinak.bandlock.Engine
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Add
-import androidx.compose.material.icons.rounded.Wifi
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material.icons.rounded.ExpandLess
-import androidx.compose.material.icons.rounded.ExpandMore
-import androidx.compose.material3.AlertDialog
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
+import androidx.compose.material.icons.rounded.Add
+import androidx.compose.material.icons.rounded.Build
+import androidx.compose.material.icons.rounded.Lock
+import androidx.compose.material.icons.rounded.LockOpen
+import androidx.compose.material.icons.rounded.PowerSettingsNew
+import androidx.compose.material.icons.rounded.Settings
+import androidx.compose.material.icons.rounded.Warning
+import androidx.compose.material.icons.rounded.Wifi
+import androidx.compose.material.icons.rounded.WifiFind
+import androidx.compose.material.icons.rounded.WifiLock
+import androidx.compose.material3.BadgedBox
+import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.SegmentedButton
-import androidx.compose.material3.SegmentedButtonDefaults
-import androidx.compose.material3.SingleChoiceSegmentedButtonRow
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
+import com.nourddinak.bandlock.R
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import com.nourddinak.bandlock.Fixer
 import com.nourddinak.bandlock.Lock
-import com.nourddinak.bandlock.core.TargetBand
-import com.nourddinak.bandlock.core.statusLabel
+import com.nourddinak.bandlock.res
+import com.nourddinak.bandlock.core.Connection
+import com.nourddinak.bandlock.core.Issue
+import com.nourddinak.bandlock.core.LockedNetwork
+import com.nourddinak.bandlock.core.Status
+import com.nourddinak.bandlock.core.Band
+import com.nourddinak.bandlock.core.Target
+import com.nourddinak.bandlock.core.bandOf
+import com.nourddinak.bandlock.core.isMloLocked
+import com.nourddinak.bandlock.core.statusOf
 import com.nourddinak.bandlock.data.Snapshot
-import com.nourddinak.bandlock.data.Store
-import com.nourddinak.bandlock.wifi.ShizukuShell
 import com.nourddinak.bandlock.wifi.WifiReader
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 
 @Composable
-fun Home(snap: Snapshot, onAddNetwork: () -> Unit, onSetup: () -> Unit, onHelp: (String) -> Unit, onOpen: (String) -> Unit) {
+fun statusColor(s: Status): Color = when (s) {
+    Status.LOCKED -> tones.good
+    Status.OFF -> MaterialTheme.colorScheme.onSurfaceVariant
+    Status.WRONG_PASSWORD -> tones.bad
+    Status.FALLBACK, Status.WAITING -> tones.warn
+    else -> MaterialTheme.colorScheme.primary
+}
+
+/** Live list of Fix it problems, re-checked every few seconds. */
+@Composable
+fun liveIssues(): List<Issue> {
     val ctx = LocalContext.current
-    val store = Store.get(ctx)
-    var handBack by remember { mutableStateOf<List<WifiNetworkSuggestion>>(emptyList()) }
-    var confirmRemoveAll by remember { mutableStateOf(false) }
-    var advanced by rememberSaveable { mutableStateOf(false) }
-    val bgLauncher = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
-        if (granted) store.update { it.copy(autoMode = true) }
-    }
-    val conn = remember(ticker()) { WifiReader.connection(ctx) }
+    val tick = ticker(4000)
+    val issues by produceState(emptyList<Issue>(), tick) { value = withContext(Dispatchers.IO) { Fixer.check(ctx) } }
+    return issues
+}
 
-    Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
-        Warnings(snap)
-        StatusCard(snap)
+@Composable
+fun Home(snap: Snapshot, nav: Nav) {
+    val ctx = LocalContext.current
+    val tick = ticker()
+    val conn = remember(tick) { WifiReader.connection(ctx) }
+    val issues = liveIssues()
+    // The network the phone is on leads; else the first one.
+    val lead = snap.networks.find { it.ssid == conn?.ssid } ?: snap.networks.firstOrNull()
 
-        Section("Lock") {
-            SwitchRow("Band lock", "Keeps each network below on the band you picked for it, roams between your router and repeaters, and falls back to normal Wi-Fi when that band isn't usable.",
-                snap.lockOn, enabled = snap.networks.isNotEmpty()) { Lock.setEnabled(ctx, it) }
-        }
-
-        if (snap.networks.isNotEmpty() && !snap.forgetTipDone) ForgetTip(snap.networks.map { it.ssid }) {
-            store.update { it.copy(forgetTipDone = true) }
-        }
-
-        Section("My networks", actions = {
-            TextButton(onClick = onAddNetwork) { Icon(Icons.Rounded.Add, null); Text(" Add") }
-        }) {
-            if (snap.networks.isEmpty()) FilledTonalButton(onClick = onAddNetwork, Modifier.fillMaxWidth()) {
-                Icon(Icons.Rounded.Add, null); Text(" Add your Wi-Fi")
-            }
-            else Text("Tap a network to change its band or password.", style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant)
-        }
-        if (snap.networks.isNotEmpty()) Card(Modifier.fillMaxWidth(), shape = RoundedCornerShape(24.dp)) {
-            snap.networks.forEachIndexed { i, n ->
-                if (i > 0) HorizontalDivider(Modifier.padding(start = 64.dp))
-                val ok = n.state.pinned != null && conn?.bssid.equals(n.state.pinned, ignoreCase = true)
-                val needsHelp = snap.lockOn && n.state.pinned != null && !ok && (conn == null || conn.ssid == n.ssid)
-                val sub = when {
-                    n.authFailed -> "Wrong password, tap to fix"
-                    needsHelp -> "${n.target.label} · not connected yet, tap to fix"
-                    else -> "${n.target.label} · ${statusLabel(snap.lockOn, n.state, conn)}"
+    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 20.dp)) {
+        Header("BandLock", onBack = null) {
+            LanguageButton()
+            IconButton(onClick = { nav.go(Route.FIX) }) {
+                BadgedBox(badge = { if (issues.isNotEmpty()) androidx.compose.material3.Badge { Text("${issues.size}") } }) {
+                    Icon(Icons.Rounded.Build, stringResource(R.string.fix_it))
                 }
-                NetworkRow(n.ssid, sub, if (n.ssid == conn?.ssid) signalIcon(conn.rssi) else Icons.Rounded.Wifi,
-                    n.security.needsPassword, subtitleColor = if (n.authFailed || needsHelp) MaterialTheme.colorScheme.error else null,
-                ) { if (needsHelp && !n.authFailed) onHelp(n.ssid) else onOpen(n.ssid) }
+            }
+            IconButton(onClick = { nav.go(Route.SETTINGS) }) { Icon(Icons.Rounded.Settings, stringResource(R.string.settings)) }
+        }
+
+        if (snap.networks.isEmpty()) { Empty(nav); return@Column }
+
+        Gap(8.dp)
+        Hero(snap, lead!!, conn)
+        Gap(20.dp)
+        PowerButton(snap.lockOn) { Lock.setEnabled(ctx, !snap.lockOn) }
+
+        if (issues.isNotEmpty()) {
+            Gap(16.dp)
+            Panel(onClick = { nav.go(Route.FIX) }, color = tones.warn.copy(alpha = 0.12f)) {
+                Row2(Icons.Rounded.Warning, stringResource(R.string.things_to_fix, issues.size),
+                    stringResource(R.string.tap_to_fix), tint = tones.warn) { Icon(Icons.AutoMirrored.Rounded.KeyboardArrowRight, null) }
             }
         }
 
-        Section("Speed test", "Downloads up to 25 MB from speed.cloudflare.com. Only when you tap it. Apart from the update check, this is the only internet traffic BandLock makes.") {
-            SpeedTestRow()
-        }
-
-        TextButton(onClick = { advanced = !advanced }, Modifier.fillMaxWidth()) {
-            Icon(if (advanced) Icons.Rounded.ExpandLess else Icons.Rounded.ExpandMore, null)
-            Text(if (advanced) " Hide advanced" else " Advanced: Shizuku, device MAC, updates, auto mode")
-        }
-        if (advanced) {
-        Section("Background") {
-            SwitchRow("Auto mode", "Re-arms the lock after a reboot. Android requires location \"Allow all the time\" for that.", snap.autoMode) { on ->
-                if (!on) store.update { it.copy(autoMode = false) }
-                else if (Perms.background(ctx)) store.update { it.copy(autoMode = true) }
-                else bgLauncher.launch(Manifest.permission.ACCESS_BACKGROUND_LOCATION)
+        Gap(24.dp)
+        Text(stringResource(R.string.networks), style = MaterialTheme.typography.titleLarge)
+        Gap(8.dp)
+        snap.networks.forEach { n ->
+            NetworkCard(n, statusOf(snap.lockOn, n.ssid, n.state, n.authFailed, conn, n.target), conn?.takeIf { it.ssid == n.ssid }) {
+                nav.go(Route.net(n.ssid))
             }
+            Gap(10.dp)
         }
-
-        ShizukuCard(snap)
-
-        UpdatesSection(snap)
-
-        Row(Modifier.fillMaxWidth().padding(top = 8.dp), horizontalArrangement = Arrangement.SpaceBetween) {
-            TextButton(onClick = onSetup) { Text("Run setup") }
-            TextButton(
-                onClick = { confirmRemoveAll = true },
-                colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.error),
-            ) { Text("Remove everything") }
+        OutlinedButton(onClick = { nav.go(Route.NETWORKS) }, Modifier.fillMaxWidth().padding(vertical = 4.dp), shape = RoundedCornerShape(20.dp)) {
+            Icon(Icons.Rounded.Add, null); Spacer(Modifier.width(8.dp)); Text(stringResource(R.string.add_network))
         }
-        }
-    }
-
-    if (confirmRemoveAll) AlertDialog(
-        onDismissRequest = { confirmRemoveAll = false },
-        title = { Text("Remove everything?") },
-        text = { Text("Deletes every network, password and suggestion BandLock added. Android goes back to normal.") },
-        confirmButton = { TextButton(onClick = { confirmRemoveAll = false; handBack = Lock.removeAll(ctx) }) { Text("Remove") } },
-        dismissButton = { TextButton(onClick = { confirmRemoveAll = false }) { Text("Cancel") } },
-    )
-
-    if (handBack.isNotEmpty()) AlertDialog(
-        onDismissRequest = { handBack = emptyList() },
-        title = { Text("Save to Android Wi-Fi?") },
-        text = { Text("If you forgot your own copy during setup, save it back so the phone keeps joining without BandLock.") },
-        confirmButton = {
-            TextButton(onClick = {
-                ctx.startActivity(Intent(Settings.ACTION_WIFI_ADD_NETWORKS)
-                    .putParcelableArrayListExtra(Settings.EXTRA_WIFI_NETWORK_LIST, ArrayList(handBack)))
-                handBack = emptyList()
-            }) { Text("Save") }
-        },
-        dismissButton = { TextButton(onClick = { handBack = emptyList() }) { Text("No thanks") } },
-    )
-}
-
-/** One-time heads-up: the user's own saved copies win over BandLock, and only they can forget them. */
-@Composable
-private fun ForgetTip(ssids: List<String>, onDone: () -> Unit) {
-    val ctx = LocalContext.current
-    val c = MaterialTheme.colorScheme
-    Card(Modifier.fillMaxWidth(), shape = RoundedCornerShape(24.dp),
-        colors = CardDefaults.cardColors(containerColor = c.secondaryContainer, contentColor = c.onSecondaryContainer)) {
-        Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Text("Important: forget your own saved Wi-Fi", style = MaterialTheme.typography.titleMedium)
-            Text("Android always picks networks you saved yourself over BandLock's. Open Wi-Fi settings and tap Forget on:",
-                style = MaterialTheme.typography.bodyMedium)
-            ssids.forEach { Text("•  $it", style = MaterialTheme.typography.bodyLarge) }
-            Text("…and on any other saved network here you don't want the phone to jump to. BandLock connects with the passwords you gave it.",
-                style = MaterialTheme.typography.bodySmall)
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                FilledTonalButton(onClick = { Perms.openWifiSettings(ctx) }) { Text("Open Wi-Fi settings") }
-                TextButton(onClick = onDone) { Text("Done") }
-            }
-        }
+        val stats = remember(tick) { Store.get(ctx).stats(Engine.today()) }
+        if (snap.lockOn) { Gap(16.dp); TodayStats(stats.lockedMs, stats.switches, stats.fallbacks) { nav.go(Route.LOG) } }
+        Gap(24.dp)
     }
 }
 
 @Composable
-fun ShizukuCard(snap: Snapshot) {
-    val ctx = LocalContext.current
-    val state = remember(ticker(3000)) { ShizukuShell.state(ctx) }
-    Section(
-        "Shizuku",
-        "Optional. With Shizuku running, BandLock switches access points instantly by updating Android's saved entry for the network (pinned, auto-join off); Unlock and Remove everything put it back.\n\n" +
-            "Without it the lock still works, Android may just take longer to move. Non-root Shizuku stops when the phone restarts.",
-        actions = {
-            when (state) {
-                ShizukuShell.State.NO_PERMISSION -> FilledTonalButton(onClick = { ShizukuShell.requestPermission() }) { Text("Allow") }
-                ShizukuShell.State.NOT_INSTALLED -> TextButton(onClick = {
-                    ctx.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://shizuku.rikka.app/")))
-                }) { Text("Get it") }
-                else -> Unit
+private fun Hero(snap: Snapshot, net: LockedNetwork, conn: Connection?) {
+    val status = statusOf(snap.lockOn, net.ssid, net.state, net.authFailed, conn, net.target)
+    val color = statusColor(status)
+    val onIt = conn?.ssid == net.ssid
+    val mloLocked = onIt && snap.lockOn && status == Status.LOCKED &&
+        net.target != Target.AUTO && isMloLocked(conn, net.ssid, net.target, net.state.pinned, net.ap)
+    Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
+        StatusRing(
+            color = color,
+            progress = if (status == Status.OFF) 0f else 1f,
+            spinning = status == Status.SWITCHING || status == Status.STARTING,
+        ) {
+            Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                Icon(if (snap.lockOn) Icons.Rounded.Lock else Icons.Rounded.LockOpen, null, Modifier.size(34.dp), tint = color)
+                Text(
+                    when {
+                        mloLocked -> net.target.short
+                        onIt -> when (bandOf(conn!!.freqMhz)) { Band.GHZ_2_4 -> "2.4G"; Band.GHZ_6 -> "6G"; else -> "5G" }
+                        else -> net.target.short
+                    },
+                    style = MaterialTheme.typography.displaySmall, color = color,
+                )
+                Text(stringResource(status.res), style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
-        },
+        }
+        Gap(14.dp)
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Icon(if (onIt) signalIcon(conn!!.rssi) else Icons.Rounded.Wifi, null, Modifier.size(20.dp),
+                tint = MaterialTheme.colorScheme.onSurfaceVariant)
+            Spacer(Modifier.width(6.dp))
+            Text(net.ssid, style = MaterialTheme.typography.titleLarge, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        }
+        if (onIt) Text("${conn!!.rssi} dBm", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        if (onIt && snap.lockOn) {
+            // Android only labels app networks "via BandLock"; in phone-MAC mode BandLock holds a
+            // saved network instead (Android forces app networks to a random MAC), so say it here.
+            val phoneMac = snap.phoneMac && net.realMac && conn!!.viaBandLock == false
+            Gap(8.dp)
+            Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                when {
+                    phoneMac -> { Chip("BandLock", tones.good); Chip(stringResource(R.string.phone_mac)) }
+                    conn!!.viaBandLock == true -> { Chip(stringResource(R.string.via_bandlock), tones.good); Chip(stringResource(R.string.random_mac), MaterialTheme.colorScheme.onSurfaceVariant) }
+                    conn.viaBandLock == false -> Chip(stringResource(R.string.your_saved_wifi), tones.warn)
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun PowerButton(on: Boolean, onClick: () -> Unit) {
+    Button(
+        onClick = onClick, modifier = Modifier.fillMaxWidth().padding(horizontal = 24.dp).height(60.dp),
+        shape = RoundedCornerShape(30.dp),
+        colors = if (on) ButtonDefaults.buttonColors(containerColor = tones.card, contentColor = MaterialTheme.colorScheme.onSurface)
+        else ButtonDefaults.buttonColors(),
     ) {
-        Pill(state.label, if (state == ShizukuShell.State.READY) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surfaceVariant)
-        // `cmd wifi ... -r none` exists from Android 12.
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) SwitchRow(
-            "Use device MAC",
-            "Connects with this phone's real MAC address instead of a randomized one, e.g. for MAC filtering or a fixed IP on your router.\n\n" +
-                "Apps can only ask Android for randomized MACs, so this needs Shizuku: BandLock keeps each network as one entry in Android's saved list with the device MAC, and removes its own suggestion so Android can't pick the randomized one. " +
-                "If Shizuku stops (e.g. after a reboot), BandLock brings its suggestion back so you stay connected, with a randomized MAC until Shizuku runs again.",
-            snap.deviceMac,
-            enabled = snap.deviceMac || state == ShizukuShell.State.READY,
-        ) { Lock.setDeviceMac(ctx, it) }
+        Icon(Icons.Rounded.PowerSettingsNew, null)
+        Spacer(Modifier.width(10.dp))
+        Text(if (on) stringResource(R.string.turn_off) else stringResource(R.string.turn_on), style = MaterialTheme.typography.titleMedium)
+    }
+}
+
+@Composable
+private fun NetworkCard(n: LockedNetwork, status: Status, conn: Connection?, onClick: () -> Unit) {
+    val color = statusColor(status)
+    Panel(onClick = onClick) {
+        Row2(Icons.Rounded.WifiLock, n.ssid, stringResource(status.res), tint = color) {
+            if (conn != null) Icon(signalIcon(conn.rssi), null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
+            Spacer(Modifier.width(8.dp))
+            Chip(n.target.short)
+        }
+    }
+}
+
+@Composable
+private fun Empty(nav: Nav) {
+    Column(Modifier.fillMaxWidth().padding(top = 64.dp), horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        Box(contentAlignment = Alignment.Center) { Badge(Icons.Rounded.WifiFind, size = 120.dp) }
+        Gap(8.dp)
+        Text(stringResource(R.string.no_network_yet), style = MaterialTheme.typography.headlineSmall)
+        Text(stringResource(R.string.pick_one), color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center)
+        Gap(12.dp)
+        BigButton(stringResource(R.string.pick_network), Icons.Rounded.Add) { nav.go(Route.NETWORKS) }
     }
 }

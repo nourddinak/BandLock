@@ -16,7 +16,7 @@ Stop your phone from jumping to the slow 2.4 GHz access point of a network that 
 ![No root](https://img.shields.io/badge/root-not%20needed-blue)
 ![No ads](https://img.shields.io/badge/ads-none-blue)
 ![23 languages](https://img.shields.io/badge/languages-23-8A2BE2)
-[![License: MIT](https://img.shields.io/badge/1.x%20source-MIT-green.svg)](LICENSE)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 
 <img src="docs/assets/screens/demo.gif" width="280" alt="BandLock: locked to 5G, the network page, sharing by QR code and the network list">
 
@@ -39,7 +39,7 @@ Stop your phone from jumping to the slow 2.4 GHz access point of a network that 
 
 > [!NOTE]
 > **📱 iPhone version: we're working on it.** BandLock for iPhone is in progress.
-> **🔓 BandLock 2 source code: coming soon.** It will be published in this repository.
+> **🔓 BandLock 2 is now open source.** The full code is in this repository, under the MIT license. [Build it yourself](#️-build-from-source).
 
 ---
 
@@ -192,7 +192,7 @@ No, GitHub Releases only.
 <details>
 <summary><b>Is BandLock 2 open source?</b></summary>
 
-The source code in this repository is **BandLock 1.x** (MIT). BandLock 2 is released as a free APK. **The BandLock 2 source code is coming soon** to this repository.
+Yes. The code in this repository is **BandLock 2**, under the [MIT license](LICENSE). The old 1.x code is still there under the [v1.1.0 tag](https://github.com/nourddinak/BandLock/tree/v1.1.0).
 </details>
 
 ## ⭐ Star history
@@ -207,7 +207,7 @@ The source code in this repository is **BandLock 1.x** (MIT). BandLock 2 is rele
 
 If BandLock made your Wi-Fi faster, a ⭐ helps others find it.
 
-## 🛠️ Build BandLock 1.x from source
+## 🛠️ Build from source
 
 ```bash
 git clone https://github.com/nourddinak/BandLock.git
@@ -217,16 +217,21 @@ cd BandLock
 
 Needs JDK 17+ and the Android SDK (compileSdk 36). The APK lands in `app/build/outputs/apk/debug/`.
 
-**Tech:** Kotlin · Jetpack Compose · Material 3 · WorkManager · minSdk 30 · targetSdk 36.
+- **Signing:** your build is signed with your own key, so it can't install over the official app. Uninstall that one first (this also removes the networks you added in it).
+- **Crash reports:** your build sends none. They only work with a Firebase config file (`app/google-services.json`), which isn't in this repository.
+
+**Tech:** Kotlin · Jetpack Compose · Material 3 · WorkManager · minSdk 29 · targetSdk 36.
 
 ## 🤝 Contributing
 
 Bug reports and test results from different phone brands are very welcome. Include your phone model, Android version and what happened. Please **never post passwords, BSSIDs or MAC addresses** in issues.
 
-### 🔑 Want to work on BandLock 2?
+### 🔧 Want to work on BandLock?
 
-BandLock 2's code is private for now (the source is coming soon), but help is welcome: features, fixes, translations, design or testing.
-**[Request access →](https://github.com/nourddinak/BandLock/issues/new?template=v2-access.yml)** Fill in the short form; if it's a good fit, you'll get an invite on GitHub.
+Pull requests are welcome: features, fixes, translations, design or testing. For a bigger change, [open an issue](https://github.com/nourddinak/BandLock/issues) first so we can agree on it.
+
+- The band decisions are in `app/src/main/java/com/nourddinak/bandlock/core/`, plain Kotlin with unit tests. Run them with `./gradlew testDebugUnitTest`.
+- Translations are in `app/src/main/res/values-*/strings.xml`.
 
 ### 👥 Contributors
 
@@ -238,6 +243,6 @@ Thanks to everyone who helps make BandLock better.
 
 ## 📄 License
 
-BandLock 1.x source: [MIT](LICENSE) © BandLock contributors
+[MIT](LICENSE) © BandLock contributors
 
 <sub>Keywords: force 5GHz Wi-Fi Android · 5 GHz only · prefer 5GHz · disable 2.4GHz · Wi-Fi band lock · BSSID lock · Wi-Fi band selection · repeater · mesh · Shizuku · open source Android Wi-Fi tool</sub>

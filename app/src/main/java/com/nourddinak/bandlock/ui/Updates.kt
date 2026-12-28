@@ -1,8 +1,5 @@
 package com.nourddinak.bandlock.ui
 
-import android.content.Context
-import android.content.Intent
-import android.net.Uri
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -10,16 +7,13 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.SystemUpdate
-import androidx.compose.material3.Button
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.FilledTonalButton
-import androidx.compose.material3.Icon
+import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedButton
@@ -31,30 +25,31 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
+import com.nourddinak.bandlock.R
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
+import com.nourddinak.bandlock.SelfUpdate
 import com.nourddinak.bandlock.Updater
-import com.nourddinak.bandlock.data.Snapshot
-import com.nourddinak.bandlock.data.Store
+import com.nourddinak.bandlock.core.plainNotes
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import java.net.HttpURLConnection
 
-/**
- * Checks for updates when the app opens and shows a bottom sheet when a newer version exists.
- * "Later" hides it until the next time the app is opened.
- */
+/** Shows a bottom sheet when a newer version is out. "Later" hides it until the app opens again. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun UpdateSheet() {
     val ctx = LocalContext.current
     val available by Updater.available.collectAsState()
     var dismissed by rememberSaveable { mutableStateOf<String?>(null) }
-    LaunchedEffect(Unit) { Updater.checkOnOpen(ctx) }
+    LaunchedEffect(Unit) { withContext(Dispatchers.IO) { Updater.checkOnOpen(ctx) } }
 
     val r = available ?: return
     if (dismissed == r.version) return
@@ -62,78 +57,74 @@ fun UpdateSheet() {
     val scope = rememberCoroutineScope()
     val close = { scope.launch { sheet.hide() }.invokeOnCompletion { dismissed = r.version } }
 
-    ModalBottomSheet(onDismissRequest = { dismissed = r.version }, sheetState = sheet) {
+    ModalBottomSheet(onDismissRequest = { if (SelfUpdate.state.value !is SelfUpdate.State.Downloading) dismissed = r.version }, sheetState = sheet) {
         Column(
             Modifier.fillMaxWidth().padding(horizontal = 24.dp).padding(bottom = 24.dp).navigationBarsPadding(),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            Icon(Icons.Rounded.SystemUpdate, null, Modifier.size(48.dp), tint = MaterialTheme.colorScheme.primary)
-            Text("Update available", style = MaterialTheme.typography.headlineSmall)
-            Text("BandLock ${r.version} is out. You have ${Updater.installed(ctx)}.",
+            Badge(Icons.Rounded.SystemUpdate, size = 64.dp)
+            Text(stringResource(R.string.update_ready), style = MaterialTheme.typography.headlineSmall)
+            Text(stringResource(R.string.update_versions, r.version, Updater.installed(ctx)),
                 style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
             if (r.notes.isNotBlank()) Text(
                 plainNotes(r.notes),
                 Modifier.fillMaxWidth().heightIn(max = 220.dp).verticalScroll(rememberScrollState()),
                 style = MaterialTheme.typography.bodyMedium,
             )
-            Text("Update downloads the new APK from GitHub. Android then asks you to install it; your networks and settings stay.",
-                style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-            Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                OutlinedButton(onClick = { close() }, Modifier.weight(1f)) { Text("Later") }
-                Button(onClick = { open(ctx, r.apkUrl); close() }, Modifier.weight(1f)) { Text("Update now") }
+            val st by SelfUpdate.state.collectAsState()
+            var askedPermission by rememberSaveable { mutableStateOf(false) }
+            val start = {
+                if (r.sha256 == null) openUrl(ctx, r.apkUrl)
+                else if (!SelfUpdate.canInstall(ctx)) { askedPermission = true; SelfUpdate.openInstallSetting(ctx) }
+                else { askedPermission = false; scope.launch { SelfUpdate.run(ctx, r) } }
             }
-            TextButton(onClick = { open(ctx, r.pageUrl) }, Modifier.align(Alignment.CenterHorizontally)) { Text("See what's new on GitHub") }
-        }
-    }
-}
-
-/** Advanced section: the automatic-check switch and a manual "Check now". */
-@Composable
-fun UpdatesSection(snap: Snapshot) {
-    val ctx = LocalContext.current
-    val store = Store.get(ctx)
-    val scope = rememberCoroutineScope()
-    val available by Updater.available.collectAsState()
-    var busy by remember { mutableStateOf(false) }
-    var result by remember { mutableStateOf<String?>(null) }
-
-    Section(
-        "Updates",
-        "BandLock asks GitHub (api.github.com) for the latest release when you open it and every 12 hours in the background. " +
-            "Nothing about you or your networks is sent. When there's a new version you get a notification and a prompt to install it.",
-    ) {
-        SwitchRow("Check automatically", "On by default. Turn off to stop all automatic update checks.", snap.autoUpdateCheck) { on ->
-            store.update { it.copy(autoUpdateCheck = on) }
-            Updater.schedule(ctx)
-        }
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Text(
-                available?.let { "Version ${it.version} is available" } ?: result ?: "Installed: ${Updater.installed(ctx)}",
-                Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium,
-                color = if (available != null) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-            if (busy) CircularProgressIndicator(Modifier.size(24.dp), strokeWidth = 2.dp)
-            else FilledTonalButton(onClick = {
-                busy = true; result = null
-                scope.launch {
-                    runCatching { Updater.check(ctx) }
-                        .onSuccess { if (it == null) result = "Up to date (${Updater.installed(ctx)})" }
-                        .onFailure { result = "Couldn't reach GitHub" }
-                    busy = false
+            when (val s = st) {
+                is SelfUpdate.State.Downloading -> {
+                    val pct = if (s.total > 0) (s.done * 100 / s.total).toInt() else 0
+                    LinearProgressIndicator({ pct / 100f }, Modifier.fillMaxWidth())
+                    Text(stringResource(R.string.update_downloading, pct, s.done / 1e6, s.total / 1e6),
+                        style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
-            }) { Text("Check now") }
+                SelfUpdate.State.Installing -> {
+                    LinearProgressIndicator(Modifier.fillMaxWidth())
+                    Text(stringResource(R.string.update_installing), style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+                else -> {
+                    if (s is SelfUpdate.State.Failed) Text(s.message, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodyMedium)
+                    if (askedPermission && !SelfUpdate.canInstall(ctx)) Text(stringResource(R.string.update_permission),
+                        style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                        OutlinedButton(onClick = { SelfUpdate.reset(); close() }, Modifier.weight(1f), shape = RoundedCornerShape(18.dp)) { Text(stringResource(R.string.later)) }
+                        androidx.compose.material3.Button(onClick = { start() }, Modifier.weight(1f), shape = RoundedCornerShape(18.dp)) {
+                            Text(stringResource(if (s is SelfUpdate.State.Failed) R.string.try_again else R.string.update))
+                        }
+                    }
+                }
+            }
+            TextButton(onClick = { openUrl(ctx, r.pageUrl) }, Modifier.align(Alignment.CenterHorizontally)) { Text(stringResource(R.string.whats_new)) }
         }
     }
 }
 
-private val mdMarks = Regex("""\*\*|__|`""")
-private val mdLink = Regex("""\[([^\]]+)]\([^)]*\)""")
+private const val TEST_URL = "https://speed.cloudflare.com/__down?bytes=25000000"
+private const val MAX_MS = 15_000L
 
-/** GitHub release notes are Markdown; show them as plain text with bullets. */
-fun plainNotes(md: String): String = md.lines().map { it.trim() }.filter { it.isNotBlank() }.take(40).joinToString("\n") { line ->
-    val l = line.trimStart('#', ' ').replace(mdMarks, "").replace(mdLink, "\$1")
-    if (l.startsWith("- ") || l.startsWith("* ")) "•  " + l.drop(2) else l
+/** Downloads up to 25 MB (stops after 15 s). Returns bytes per second. */
+suspend fun runSpeedTest(): Double = withContext(Dispatchers.IO) {
+    val c = java.net.URL(TEST_URL).openConnection() as HttpURLConnection
+    c.connectTimeout = 10_000; c.readTimeout = 10_000; c.useCaches = false
+    try {
+        c.inputStream.use { input ->
+            val buf = ByteArray(64 * 1024)
+            var total = 0L
+            val t0 = System.nanoTime()
+            while (true) {
+                val n = input.read(buf)
+                if (n < 0 || (System.nanoTime() - t0) / 1_000_000 > MAX_MS) break
+                total += n
+            }
+            total / ((System.nanoTime() - t0) / 1e9)
+        }
+    } finally { c.disconnect() }
 }
-
-private fun open(ctx: Context, url: String) =
-    runCatching { ctx.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url))) }

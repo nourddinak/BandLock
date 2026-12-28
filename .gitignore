@@ -16,8 +16,8 @@ keystore/
 keystore.properties
 dist/
 
-# BandLock 2 rewrite: own git history, not part of this repo yet
-/v2/
+# Firebase config: only the official builds send crash reports
+google-services.json
 
-# Google Play version: private, like v2
+# Google Play version: not in this repo
 /play/

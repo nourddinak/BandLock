@@ -15,7 +15,7 @@
 
 > [!NOTE]
 > **📱 iPhone 版：正在开发中。** BandLock iPhone 版正在制作。
-> **🔓 BandLock 2 源代码：即将发布。** 将发布在这个仓库中。
+> **🔓 BandLock 2 现已开源。** 全部代码都在这个仓库中。
 
 <div>
 

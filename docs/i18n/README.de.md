@@ -15,7 +15,7 @@ Verhindert, dass Android zu einem langsamen 2,4-GHz-Zugangspunkt mit demselben N
 
 > [!NOTE]
 > **📱 iPhone-Version: Wir arbeiten daran.** BandLock für iPhone ist in Arbeit.
-> **🔓 Quellcode von BandLock 2: kommt bald.** Er wird in diesem Repository veröffentlicht.
+> **🔓 BandLock 2 ist jetzt Open Source.** Der gesamte Code liegt in diesem Repository.
 
 <div>
 
