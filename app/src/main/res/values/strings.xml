@@ -263,4 +263,8 @@
     <string name="no_switches">No switches yet</string>
     <string name="share">Share</string>
     <string name="save_failed">Couldn\'t save the file</string>
+    <plurals name="things_to_fix_count">
+        <item quantity="one">%1$d thing to fix</item>
+        <item quantity="other">%1$d things to fix</item>
+    </plurals>
 </resources>

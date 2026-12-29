@@ -51,6 +51,7 @@ import com.nourddinak.bandlock.wifi.Shizuku
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import androidx.compose.ui.res.pluralStringResource
 
 private data class Look(val icon: ImageVector, val title: String, val sub: String, val button: String)
 
@@ -129,7 +130,7 @@ fun FixIt(snap: Snapshot, nav: Nav) {
             }
             Gap(14.dp)
             Text(
-                when { list == null || busy -> stringResource(R.string.checking); ok -> stringResource(R.string.all_good); list.size == 1 -> "1 thing to fix"; else -> "${list.size} things to fix" },
+                when { list == null || busy -> stringResource(R.string.checking); ok -> stringResource(R.string.all_good); else -> pluralStringResource(R.plurals.things_to_fix_count, list.size, list.size) },
                 style = MaterialTheme.typography.headlineSmall,
             )
         }
