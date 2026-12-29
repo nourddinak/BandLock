@@ -166,6 +166,14 @@ Android has no built-in "5 GHz only" option for networks that use the same name 
 </details>
 
 <details>
+<summary><b>Why does BandLock need location all the time?</b></summary>
+
+Android groups Wi-Fi scan results (including which access points and bands are nearby) under the **Location** permission, because nearby Wi-Fi networks can theoretically be used to estimate your physical position. BandLock needs location access **All the time** so it can check available Wi-Fi bands and switch back to your preferred band in the background when you roam between access points or when the screen is off.
+
+BandLock does not track or send your GPS location — it only uses Android's Wi-Fi APIs to see nearby access points for the networks you configured.
+</details>
+
+<details>
 <summary><b>Do I need root?</b></summary>
 
 No. Shizuku is optional and doesn't need root either.
