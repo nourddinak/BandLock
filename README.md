@@ -4,13 +4,13 @@
 
 # BandLock
 
-### Lock your Android phone to 5G or 2.4G Wi-Fi. Per network. No root.
+### Lock your Android phone to 5 GHz or 2.4 GHz Wi-Fi. Per network. No root.
 
 Stop your phone from jumping to the slow 2.4 GHz access point of a network that uses the same name on both bands.
 
 [![Download](https://img.shields.io/github/v/release/nourddinak/BandLock?label=download&color=1E5AA8&style=for-the-badge&logo=android&logoColor=white)](https://github.com/nourddinak/BandLock/releases/latest/download/BandLock.apk)
 [![Downloads](https://img.shields.io/github/downloads/nourddinak/BandLock/total?color=2E7D32&style=for-the-badge&label=downloads)](https://github.com/nourddinak/BandLock/releases)
-[![Stars](https://img.shields.io/github/stars/nourddinak/BandLock?color=F5B301&style=for-the-badge&logo=github)](https://github.com/nourddinak/BandLock/stargazers)
+[![Stars](https://img.shields.io/github/stars/nourddinak/BandLock?color=F5B301&style=for-the-badge&logo=github)](https://github.com/nourddinak/BandLock)
 
 ![Android 11+](https://img.shields.io/badge/Android-11%2B-3DDC84?logo=android&logoColor=white)
 ![No root](https://img.shields.io/badge/root-not%20needed-blue)
@@ -34,8 +34,8 @@ Stop your phone from jumping to the slow 2.4 GHz access point of a network that 
 
 > [!IMPORTANT]
 > **🎉 BandLock 2.0 is out.** Rebuilt from scratch: simpler, smoother, better.
-> New design with a pure black dark mode, a quick setup wizard, 5G or 2.4G for each network, a **Fix it** button, a phone MAC switch and **23 languages**.
-> **[⬇️ Download BandLock 2.0](https://github.com/nourddinak/BandLock/releases/latest/download/BandLock.apk)**. It installs over 1.x; add your networks again after updating.
+> New design with a pure black dark mode, a quick setup wizard, 5 GHz or 2.4 GHz Wi-Fi for each network, a **Fix it** button, a phone MAC switch and **23 languages**.
+> **[⬇️ Download the latest BandLock APK](https://github.com/nourddinak/BandLock/releases/latest/download/BandLock.apk)**. It installs over 1.x; add your networks again after updating.
 
 > [!NOTE]
 > **📱 iPhone version: we're working on it.** BandLock for iPhone is in progress.
