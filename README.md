@@ -18,11 +18,11 @@ Stop your phone from jumping to the slow 2.4 GHz access point of a network that 
 ![23 languages](https://img.shields.io/badge/languages-23-8A2BE2)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 
-<img src="docs/assets/screens/demo.gif" width="280" alt="BandLock: locked to 5G, the network page, sharing by QR code and the network list">
-
 <a href="https://play.google.com/store/apps/details?id=com.nourddinak.bandlock.play"><img src="docs/assets/google-play/en.png" width="240" alt="Get it on Google Play"></a>
 
 <sub>The Google Play version shows ads and has no Shizuku. The APK from GitHub has no ads.</sub>
+
+<img src="docs/assets/screens/demo.gif" width="280" alt="BandLock: locked to 5G, the network page, sharing by QR code and the network list">
 
 ⭐ **If BandLock helps you, please star the repo. It helps other people find it.**
 
