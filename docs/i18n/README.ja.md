@@ -9,6 +9,10 @@
 
 [**APK をダウンロード**](https://github.com/nourddinak/BandLock/releases/latest/download/BandLock.apk) · [英語の完全版](../../README.md)
 
+<a href="https://play.google.com/store/apps/details?id=com.nourddinak.bandlock.play"><img src="../assets/google-play/ja.png" width="210" alt="Google Play で手に入れよう"></a>
+
+<sub>Google Play 版には広告が表示されます。GitHub の APK に広告はありません。</sub>
+
 🌍 [English](../../README.md) · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Português](README.pt-BR.md) · [Italiano](README.it.md) · [Русский](README.ru.md) · [العربية](README.ar.md) · [中文](README.zh-CN.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [हिन्दी](README.hi.md) · [Türkçe](README.tr.md) · [Bahasa Indonesia](README.id.md)
 
 </div>

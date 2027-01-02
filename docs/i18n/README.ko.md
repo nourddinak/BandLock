@@ -9,6 +9,10 @@
 
 [**APK 다운로드**](https://github.com/nourddinak/BandLock/releases/latest/download/BandLock.apk) · [영어 전체 버전](../../README.md)
 
+<a href="https://play.google.com/store/apps/details?id=com.nourddinak.bandlock.play"><img src="../assets/google-play/ko.png" width="210" alt="Google Play에서 다운로드"></a>
+
+<sub>Google Play 버전에는 광고가 표시됩니다. GitHub APK에는 광고가 없습니다.</sub>
+
 🌍 [English](../../README.md) · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Português](README.pt-BR.md) · [Italiano](README.it.md) · [Русский](README.ru.md) · [العربية](README.ar.md) · [中文](README.zh-CN.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [हिन्दी](README.hi.md) · [Türkçe](README.tr.md) · [Bahasa Indonesia](README.id.md)
 
 </div>

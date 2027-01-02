@@ -9,6 +9,10 @@ Verhindert, dass Android zu einem langsamen 2,4-GHz-Zugangspunkt mit demselben N
 
 [**APK herunterladen**](https://github.com/nourddinak/BandLock/releases/latest/download/BandLock.apk) · [Vollständige englische Version](../../README.md)
 
+<a href="https://play.google.com/store/apps/details?id=com.nourddinak.bandlock.play"><img src="../assets/google-play/de.png" width="210" alt="Jetzt bei Google Play"></a>
+
+<sub>Die Google-Play-Version zeigt Werbung. Die APK von GitHub ist werbefrei.</sub>
+
 🌍 [English](../../README.md) · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Português](README.pt-BR.md) · [Italiano](README.it.md) · [Русский](README.ru.md) · [العربية](README.ar.md) · [中文](README.zh-CN.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [हिन्दी](README.hi.md) · [Türkçe](README.tr.md) · [Bahasa Indonesia](README.id.md)
 
 </div>

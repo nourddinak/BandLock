@@ -9,6 +9,10 @@ Empêche Android de basculer vers un point d'accès 2,4 GHz lent portant le mêm
 
 [**Télécharger l'APK**](https://github.com/nourddinak/BandLock/releases/latest/download/BandLock.apk) · [Version complète en anglais](../../README.md)
 
+<a href="https://play.google.com/store/apps/details?id=com.nourddinak.bandlock.play"><img src="../assets/google-play/fr.png" width="210" alt="Disponible sur Google Play"></a>
+
+<sub>La version Google Play affiche des publicités. L'APK de GitHub n'en a pas.</sub>
+
 🌍 [English](../../README.md) · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Português](README.pt-BR.md) · [Italiano](README.it.md) · [Русский](README.ru.md) · [العربية](README.ar.md) · [中文](README.zh-CN.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [हिन्दी](README.hi.md) · [Türkçe](README.tr.md) · [Bahasa Indonesia](README.id.md)
 
 </div>

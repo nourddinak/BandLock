@@ -9,6 +9,10 @@
 
 [**下载 APK**](https://github.com/nourddinak/BandLock/releases/latest/download/BandLock.apk) · [完整英文版](../../README.md)
 
+<a href="https://play.google.com/store/apps/details?id=com.nourddinak.bandlock.play"><img src="../assets/google-play/zh-cn.png" width="210" alt="去 Google Play 商店下载"></a>
+
+<sub>Google Play 版本含有广告。GitHub 上的 APK 没有广告。</sub>
+
 🌍 [English](../../README.md) · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Português](README.pt-BR.md) · [Italiano](README.it.md) · [Русский](README.ru.md) · [العربية](README.ar.md) · [中文](README.zh-CN.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [हिन्दी](README.hi.md) · [Türkçe](README.tr.md) · [Bahasa Indonesia](README.id.md)
 
 </div>

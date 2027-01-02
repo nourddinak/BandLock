@@ -12,7 +12,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BandLock — Lock Android Wi-Fi to 5 GHz or 2.4 GHz (free, no root)</title>
-<meta name="description" content="BandLock keeps your Android phone on the Wi-Fi band you choose: fast 5 GHz or long-range 2.4 GHz, per network. Fix it button, smart fallback, optional Shizuku, 23 languages. Free, no root, no ads.">
+<meta name="description" content="BandLock keeps your Android phone on the Wi-Fi band you choose: fast 5 GHz or long-range 2.4 GHz, per network. Fix it button, smart fallback, optional Shizuku, 23 languages. Free, no root, open source.">
 <meta name="keywords" content="force 5GHz wifi android, 5 GHz only android, prefer 5GHz, disable 2.4GHz android, wifi band lock, BSSID lock, wifi repeater 2.4GHz problem, mesh wifi android, shizuku wifi">
 <meta name="author" content="nourddinak">
 <meta name="robots" content="index, follow">
@@ -25,14 +25,14 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="BandLock">
 <meta property="og:title" content="BandLock — Lock Android Wi-Fi to 5 GHz or 2.4 GHz">
-<meta property="og:description" content="Pick a network, pick 5G or 2.4G, tap Connect. Your phone stays on it. Free, no root, no ads.">
+<meta property="og:description" content="Pick a network, pick 5G or 2.4G, tap Connect. Your phone stays on it. Free, no root, open source.">
 <meta property="og:url" content="https://bandlock.bridgeapi.top/">
 <meta property="og:image" content="https://bandlock.bridgeapi.top/assets/social-preview.png">
 <meta property="og:image:width" content="1280">
 <meta property="og:image:height" content="640">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="BandLock — Lock Android Wi-Fi to 5 GHz or 2.4 GHz">
-<meta name="twitter:description" content="Stop Android from falling back to slow 2.4 GHz Wi-Fi. Free, no root, no ads.">
+<meta name="twitter:description" content="Stop Android from falling back to slow 2.4 GHz Wi-Fi. Free, no root, open source.">
 <meta name="twitter:image" content="https://bandlock.bridgeapi.top/assets/social-preview.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -43,6 +43,7 @@
  "applicationCategory":"UtilitiesApplication","operatingSystem":"Android 11+","softwareVersion":"2.1.0",
  "url":"https://bandlock.bridgeapi.top/",
  "downloadUrl":"https://github.com/nourddinak/BandLock/releases/latest/download/BandLock.apk",
+ "installUrl":"https://play.google.com/store/apps/details?id=com.nourddinak.bandlock.play",
  "image":"https://bandlock.bridgeapi.top/assets/logo-512.png",
  "inLanguage":["en","ar","fr","es","pt-BR","de","it","nl","pl","tr","ru","uk","fa","ur","hi","bn","id","vi","th","zh-CN","zh-TW","ja","ko"],
  "author":{"@type":"Person","name":"nourddinak","url":"https://github.com/nourddinak"},
@@ -55,7 +56,8 @@
  {"@type":"Question","name":"Can BandLock share my Wi-Fi by QR code?","acceptedAnswer":{"@type":"Answer","text":"Yes. Open a saved network and tap the QR icon: after your fingerprint or PIN it shows a QR code other phones scan to join, and the password, hidden until you tap the eye. The Networks screen also has a scan button to join a network from any Wi-Fi QR code."}},
  {"@type":"Question","name":"Does BandLock need root?","acceptedAnswer":{"@type":"Answer","text":"No. It uses Android's official Wi-Fi suggestion API. Shizuku is optional and also works without root."}},
  {"@type":"Question","name":"Will I lose Wi-Fi if 5 GHz goes down?","acceptedAnswer":{"@type":"Answer","text":"Not with Never lose Wi-Fi, the default: BandLock lets Android use any band and locks again when yours is back. Choose Keep the lock to wait for your band instead."}},
- {"@type":"Question","name":"Is BandLock free?","acceptedAnswer":{"@type":"Answer","text":"Yes. It is free, with no ads and no account. Anonymous crash reports help fix bugs and can be turned off in Settings."}}]}
+ {"@type":"Question","name":"Is BandLock free?","acceptedAnswer":{"@type":"Answer","text":"Yes. It is free, with no account. The GitHub version has no ads; the Google Play version shows ads. Anonymous crash reports help fix bugs and can be turned off in Settings."}},
+ {"@type":"Question","name":"Is BandLock on Google Play?","acceptedAnswer":{"@type":"Answer","text":"Yes, and also on GitHub Releases. The Google Play version shows ads and has no Shizuku. The GitHub APK has no ads. They install as separate apps, so use just one."}}]}
 </script>
 <style>
 :root{
@@ -88,6 +90,11 @@ svg{display:block}
 .star-count{padding:2px 10px;border-radius:99px;background:var(--soft);font-size:14px;font-weight:700;color:var(--ink2);border:1px solid var(--line)}
 .btn.dark .star-count,.btn.dark.xl .star-count{background:rgba(255,255,255,.14);color:#fff;border-color:rgba(255,255,255,.22)}
 .btn.xl .star-count{font-size:15px;padding:4px 12px;background:#fff}
+
+/* official Google Play badge: the file has 16px of its own padding at this size */
+.play{display:inline-flex;align-self:center;border-radius:12px;transition:transform .2s}
+.play:hover{transform:translateY(-2px)}
+.play img{width:246px;height:95px;margin:-15px}
 
 /* nav */
 .nav{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.75);backdrop-filter:saturate(1.6) blur(14px);border-bottom:1px solid transparent;transition:border-color .3s}
@@ -229,7 +236,7 @@ details p{margin:10px 0 0;color:var(--ink2);font-size:15.5px}
 /* final: dark band */
 .final{position:relative;overflow:hidden;border-radius:36px;padding:84px 28px;text-align:center;color:#fff;background:var(--navy)}
 .final::before{content:"";position:absolute;inset:auto 20% -60% 20%;height:90%;background:radial-gradient(closest-side,rgba(47,123,229,.5),transparent);pointer-events:none}
-.final h2{color:#fff;position:relative}.final .sub{color:#b9c3dc;margin-bottom:34px;position:relative}
+.final h2{color:#fff;position:relative}.final .sub{color:#b9c3dc;margin:0 auto 34px;position:relative}
 .final .btn.star{background:#fffbea}
 .final .cta{position:relative}
 .final small{display:block;margin-top:20px;color:#8f9bbb;font-size:14px;position:relative}
@@ -311,13 +318,14 @@ footer{padding:56px 0 36px;color:var(--muted);font-size:14px;border-top:1px soli
       <h1 id="title" data-hero>Your Wi-Fi. <span class="grad">Your band.</span></h1>
       <p class="lead" data-hero>Android quietly drops to slow 2.4 GHz when your router and repeater share one name. Pick a network, pick <b>6G</b>, <b>5G</b> or <b>2.4G</b>, tap Connect. Your phone stays on it.</p>
       <div class="cta" data-hero>
-        <a class="btn dark xl" href="https://github.com/nourddinak/BandLock/releases/latest/download/BandLock.apk"><svg><use href="#i-download"/></svg><span class="t">Download for Android<small data-version>Latest version · Android 11+</small></span><span class="star-count" data-downloads hidden>⬇</span></a>
+        <a class="btn dark xl" href="https://github.com/nourddinak/BandLock/releases/latest/download/BandLock.apk"><svg><use href="#i-download"/></svg><span class="t">Download APK<small data-version>Latest version · Android 11+</small></span><span class="star-count" data-downloads hidden>⬇</span></a>
+        <a class="play" href="https://play.google.com/store/apps/details?id=com.nourddinak.bandlock.play"><img src="assets/google-play/en.png" alt="Get it on Google Play" width="246" height="95"></a>
         <a class="btn star xl" href="https://github.com/nourddinak/BandLock"><svg style="color:#f5b301"><use href="#i-star"/></svg>Star on GitHub <span class="star-count" data-stars>★</span></a>
       </div>
       <div class="meta" data-hero>
         <span><svg><use href="#i-check"/></svg>Free</span>
         <span><svg><use href="#i-check"/></svg>No root</span>
-        <span><svg><use href="#i-check"/></svg>No ads</span>
+        <span><svg><use href="#i-check"/></svg>No ads in the APK</span>
         <span><svg><use href="#i-check"/></svg>Android 11+</span>
       </div>
 
@@ -344,7 +352,7 @@ footer{padding:56px 0 36px;color:var(--muted);font-size:14px;border-top:1px soli
   </section>
 
   <div class="wrap">
-    <p class="trust" data-reveal><b>Free</b> · <b>No root</b> · <b>No ads</b> · Made for faster Wi-Fi.</p>
+    <p class="trust" data-reveal><b>Free</b> · <b>No root</b> · <b>Open source</b> · Made for faster Wi-Fi.</p>
     <div class="stats" data-reveal>
       <div class="stat"><b><span data-count="100">100</span>×</b><span>faster on 5G in our test</span></div>
       <div class="stat"><b><span data-count="23">23</span></b><span>languages</span></div>
@@ -403,7 +411,7 @@ footer{padding:56px 0 36px;color:var(--muted);font-size:14px;border-top:1px soli
         </div>
         <div class="feat" data-reveal><div class="f-ico"><svg><use href="#i-moon"/></svg></div><h3>Light &amp; true black</h3><p>A clean light mode and a pure black dark mode. Big icons, little text.</p></div>
         <div class="feat" data-reveal><div class="f-ico"><svg><use href="#i-speed"/></svg></div><h3>Speed test &amp; tile</h3><p>See the difference with one tap. Toggle the lock from Quick Settings.</p></div>
-        <div class="feat" data-reveal><div class="f-ico"><svg><use href="#i-key"/></svg></div><h3>Private by design</h3><p>No ads, analytics or account. Passwords stay encrypted on your phone. Crash reports never include Wi-Fi names, MACs or passwords.</p></div>
+        <div class="feat" data-reveal><div class="f-ico"><svg><use href="#i-key"/></svg></div><h3>Private by design</h3><p>No analytics, no account, no ads in the APK. Passwords stay encrypted on your phone. Crash reports never include Wi-Fi names, MACs or passwords.</p></div>
         <div class="feat" data-reveal><div class="f-ico"><svg><use href="#i-download"/></svg></div><h3>Auto updates</h3><p>Tells you when a new version is out, with a one-tap download.</p></div>
         <div class="feat wide" data-reveal>
           <div class="f-ico"><svg><use href="#i-qr"/></svg></div>
@@ -447,11 +455,11 @@ footer{padding:56px 0 36px;color:var(--muted);font-size:14px;border-top:1px soli
       </div>
       <div class="flow">
         <div class="flow-line"><i id="flowfill"></i></div>
-        <div class="step" data-step><div class="num"><em>1</em><svg><use href="#i-phone"/></svg></div><h3>Install</h3><p>Download the APK and open it. Android 11 or newer.</p></div>
+        <div class="step" data-step><div class="num"><em>1</em><svg><use href="#i-phone"/></svg></div><h3>Install</h3><p>Get it on Google Play, or download the APK and open it. Android 11 or newer.</p></div>
         <div class="step" data-step><div class="num"><em>2</em><svg><use href="#i-shield"/></svg></div><h3>Allow</h3><p>The wizard asks for what Android needs. With Shizuku, it's one tap.</p></div>
         <div class="step" data-step><div class="num"><em>3</em><svg><use href="#i-tap"/></svg></div><h3>Pick &amp; connect</h3><p>Choose your network, pick 6G, 5G or 2.4G, type the password once. Done.</p></div>
       </div>
-      <div class="cta" data-reveal><a class="btn dark" href="https://github.com/nourddinak/BandLock/releases/latest/download/BandLock.apk"><svg><use href="#i-download"/></svg>Download APK</a></div>
+      <div class="cta" data-reveal><a class="btn dark" href="https://github.com/nourddinak/BandLock/releases/latest/download/BandLock.apk"><svg><use href="#i-download"/></svg>Download APK</a><a class="play" href="https://play.google.com/store/apps/details?id=com.nourddinak.bandlock.play"><img src="assets/google-play/en.png" alt="Get it on Google Play" width="246" height="95"></a></div>
     </div>
   </section>
 
@@ -479,7 +487,7 @@ footer{padding:56px 0 36px;color:var(--muted);font-size:14px;border-top:1px soli
         <details data-reveal><summary>Will I lose Wi-Fi if 5 GHz goes down?<svg><use href="#i-plus"/></svg></summary><p>Not with <b>Never lose Wi-Fi</b>, the default: BandLock lets Android use any band and locks again when yours is back. Pick <b>Keep the lock</b> if you'd rather wait for your band.</p></details>
         <details data-reveal><summary>Does it work with mesh Wi-Fi and repeaters?<svg><use href="#i-plus"/></svg></summary><p>Yes, that's the main use case. BandLock roams between the access points of the same network on your band.</p></details>
         <details data-reveal><summary>Why does it need location permission?<svg><use href="#i-plus"/></svg></summary><p>Android only shows Wi-Fi networks to apps with location access. BandLock never records or sends your location.</p></details>
-        <details data-reveal><summary>Is it on Google Play?<svg><use href="#i-plus"/></svg></summary><p>No, it's on GitHub Releases only. Every release is signed with the same key, so updates install over the old version.</p></details>
+        <details data-reveal><summary>Is it on Google Play?<svg><use href="#i-plus"/></svg></summary><p>Yes, <a href="https://play.google.com/store/apps/details?id=com.nourddinak.bandlock.play">get it here</a>. The Google Play version shows ads and has no Shizuku. The APK from GitHub has no ads. They install as separate apps, so use just one.</p></details>
       </div>
     </div>
   </section>
@@ -490,6 +498,7 @@ footer{padding:56px 0 36px;color:var(--muted);font-size:14px;border-top:1px soli
       <p class="sub">Free, no root, Android 11 or newer. If it helps you, a star helps others find it.</p>
       <div class="cta">
         <a class="btn xl" href="https://github.com/nourddinak/BandLock/releases/latest/download/BandLock.apk"><svg><use href="#i-download"/></svg>Download APK <span class="star-count" data-downloads hidden>⬇</span></a>
+        <a class="play" href="https://play.google.com/store/apps/details?id=com.nourddinak.bandlock.play"><img src="assets/google-play/en.png" alt="Get it on Google Play" width="246" height="95"></a>
         <a class="btn star xl" href="https://github.com/nourddinak/BandLock"><svg style="color:#f5b301"><use href="#i-star"/></svg>Star <span class="star-count" data-stars>★</span></a>
       </div>
       <small data-version>Latest version · Android 11+</small>
@@ -502,9 +511,9 @@ footer{padding:56px 0 36px;color:var(--muted);font-size:14px;border-top:1px soli
     <div class="fcols">
       <div>
         <a class="logo" href="#"><img src="assets/logo.svg" alt="" width="28" height="28">BandLock</a>
-        <p>Lock your Android phone to 6G, 5G or 2.4G Wi-Fi. Free, no root, no ads.</p>
+        <p>Lock your Android phone to 6G, 5G or 2.4G Wi-Fi. Free, no root.</p>
       </div>
-      <div><h4>Product</h4><a href="https://github.com/nourddinak/BandLock/releases/latest/download/BandLock.apk">Download</a><a href="https://github.com/nourddinak/BandLock/releases">Releases</a><a href="#features">Features</a><a href="#faq">FAQ</a></div>
+      <div><h4>Product</h4><a href="https://play.google.com/store/apps/details?id=com.nourddinak.bandlock.play">Google Play</a><a href="https://github.com/nourddinak/BandLock/releases/latest/download/BandLock.apk">Download APK</a><a href="https://github.com/nourddinak/BandLock/releases">Releases</a><a href="#features">Features</a><a href="#faq">FAQ</a></div>
       <div><h4>Community</h4><a href="https://github.com/nourddinak/BandLock">GitHub</a><a href="https://github.com/nourddinak/BandLock/issues">Report a bug</a><a href="https://github.com/nourddinak/BandLock#-contributing">Contribute</a></div>
       <div><h4>More</h4><a href="privacy.html">Privacy &amp; Permissions</a><a href="https://github.com/nourddinak/BandLock#readme">README</a><a href="https://github.com/nourddinak/BandLock/blob/main/LICENSE">License (MIT)</a><a href="llms.txt">llms.txt</a></div>
     </div>

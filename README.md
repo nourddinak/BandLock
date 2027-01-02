@@ -14,15 +14,20 @@ Stop your phone from jumping to the slow 2.4 GHz access point of a network that 
 
 ![Android 11+](https://img.shields.io/badge/Android-11%2B-3DDC84?logo=android&logoColor=white)
 ![No root](https://img.shields.io/badge/root-not%20needed-blue)
-![No ads](https://img.shields.io/badge/ads-none-blue)
+![No ads in the APK](https://img.shields.io/badge/ads-none%20in%20the%20APK-blue)
 ![23 languages](https://img.shields.io/badge/languages-23-8A2BE2)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 
 <img src="docs/assets/screens/demo.gif" width="280" alt="BandLock: locked to 5G, the network page, sharing by QR code and the network list">
 
+<a href="https://play.google.com/store/apps/details?id=com.nourddinak.bandlock.play"><img src="docs/assets/google-play/en.png" width="240" alt="Get it on Google Play"></a>
+
+<sub>The Google Play version shows ads and has no Shizuku. The APK from GitHub has no ads.</sub>
+
 ⭐ **If BandLock helps you, please star the repo. It helps other people find it.**
 
 [**⬇️ Download APK**](https://github.com/nourddinak/BandLock/releases/latest/download/BandLock.apk) &nbsp;·&nbsp;
+[Google Play](https://play.google.com/store/apps/details?id=com.nourddinak.bandlock.play) &nbsp;·&nbsp;
 [Website](https://bandlock.bridgeapi.top/) &nbsp;·&nbsp;
 [Features](#-features) &nbsp;·&nbsp;
 [Install](#-install) &nbsp;·&nbsp;
@@ -76,14 +81,18 @@ Most phones have no "5 GHz only" switch. **BandLock adds one, per network, with 
 
 ## 📥 Install
 
+**From Google Play:** [install BandLock](https://play.google.com/store/apps/details?id=com.nourddinak.bandlock.play) and open it.
+
+**From GitHub:**
+
 1. On your phone, download **[BandLock.apk](https://github.com/nourddinak/BandLock/releases/latest/download/BandLock.apk)**.
 2. Open it. The first time, Android asks to allow installs from your browser or file manager. Allow it.
 3. Open BandLock and follow the short setup.
 
-**Requires Android 11 or newer** and a phone with 5 GHz Wi-Fi. BandLock is distributed through [GitHub Releases](https://github.com/nourddinak/BandLock/releases) only.
+**Requires Android 11 or newer** and a phone with 5 GHz Wi-Fi. The two versions install as separate apps, so use just one. The Google Play version shows ads and has no Shizuku. The APK from GitHub has no ads.
 
 > [!TIP]
-> Every release is signed with the same key, so updates install over the old version. The SHA-256 of each APK is in the release notes.
+> Every GitHub release is signed with the same key, so updates install over the old version. The SHA-256 of each APK is in the release notes.
 
 ## 📸 Screenshots
 
@@ -123,7 +132,7 @@ BandLock uses Android's official **Wi-Fi suggestion API** and pins your network 
 
 ## 🔐 Privacy & security
 
-- **No ads, no analytics, no accounts.**
+- **No ads, no analytics, no accounts** in the GitHub version (the code in this repository). The Google Play version shows ads (Google AdMob) and has [its own privacy policy](https://nourddinak.github.io/apps-privacy/bandlock.html).
 - The app makes three kinds of network request: the speed test (`speed.cloudflare.com`) when you start it, the update check (`api.github.com`), and crash reports (Firebase Crashlytics, since 2.2). The update check and crash reports can both be turned off in Settings.
 - **Crash reports** are on by default so problems on new phones get fixed fast. If BandLock crashes, it sends the error, app version, phone maker and model, Android and One UI version. Firebase also receives a random install ID that isn't linked to you. Reports never include Wi-Fi names, BSSIDs, MAC addresses or passwords.
 - Wi-Fi passwords are encrypted with a key held in the **Android Keystore** and never leave your phone.
@@ -194,7 +203,7 @@ Yes, that's the main use case. BandLock roams between the access points of the s
 <details>
 <summary><b>Is it on Google Play?</b></summary>
 
-No, GitHub Releases only.
+Yes: [BandLock on Google Play](https://play.google.com/store/apps/details?id=com.nourddinak.bandlock.play). The Google Play version shows ads and has no Shizuku. The APK from GitHub has no ads. They install as separate apps, so use just one.
 </details>
 
 <details>

@@ -9,6 +9,10 @@ Android'in aynı ağ adına sahip yavaş bir 2,4 GHz erişim noktasına geçmesi
 
 [**APK'yı indir**](https://github.com/nourddinak/BandLock/releases/latest/download/BandLock.apk) · [Tam İngilizce sürüm](../../README.md)
 
+<a href="https://play.google.com/store/apps/details?id=com.nourddinak.bandlock.play"><img src="../assets/google-play/tr.png" width="210" alt="Google Play'den indirin"></a>
+
+<sub>Google Play sürümü reklam gösterir. GitHub'daki APK reklamsızdır.</sub>
+
 🌍 [English](../../README.md) · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Português](README.pt-BR.md) · [Italiano](README.it.md) · [Русский](README.ru.md) · [العربية](README.ar.md) · [中文](README.zh-CN.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [हिन्दी](README.hi.md) · [Türkçe](README.tr.md) · [Bahasa Indonesia](README.id.md)
 
 </div>

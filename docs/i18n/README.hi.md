@@ -9,6 +9,10 @@ Android को उसी नेटवर्क नाम वाले धीम�
 
 [**APK डाउनलोड करें**](https://github.com/nourddinak/BandLock/releases/latest/download/BandLock.apk) · [पूरा अंग्रेज़ी संस्करण](../../README.md)
 
+<a href="https://play.google.com/store/apps/details?id=com.nourddinak.bandlock.play"><img src="../assets/google-play/hi.png" width="210" alt="इसे Google Play पर पाएं"></a>
+
+<sub>Google Play वाले संस्करण में विज्ञापन हैं। GitHub के APK में विज्ञापन नहीं हैं।</sub>
+
 🌍 [English](../../README.md) · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Português](README.pt-BR.md) · [Italiano](README.it.md) · [Русский](README.ru.md) · [العربية](README.ar.md) · [中文](README.zh-CN.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [हिन्दी](README.hi.md) · [Türkçe](README.tr.md) · [Bahasa Indonesia](README.id.md)
 
 </div>
